@@ -193,7 +193,7 @@ Ways around it, each with a cost:
   and the others still sign. FIPS 204 defines no threshold variant of ML-DSA [1], so today M of N
   with ML-DSA means separate keys. This fits idea no. 9 of the series, a DAO treasury where
   approvals are also signed with ML-DSA.
-- **One share of a split key.** Idea no. 5 ("rotating shares at a stable address") splits one key
+- **One share of a split key.** Idea no. 5 ([Rotating Shares, Stable Address](../rotating-shares/)) splits one key
   into shares that are renewed each epoch. There, a PUF device could hold one share and wrap it as
   in variant B. Whether shares of an ML-DSA key can be split and rotated that way is outside FIPS
   204 and open.
@@ -232,7 +232,7 @@ exposed to Shor once its public key is known.
 A proof of concept would start with an RO PUF on an FPGA, as in [2], and a published, audited
 ML-DSA implementation. No such build exists in this repository.
 
-In the series, this paper sits between idea no. 5 (keys spread over shares) and idea no. 11, a
+In the series, this paper sits between idea no. 5 ([keys spread over shares](../rotating-shares/)) and idea no. 11, a
 vision in which the link between the keys is itself a physical state. This paper keeps the math
 and adds physics around it. Idea no. 11 asks what would happen if physics replaced the math.
 
