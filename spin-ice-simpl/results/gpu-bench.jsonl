@@ -1,0 +1,6 @@
+{"size": 10, "spins": 220, "sec": 0.16, "steps": 244, "ms_per_step": 0.643}
+{"size": 20, "spins": 840, "sec": 0.35, "steps": 987, "ms_per_step": 0.351}
+{"size": 30, "spins": 1860, "sec": 0.9, "steps": 2113, "ms_per_step": 0.424}
+{"size": 50, "spins": 5100, "sec": 3.19, "steps": 5706, "ms_per_step": 0.559}
+{"size": 80, "spins": 12960, "sec": 16.6, "steps": 14627, "ms_per_step": 1.135}
+{"size": 100, "spins": 20200, "sec": 44.44, "steps": 22683, "ms_per_step": 1.959}
