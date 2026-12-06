@@ -31,6 +31,12 @@ Terms such as qubit, ML-DSA or zero-day are explained in the
   key's mathematical link with physics (a key in a qubit, entanglement as a bridge), why each
   fails as stated, and what research comes closest. Vision, not a design.
 
+## Studies in progress
+
+- [Spin Ice as a SIMPL System](spin-ice-simpl/README.md): can a grid of nanomagnets act as a
+  public PUF, an object anyone may simulate but only its holder can answer fast enough? GPU
+  simulations with flatspin, first results and open questions. Not yet a paper.
+
 ## Licence
 
 - **Texts, figures and data**: [Creative Commons Attribution 4.0 International](LICENSE)
