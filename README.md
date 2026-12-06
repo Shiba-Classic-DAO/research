@@ -14,6 +14,9 @@ Terms such as qubit, ML-DSA or zero-day are explained in the
 - [Rotating Shares, Stable Address](rotating-shares/README.md): proactive secret sharing for
   a wallet whose address stays stable while the key shares rotate. Concept paper with a
   proof of concept.
+- [Physics-Bound Keys](physics-bound-keys/README.md): a key derived or wrapped by chip
+  physics (a PUF), paired with the post-quantum signature ML-DSA, and the limits of the idea.
+  Concept paper.
 
 ## Licence
 
