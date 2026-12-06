@@ -237,8 +237,13 @@ later.
 ### 4.3 Encrypted state sync
 
 [`state-sync.ts`](https://github.com/Shiba-Classic-DAO/keymesh-treasury/blob/main/packages/sdk/src/state-sync.ts)
-shares local state, such as member labels and attestations, as AES-256-GCM blobs in Memo
-transactions, each signed with ML-DSA-65. A blob is adopted only if its signer is a member this
+shares local state, such as member labels and attestations, as one AES-256-GCM blob, signed with
+ML-DSA-65 and stored in an SPL Record account derived from the sync account. Until 6 December 2026 the
+blob went into Memo transactions, which could never be sent: one blob is many times larger than a
+whole Solana transaction (1232 bytes), and the ML-DSA signature alone is 3309 bytes. On devnet the
+record transport carried a state with 3 members and 5 proposals: 270 534 bytes, 329 transactions,
+0.697 SOL rent (refunded when the record is closed), read back and verified by a second instance.
+That size is itself a finding; every approval carries its signature and key in hex. A blob is adopted only if its signer is a member this
 device already trusts. A change of members, threshold or keys also needs ML-DSA config signatures
 from at least `threshold` trusted members (`verifyRemoteState`). The chain stays the authority for
 funds.
@@ -253,9 +258,11 @@ From the README's own list [1], and what the code shows:
   member was shown. Proposal [4EA2uLCm…](https://explorer.solana.com/tx/4EA2uLCmphUEJz4dNhuydz42MG674LiDudyseevLnPoe4oaqsekXa5dQkVwAupxZa94eXS1uYRcm2dSkabfdSD7F?cluster=devnet), execution [4T5GVSft…](https://explorer.solana.com/tx/4T5GVSftZHYoBpnEaSQM82vRtj2YoBLcRyS94ph6PdEAoQgrDDwHU9pRbMLaC7gYaZqiS6rNwj1fQeSqSSSdDCv1?cluster=devnet), both finalized
   without error. That is one run on a test network, not a test of a real treasury. The README
   reports 85 SDK and 42 web tests passing.
-- **Invitees have no ML-DSA key.** Setup only collects their Solana addresses. With M ≥ 2, the ML-DSA
-  approval quorum can therefore never be met, and a state change that adds their keys cannot collect
-  enough config signatures. On-chain approval and execution are not affected.
+- **Invitee keys exist in the SDK, not yet in the app.** Setup only collects Solana addresses. Since
+  6 December 2026 the SDK has key cards: an invitee signs their ML-DSA and ML-KEM public keys with
+  their Solana wallet and proves possession of the ML-DSA key. A card may fill an empty slot without a
+  quorum; replacing a key needs M-of-N. The app does not create or import cards yet, so with M ≥ 2
+  the ML-DSA approval quorum still cannot be met in practice.
 - **No UI for member changes**, though Squads supports them.
 - **The sync key is not rotated.** A removed member can still read later state, though not write it.
   The README names the missing piece: a per-member ML-KEM key to deliver a new sync key.
@@ -312,8 +319,8 @@ changes on the same multisig.
 
 - Which time lock fits a community treasury: long enough for members to notice, short enough to pay
   bills?
-- How do invitees publish their ML-DSA keys so that the binding to their Solana key is itself
-  verifiable later?
+- Key cards bind an ML-DSA key to a Solana key, but the first valid card for an empty slot wins.
+  Is that acceptable, or should a slot fill also need the inviter's confirmation?
 - Should the attestation subject include the network and the vote type, and how should records be
   archived so they outlive the app?
 - Could a successor multisig program require an ML-DSA approval on chain, once Solana can verify one
