@@ -127,10 +127,11 @@ bytes, with p = 34 for W8 [2, sections 4.1, 5.4.2].
 The HSS row was measured on a 3.3 GHz Xeon, where key generation for 20/10 took 3 minutes
 [2, section 6.4].
 
-Hash-based public keys are tiny; signatures are about 1 to 50 kilobytes. A Solana transaction is
-limited to 1,232 bytes today [17]. The smallest LMS signature with RFC 8554's 256-bit sets
-(height 5, W8) is 1,292 bytes (computed), too large. With RFC 9858's 192-bit sets it is 780 bytes
-(computed, p = 26) [4].
+Hash-based public keys are tiny; signatures are about 1 to 50 kilobytes. A Solana transaction was
+limited to 1,232 bytes [17] until 15 September 2026, when the transaction v1 format raised the
+limit to 4,096 bytes [26]. The smallest LMS signature with RFC 8554's 256-bit sets (height 5, W8)
+is 1,292 bytes (computed): too large for the old limit, inside the new one. With RFC 9858's
+192-bit sets it is 780 bytes (computed, p = 26) [4].
 
 ## 5. The stateless alternative: SLH-DSA
 
@@ -208,9 +209,10 @@ SLH-DSA or WOTS signatures as an account type, precompile or syscall.
 Winternitz Vault does this for WOTS [23]. Each vault is a program address derived from a WOTS
 public key. A spend closes the vault, and the README advises a new vault for the rest. Hashes are
 truncated to 224 bits to fit Solana's limits [23]. It is one key per vault, not a stable address.
-Its README mentions no audit, and we did not check whether it is deployed. SIMD-0296 (status:
-Review) would raise the transaction size to 4,096 bytes and names "untruncated Winternitz one-time
-signatures" as one use [17]. An Ethereum contract could in principle verify such signatures; we
+Its README mentions no audit, and we did not check whether it is deployed. SIMD-0296 raises the
+transaction size to 4,096 bytes and names "untruncated Winternitz one-time signatures" as one use
+[17]. The Solana Foundation reports that this format went live on 15 September 2026 [26]; the
+SIMD file itself still reads "status: Review" (checked 6 December 2026). An Ethereum contract could in principle verify such signatures; we
 did not look for one.
 
 **Consensus level.** Ethereum drafts target validators, not user accounts. EIP-8530 (created
@@ -322,6 +324,8 @@ All links checked on 6 December 2026.
 24. EIP-8530, *Post-Quantum Consensus Signatures* (status: Draft).
     <https://eips.ethereum.org/EIPS/eip-8530>
 25. EIP-7607, *Hardfork Meta - Fusaka* (status: Final). <https://eips.ethereum.org/EIPS/eip-7607>
+26. Solana Foundation, *Solana Is Going Post-Quantum: Lands on Mainnet by March 2027*,
+    3 December 2026. <https://solana.com/news/solana-is-going-post-quantum>
 
 Terms are explained in the [Shiba Classic glossary](https://shibaclassic.io/en/glossary/). The
 blog series "Quantum, AI and crypto" is on [shibaclassic.io](https://shibaclassic.io/en/blog/).

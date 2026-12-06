@@ -2,7 +2,8 @@
 
 **Label: Concept, not an audit.** As of 6 December 2026. Idea no. 9 from the Shiba Classic idea
 collection "Quantum, AI and crypto". The worked example is unaudited proof-of-concept code. It has
-never held funds and has not completed a run on a public network. This is not investment advice.
+never held funds. It completed one run on Solana devnet, a test network (section 4.4), and
+none on mainnet. This is not investment advice.
 
 ## In short
 
