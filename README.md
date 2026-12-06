@@ -17,6 +17,12 @@ Terms such as qubit, ML-DSA or zero-day are explained in the
 - [Physics-Bound Keys](physics-bound-keys/README.md): a key derived or wrapped by chip
   physics (a PUF), paired with the post-quantum signature ML-DSA, and the limits of the idea.
   Concept paper.
+- [One Key, One Use](hash-based-signatures/README.md): hash-based signatures (XMSS, LMS)
+  as one-time sub-keys under a stable public key, the cost of keeping state, and where chains
+  stand. Concept paper.
+- [PQ-Hardened, Not PQ-Safe](pq-hardened-wallets/README.md): which parts of a wallet can use
+  post-quantum methods today, and an architecture that makes a later migration an update.
+  Concept paper.
 
 ## Licence
 
