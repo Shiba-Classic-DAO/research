@@ -1,6 +1,6 @@
 # Spin Ice as a SIMPL System: a Simulation Study
 
-**Label: Study in progress, not a paper.** As of 6 December 2026. Simulation only; nothing has
+**Label: Study in progress, not a paper.** As of 7 December 2026. Simulation only; nothing has
 been built or measured in a lab, and nothing here has been reviewed by a third party. This is
 not investment advice. Tracking issue: [#1](https://github.com/Shiba-Classic-DAO/research/issues/1).
 
@@ -69,6 +69,46 @@ network trained on up to 1 600 challenge/answer pairs of an 840-magnet sample pr
 object no better than always guessing each magnet's most common state (38.3 % against 38.2 %
 wrong). Its error was still falling with more data, so this is a weak attack, not a bound.
 
+## Second round (7 December 2026)
+
+**4. The flip order matters, and that cuts both ways** (`results/order-840.jsonl`, 840 magnets,
+10 challenges, 0 K). flatspin flips the magnet furthest past its threshold first. Flipping a
+random candidate first instead changes the final state by 21.5 % on average (8.8 % to 40 %);
+flipping all candidates at once changes it by 21.8 %.
+
+- Good for the idea: the avalanche cannot simply be computed all at once.
+- Bad for the idea: the choice of update rule moves the answer more than a 1 % model error
+  (15 %). In a real array the dynamics fix the order. A verifier using flatspin alone therefore
+  cannot say reliably what the real array would answer. The study needs a model that follows the
+  real dynamics (micromagnetic, such as MuMax3) or one calibrated on a real array.
+
+**5. A small readout subset is enough** (`results/readout-subset-840.json`, 30 challenges,
+300 K). The mean distances do not depend on how many magnets are read; only their spread grows.
+
+| magnets read | warmth | 1 % model error | other sample | challenges per signature for an error rate of about 10⁻⁶ |
+| ---: | ---: | ---: | ---: | ---: |
+| 16 | 4.1 % | 15.0 % | 35.0 % | 53 |
+| 64 | 4.0 % | 15.0 % | 34.3 % | 27 |
+| 256 | 3.8 % | 15.0 % | 34.5 % | 21 |
+| 840 | 3.9 % | 15.0 % | 34.5 % | 20 |
+
+The last column assumes normally distributed distances and independent challenges, from only
+30 challenges. It is an estimate.
+
+**6. A stronger learned attacker gets better, but not close** (`results/surrogate-840-8000.json`).
+A network with two layers of 512 units, trained on up to 7 000 pairs and tested on 1 000 other
+challenges against the warm object:
+
+| trained on | 1 000 pairs | 3 000 pairs | 7 000 pairs |
+| --- | ---: | ---: | ---: |
+| the attacker's 0 K simulation | 37.4 % | 29.4 % | 27.6 % |
+| answers of the real object (as from past signatures) | 37.1 % | 28.0 % | 26.8 % |
+
+For reference: majority guess 37.4 %, the exact 0 K simulation 18.9 %, the warm object against
+itself about 4 %. The attacker is still far above the verifier's threshold, but its error keeps
+falling with more data. Past signatures leak training data, so a key must limit how many
+challenges it ever answers.
+
 ## What this does not show
 
 - **The gap is against flatspin, not against all simulators.** A smarter simulator could update
@@ -91,11 +131,10 @@ wrong). Its error was still falling with more data, so this is a weak attack, no
 
 ## Next steps
 
-1. Does the flip order change the final state? (Shuffle simultaneous flips, compare answers.)
+1. Repeat the key measurements with a micromagnetic model, since the update rule matters.
 2. How far does an avalanche reach? This bounds a parallel speed-up.
-3. Is a small readout subset (for example 64 magnets) still enough to separate warmth from model
-   error?
-4. A stronger attacker: more data, a local model per magnet, a convolutional network.
+3. A stronger attacker still: a local model per magnet, a convolutional network, more data.
+4. How many challenges may one key answer before a learned model catches up?
 
 ## Reproduce
 

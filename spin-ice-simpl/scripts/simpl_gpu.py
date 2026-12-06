@@ -95,3 +95,72 @@ if __name__ == "__main__":
         sweep(int(a[1]), float(a[2]), float(a[3]))
     elif a[0] == "gen":
         gen(int(a[1]), float(a[2]), float(a[3]), int(a[4]), a[5])
+
+
+# ---- added: order test, raw answers, seeded generation -------------------
+
+def respond_mode(m, ch, cap=200_000):
+    """Like respond(), but with an own relax loop and a step cap (needed for flip_mode 'all')."""
+    m.polarize()
+    steps = 0
+    for h in ch:
+        for f in (h, (0.0, 0.0)):
+            m.set_h_ext(f)
+            m.update_thermal_noise()
+            while m.step():
+                steps += 1
+                if steps > cap:
+                    return None, steps
+    return m.spin.copy(), steps
+
+
+def order(size, lo, hi, n_ch=10):
+    """0 K: does the flip order change the final state?"""
+    for c in range(n_ch):
+        ch = challenge(700 + c, lo, hi)
+        ref, s_ref = respond_mode(make(size, 1), ch)
+        rnd = []
+        for k in range(5):
+            m = make(size, 1, noise=3000 + k); m.flip_mode = "single"
+            a, _ = respond_mode(m, ch); rnd.append(d(ref, a))
+        m = make(size, 1); m.flip_mode = "all"
+        a, s_all = respond_mode(m, ch, cap=20 * s_ref + 1000)
+        print(json.dumps({"size": size, "challenge": c, "flipped": float(np.mean(ref != 1)),
+                          "random_order_vs_max": [round(x, 4) for x in rnd],
+                          "all_at_once_vs_max": None if a is None else round(d(ref, a), 4),
+                          "steps_max": s_ref, "steps_all": s_all}), flush=True)
+
+
+def raw(size, lo, hi, n_ch, out):
+    """Full answers for the readout-subset analysis (300 K)."""
+    R = {"warm": [], "err": [], "other": [], "ref": []}
+    for c in range(n_ch):
+        ch = challenge(1300 + c, lo, hi)
+        R["ref"].append(respond(make(size, 1, 300.0, noise=9000 + c), ch)[0])
+        R["warm"].append([respond(make(size, 1, 300.0, noise=4000 + 10 * c + k), ch)[0] for k in range(5)])
+        R["err"].append([respond(make(size, 1, 300.0, 0.01, noise=5000 + 10 * c + e, err_seed=e), ch)[0] for e in range(3)])
+        R["other"].append([respond(make(size, o, 300.0, noise=6000 + 10 * c + o), ch)[0] for o in (2, 3, 4)])
+        print(c, flush=True)
+    np.savez_compressed(out, **{k: np.array(v, dtype=np.int8) for k, v in R.items()})
+
+
+def gen2(size, lo, hi, start, n, out):
+    """Like gen(), seeds from `start`; W = real object at 300 K, Y = attacker's 0 K simulation."""
+    X, Y, W = [], [], []
+    for i in range(start, start + n):
+        ch = challenge(100_000 + i, lo, hi)
+        X.append(ch.ravel())
+        Y.append(respond(make(size, 1), ch)[0])
+        W.append(respond(make(size, 1, 300.0, noise=50_000 + i), ch)[0])
+    np.savez_compressed(out, X=np.array(X), Y=np.array(Y, dtype=np.int8), W=np.array(W, dtype=np.int8))
+    print("done", out, flush=True)
+
+
+if __name__ == "__main__" and sys.argv[1] in ("order", "raw", "gen2"):
+    a = sys.argv[1:]
+    if a[0] == "order":
+        order(int(a[1]), float(a[2]), float(a[3]))
+    elif a[0] == "raw":
+        raw(int(a[1]), float(a[2]), float(a[3]), int(a[4]), a[5])
+    elif a[0] == "gen2":
+        gen2(int(a[1]), float(a[2]), float(a[3]), int(a[4]), int(a[5]), a[6])
