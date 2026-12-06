@@ -1,0 +1,28 @@
+# Shiba Classic research
+
+Concept papers from the Shiba Classic community, published in the open.
+
+Each paper gets its own folder: the text, its sources, and any proof-of-concept code. Every
+figure in a paper is checked at its source before it is published here. A short blog post on
+[shibaclassic.io](https://shibaclassic.io/en/blog/) introduces each paper in six languages.
+
+Terms such as qubit, ML-DSA or zero-day are explained in the
+[glossary](https://shibaclassic.io/en/glossary/).
+
+## Papers
+
+None yet. The first papers follow the blog series "Quantum, AI and crypto".
+
+## Licence
+
+- **Texts, figures and data**: [Creative Commons Attribution 4.0 International](LICENSE)
+  (CC BY 4.0). You may share and adapt them, also commercially, as long as you credit
+  Shiba Classic and link the source.
+- **Code**: [Apache License 2.0](LICENSE-CODE).
+
+A paper is a concept, not an audit and not investment advice. Code in this repository is a
+proof of concept and has not been audited.
+
+## Contact
+
+Questions and corrections: open an issue in this repository.
