@@ -246,9 +246,12 @@ funds.
 
 From the README's own list [1], and what the code shows:
 
-- **No devnet run.** The README states the demo script has not completed a run, because the public
-  devnet faucet answered airdrops with HTTP 410. It reports 85 SDK and 42 web tests passing; we did
-  not run them.
+- **One devnet run, no more.** On 6 December 2026 the demo script completed the full flow on Solana
+  devnet: a 2-of-3 multisig, a proposed 0.01 SOL transfer, two approvals with ML-DSA attestations,
+  execution. Both approvals passed the check that the instruction hash on chain equals the one the
+  member was shown. Proposal [4EA2uLCm…](https://explorer.solana.com/tx/4EA2uLCmphUEJz4dNhuydz42MG674LiDudyseevLnPoe4oaqsekXa5dQkVwAupxZa94eXS1uYRcm2dSkabfdSD7F?cluster=devnet), execution [4T5GVSft…](https://explorer.solana.com/tx/4T5GVSftZHYoBpnEaSQM82vRtj2YoBLcRyS94ph6PdEAoQgrDDwHU9pRbMLaC7gYaZqiS6rNwj1fQeSqSSSdDCv1?cluster=devnet), both finalized
+  without error. That is one run on a test network, not a test of a real treasury. The README
+  reports 85 SDK and 42 web tests passing.
 - **Invitees have no ML-DSA key.** Setup only collects their Solana addresses. With M ≥ 2, the ML-DSA
   approval quorum can therefore never be met, and a state change that adds their keys cannot collect
   enough config signatures. On-chain approval and execution are not affected.
