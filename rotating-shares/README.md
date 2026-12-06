@@ -155,7 +155,7 @@ He does not need a single share.
 And the public key is exactly what rotation keeps stable. That is the whole point of a stable
 address. Once the wallet has signed a transaction on the chain, its public key is visible or
 can be computed. Our post
-[Q-Day: how close are quantum attacks on crypto wallets?](https://shibaclassic.io/en/blog/how-close-is-q-day/)
+[How close is Q-Day for your wallet?](https://shibaclassic.io/en/blog/how-close-is-q-day/)
 explains when that happens on Bitcoin, Ethereum and Solana.
 
 So: as long as the key is an ECDSA key on secp256k1, rotating shares protects against
@@ -276,7 +276,7 @@ All links were opened on 6 December 2026.
     EUROCRYPT 2024. <https://eprint.iacr.org/2024/184>
 13. A. Huelsing, D. Butin, S. Gazdag, J. Rijneveld, A. Mohaisen, RFC 8391, "XMSS: eXtended
     Merkle Signature Scheme", May 2018. <https://www.rfc-editor.org/rfc/rfc8391.html>
-14. Shiba Classic, "Q-Day: how close are quantum attacks on crypto wallets?".
+14. Shiba Classic, "How close is Q-Day for your wallet?".
     <https://shibaclassic.io/en/blog/how-close-is-q-day/>
 15. Shiba Classic glossary. <https://shibaclassic.io/en/glossary/>
 16. paulmillr/noble-curves. <https://github.com/paulmillr/noble-curves>
