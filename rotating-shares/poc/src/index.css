@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(200, 242, 92, 0.06), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 110%, rgba(124, 224, 224, 0.04), transparent 60%),
+      #08080a;
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hex-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .glow-lime {
+    box-shadow: 0 0 0 1px rgba(200, 242, 92, 0.4), 0 0 24px -6px rgba(200, 242, 92, 0.35);
+  }
+  .glow-amber {
+    box-shadow: 0 0 0 1px rgba(245, 165, 36, 0.4), 0 0 24px -6px rgba(245, 165, 36, 0.35);
+  }
+  .glow-rust {
+    box-shadow: 0 0 0 1px rgba(226, 72, 62, 0.4), 0 0 24px -6px rgba(226, 72, 62, 0.4);
+  }
+  .corner-tl::before, .corner-tr::after,
+  .corner-bl > span:first-child, .corner-br > span:last-child {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+}

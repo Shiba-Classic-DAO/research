@@ -11,7 +11,9 @@ Terms such as qubit, ML-DSA or zero-day are explained in the
 
 ## Papers
 
-None yet. The first papers follow the blog series "Quantum, AI and crypto".
+- [Rotating Shares, Stable Address](rotating-shares/README.md): proactive secret sharing for
+  a wallet whose address stays stable while the key shares rotate. Concept paper with a
+  proof of concept.
 
 ## Licence
 
