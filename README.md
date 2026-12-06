@@ -23,6 +23,13 @@ Terms such as qubit, ML-DSA or zero-day are explained in the
 - [PQ-Hardened, Not PQ-Safe](pq-hardened-wallets/README.md): which parts of a wallet can use
   post-quantum methods today, and an architecture that makes a later migration an update.
   Concept paper.
+- [DAO Treasury with M-of-N Approval](dao-treasury/README.md): a treasury no single member
+  can empty, built on the Squads v4 multisig, with approvals also signed with ML-DSA. Concept
+  paper with the public reference code
+  [keymesh-treasury](https://github.com/Shiba-Classic-DAO/keymesh-treasury).
+- [Physics Instead of Math](physics-instead-of-math/README.md): two visions that replace the
+  key's mathematical link with physics (a key in a qubit, entanglement as a bridge), why each
+  fails as stated, and what research comes closest. Vision, not a design.
 
 ## Licence
 
