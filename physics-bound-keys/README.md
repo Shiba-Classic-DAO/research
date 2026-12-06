@@ -69,8 +69,9 @@ That is far too short for the use here. A real design needs many more PUF bits (
 
 Products work the same way. NXP's LPC55Sxx PUF turns SRAM start-up data plus an
 "activation code" into a device-unique 256-bit key-encryption key. NXP states a reconstruction
-failure probability below 10⁻⁹ in the worst case [4]. AMD's Zynq UltraScale+ MPSoC stores PUF
-helper data together with an encrypted ("black") user key in the boot header [7].
+failure probability below 10⁻⁹ in the worst case [4]. AMD's Zynq UltraScale+ MPSoC, in its
+PUF boot-header mode, stores PUF helper data together with an encrypted ("black") user key in the
+boot header [7].
 
 ## 3. How it pairs with ML-DSA
 
@@ -172,7 +173,7 @@ generation is the safer choice. This is our assessment, not a proof.
 
 "Unclonable" is a goal, not a law. Helfmeier et al. built a physical clone of a proof-of-concept
 SRAM PUF with a focused-ion-beam circuit edit. The clone gave the same responses as the original
-[11]. That is a lab attack, but it is a real one.
+[11, abstract]. That is a lab attack, but it is a real one.
 
 The key-rebuilding hardware leaks too. Delvaux et al. report that side-channel analysis has been
 applied successfully to a code-offset secure sketch and a Toeplitz hash [3], citing Merli et al.
@@ -187,21 +188,28 @@ key is gone. There is no seed phrase to write down. This is a
 
 Ways around it, each with a cost:
 
-- **Several devices, M of N.** Each device holds its own key. An action needs M of N signatures,
-  like a [multisig](https://shibaclassic.io/en/glossary/#multisig). Lose one device, and the
-  others still sign. This links to idea no. 5 ("rotating shares at a stable address"), where the
-  PUF device becomes one share.
+- **Several devices, M of N.** Each device holds its own ML-DSA key. An action needs M of N
+  signatures, like a [multisig](https://shibaclassic.io/en/glossary/#multisig). Lose one device,
+  and the others still sign. FIPS 204 defines no threshold variant of ML-DSA [1], so today M of N
+  with ML-DSA means separate keys. This fits idea no. 9 of the series, a DAO treasury where
+  approvals are also signed with ML-DSA.
+- **One share of a split key.** Idea no. 5 ("rotating shares at a stable address") splits one key
+  into shares that are renewed each epoch. There, a PUF device could hold one share and wrap it as
+  in variant B. Whether shares of an ML-DSA key can be split and rotated that way is outside FIPS
+  204 and open.
 - **Variant B with an offline backup.** The random seed can be backed up once, at creation, before
   it is wrapped. Then the backup is the weak point, as with any
   [hardware wallet](https://shibaclassic.io/en/glossary/#hardware-wallet).
-- **Epochs.** Keys per epoch limit the damage of one lost key, but do not bring it back.
+
+Keys per epoch do not help here. They limit what one *leaked* key can sign. In variant A every
+epoch key comes from the same chip, so a *lost* chip takes all of them.
 
 ### On-chain signatures stay classical for now
 
 Chains verify only the schemes their rules allow. Bitcoin verifies Schnorr
 signatures over [secp256k1](https://shibaclassic.io/en/glossary/#secp256k1) (BIP-340, status
 Deployed) [13]. Ethereum accounts use [ECDSA](https://shibaclassic.io/en/glossary/#ecdsa) [14].
-Neither chain verifies ML-DSA today.
+None of these sources names ML-DSA.
 
 BIP-360 ([P2MR](https://shibaclassic.io/en/glossary/#p2mr)) is a draft. It proposes a new output
 type and states that it does not itself introduce post-quantum signature schemes [15].
@@ -218,11 +226,15 @@ exposed to Shor once its public key is known.
 - Can a PUF-based entropy source be part of an approved random bit generator, so that variant A
   becomes conformant? That is a question for SP 800-90B, outside this paper.
 - How does the design behave after ten years of ageing, at the edge of its temperature range?
-- Which recovery path (M of N, backup, epochs) fits a community treasury, and who holds which
+- Which recovery path (separate keys M of N, a share, a backup) fits a community treasury, and who holds which
   device?
 
 A proof of concept would start with an RO PUF on an FPGA, as in [2], and a published, audited
 ML-DSA implementation. No such build exists in this repository.
+
+In the series, this paper sits between idea no. 5 (keys spread over shares) and idea no. 11, a
+vision in which the link between the keys is itself a physical state. This paper keeps the math
+and adds physics around it. Idea no. 11 asks what would happen if physics replaced the math.
 
 ## Prior work
 
@@ -274,9 +286,11 @@ All links checked on 6 December 2026.
 9. R. Maes, V. van der Leest, *Countering the effects of silicon aging on SRAM PUFs*, HOST 2014,
    pp. 148–153. <https://doi.org/10.1109/HST.2014.6855586> (cited via [3]; not read in full)
 10. U. Rührmair, F. Sehnke, J. Sölter, G. Dror, S. Devadas, J. Schmidhuber, *Modeling Attacks on
-    Physical Unclonable Functions*, ACM CCS 2010. <https://eprint.iacr.org/2010/251>
+    Physical Unclonable Functions*, ACM CCS 2010. <https://eprint.iacr.org/2010/251> (abstract
+    read; full text not read)
 11. C. Helfmeier, C. Boit, D. Nedospasov, J.-P. Seifert, *Cloning Physically Unclonable
-    Functions*, IEEE HOST 2013. <https://doi.org/10.1109/HST.2013.6581556>
+    Functions*, IEEE HOST 2013. <https://doi.org/10.1109/HST.2013.6581556> (abstract read via an
+    index copy; full text not read)
 12. D. Merli, D. Schuster, F. Stumpf, G. Sigl, *Side-Channel Analysis of PUFs and Fuzzy
     Extractors*, TRUST 2011, LNCS 6740, pp. 33–47. <https://doi.org/10.1007/978-3-642-21599-5_3>
     (cited via [3]; not read in full)
