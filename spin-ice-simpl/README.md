@@ -239,6 +239,32 @@ zero field, damping 0.008; 17 are useful (reference flips 10–90 % and is not p
 - Modal preempted single containers during the run; each was restarted and every challenge
   has exactly one result.
 
+**11. Quasi-static: a good fingerprint, but a 1 % model error hides inside the honest noise**
+(`results/mumax-modal-qs-75-100mT.jsonl`, analysis `results/mumax-modal-qs-75-100mT-analysis.json`;
+Modal, L4, 7 December 2026). 60 challenges, 15 per band 75–85, 80–90, 85–95 and 90–100 mT, each
+8 fields relaxed under field and at zero field (no damping dependence by construction); 36 are
+informative (reference flips 10–90 % and is not plain saturation). Distances to the response of
+the reference sample at 5 nm cells:
+
+| | intra: field jitter 0.5° / 1 mT (2) | 1 % Msat model error (3) | inter: other sample (2) | 4 nm cells | 2.5 nm cells |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| all 36 | 9.0 / 10.1 % | 9.1 / 6.9 / 5.9 % | 25.6 / 26.4 % | 12.5 % | 9.9 % |
+| 80–90 mT (10) | 3.0 / 3.5 % | 5.5 / 6.0 / 3.2 % | 22.0 / 21.7 % | 7.8 % | 8.2 % |
+
+- **Fingerprint:** in 72 % of the informative challenges the nearer other sample is farther
+  than the worse of the two jittered repeats. 80–90 mT is the best band (intra about 3 %,
+  inter about 22 %); at 90–100 mT the jitter grows to 9–16 %.
+- **Model error:** for no challenge was the best of the three 1 %-error models farther from the
+  reference than the worse jittered repeat (mean 1.5 % against 12.8 %). In the quasi-static
+  protocol a model that is 1 % wrong reproduces the response about as well as the sample
+  itself. A public model (SIMPL) can therefore not rely on simulation being inaccurate; only
+  the time gap would remain, and literature search 3 found that inverted for a slow readout.
+- **Mesh:** 5 nm cells are not converged; 2.5 nm changes 10 % of the response, more than the
+  model error. Later runs need 2.5 nm (about 140 s per run instead of 18 s on an L4).
+- About 40 % of random challenges carry no information (nothing flips, or every island
+  saturates). A verifier has to choose challenges near the switching threshold of their
+  direction rather than draw them at random.
+
 ## What this does not show
 
 - **The gap is against flatspin, not against all simulators.** A smarter simulator could update
@@ -264,10 +290,11 @@ zero field, damping 0.008; 17 are useful (reference flips 10–90 % and is not p
 
 In order. Items 1 to 5 are needed before a first draft. Literature notes are in `literature/`.
 
-1. **Pulse regime** (5 ns done, result 10: damping still matters as much as a 1 % model error;
-   the quasi-static run at 75–100 mT with field jitter, model error, other samples and 4 / 2.5 nm
-   cells is running). The quasi-static protocol has no damping by construction; if it keeps a
-   window between honest repeat and model error, all later runs use it.
+1. **Pulse regime** (done, results 10 and 11). 5 ns pulses are still dynamic; the quasi-static
+   protocol gives a fingerprint (intra about 3 %, inter about 22 % at 80–90 mT) but no window
+   between intra-distance and a 1 % model error. Later runs use the quasi-static protocol,
+   2.5 nm cells and challenges chosen near the switching threshold; the private model (strong
+   PUF with a challenge budget) becomes the main line.
 2. **Damping calibration** (result 9, stopped early in the 0.5 ns regime). Repeat in the
    realistic regime only if item 1 shows that damping still matters.
 3. **Mesh convergence** with the protocol from item 1: 4, 3 and 2.5 nm cells (the MuMax3 rule

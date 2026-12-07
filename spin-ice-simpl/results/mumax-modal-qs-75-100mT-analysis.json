@@ -1,0 +1,96 @@
+{
+ "qs": {
+  "all": {
+   "n": 36,
+   "mean_dist_pct": {
+    "err0": 9.1,
+    "err1": 6.9,
+    "err2": 5.9,
+    "jit0": 9.0,
+    "jit1": 10.1,
+    "oth2": 25.6,
+    "oth3": 26.4,
+    "cell4": 12.5,
+    "cell2.5": 9.9
+   }
+  },
+  "75-85 mT": {
+   "n": 4,
+   "mean_dist_pct": {
+    "err0": 8.1,
+    "err1": 5.6,
+    "err2": 1.9,
+    "jit0": 7.5,
+    "jit1": 6.9,
+    "oth2": 14.4,
+    "oth3": 16.9,
+    "cell4": 10.0,
+    "cell2.5": 11.2
+   }
+  },
+  "80-90 mT": {
+   "n": 10,
+   "mean_dist_pct": {
+    "err0": 5.5,
+    "err1": 6.0,
+    "err2": 3.2,
+    "jit0": 3.0,
+    "jit1": 3.5,
+    "oth2": 22.0,
+    "oth3": 21.7,
+    "cell4": 7.8,
+    "cell2.5": 8.2
+   }
+  },
+  "85-95 mT": {
+   "n": 11,
+   "mean_dist_pct": {
+    "err0": 15.5,
+    "err1": 4.5,
+    "err2": 7.5,
+    "jit0": 8.2,
+    "jit1": 18.6,
+    "oth2": 25.5,
+    "oth3": 25.5,
+    "cell4": 11.8,
+    "cell2.5": 6.8
+   }
+  },
+  "90-100 mT": {
+   "n": 11,
+   "mean_dist_pct": {
+    "err0": 6.4,
+    "err1": 10.5,
+    "err2": 8.2,
+    "jit0": 15.7,
+    "jit1": 8.6,
+    "oth2": 33.2,
+    "oth3": 35.0,
+    "cell4": 18.4,
+    "cell2.5": 13.9
+   }
+  },
+  "per_challenge": {
+   "honest_jitter_max_pct": 12.8,
+   "model_error_min_pct": 1.5,
+   "other_sample_min_pct": 22.1,
+   "share_model_error_farther_than_jitter": 0.0,
+   "share_other_farther_than_jitter": 0.72
+  },
+  "sec_median": {
+   "ref": 18.15,
+   "err0": 18.9,
+   "err1": 18.549999999999997,
+   "err2": 19.95,
+   "jit0": 19.15,
+   "jit1": 19.35,
+   "oth2": 18.65,
+   "oth3": 20.7,
+   "cell4": 24.25,
+   "cell2.5": 142.2
+  }
+ },
+ "regime": {
+  "sec_median": {}
+ }
+}
