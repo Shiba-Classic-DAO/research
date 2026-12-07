@@ -1,9 +1,10 @@
 # Theory track: is predicting a spin-ice response P-complete?
 
-**Status, 7 December 2026 (evening): work in progress.** Proven: the problem is in P. Not proven: that
+**Status, 8 December 2026: work in progress.** Proven: the problem is in P. Not proven: that
 it is P-hard. What exists for hardness is a proof plan, single gadgets certified in floating point
 and re-checked in exact rational arithmetic (NOT chain, NAND, NOR, NAND with computed inputs), a
-native wire crossing, a spaced-out XOR whose output cannot yet be read out, and a proved
+native wire crossing, a readable XOR and a readable two-level NAND tree (under a timing rule
+checked per layout), and a proved
 far-field bound that is too weak for local certificates at today's island density.
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
@@ -238,6 +239,42 @@ signed (cancelling) bound does not hold under this clock, because a reset sets a
 1/D² and a pitch of about ten lattice units between unrelated wires would make the far field
 small enough. That would enlarge a layout by a constant factor only.
 
+### Third round (8 December 2026): the reader race and readable gates
+
+`compose_buffer.py`, output `compose-buffer-2026-12-07.txt` (re-run by the main loop, identical).
+
+**Cause of the failed XOR readout.** The clock evaluates A, B, C in this order inside one cycle,
+so in the first cycle every A island reads the initial 0 of its C predecessor, and these zeros
+travel ahead of the real signal (a NOT hop turns them into 1, a NAND that still sees a 0 outputs
+1). The front alone is harmless. The failure is a race at the gate: the reader r of gate g sits
+at distance 1 from an input s, and while s evaluates r still holds a function of g's previous
+value. When s falls 1→0 while g was 0 one step earlier, r pushes s up just when it must stay 0;
+with equal couplings (0.0375 each) the window of s is 2|J_true| − 2|J_r| = 0. A gate in class A
+is worse (its copy reader couples with +0.0525). The two islands flagged by this analysis are
+exactly the two tightest islands of the failed layout (−0.0244 and −0.004).
+
+**Composition rule (found, checked on these designs, not proven in general).**
+(G) gates only in classes B or C, with the reader on the side whose push is down when g = 1 (B:
+a NOT reader, C: a copy reader). (E) the input next to a gate's reader never falls to 0 while the
+other input was 1 one cycle earlier. (E) is a timing property of a whole layout, controlled by
+wire length (one three-hop macro is one cycle); `race_events()` counts its violations.
+
+| design | islands | float window | wrong (own / flatspin) | exact window | max η |
+| --- | ---: | ---: | --- | ---: | ---: |
+| XOR = NAND(NAND(a,¬b), NAND(¬a,b)), x in B, read by 6 hops | 47 | +0.0360 | 0/4, 0/4 | +0.036046 | 0.0152 |
+| the same, x in C | 49 | +0.0246 | 0/4, 0/4 | +0.024564 | 0.0100 |
+| two-level tree NAND(NAND(a,b), NAND(c,d)), x in B, read out | 47 | +0.0354 | 0/16, 0/16 | +0.035376 | 0.0153 |
+| the same, x in C | 49 | +0.0235 | 0/16, 0/16 | +0.023465 | 0.0099 |
+| control: same gates, wires 8/8 instead of 8/14 (one race event) | 41 | −0.0108 | 4/4, 3/4 | | |
+| control: x in class A | 43 | −0.0298 | 4/4, 4/4 | | |
+
+Every gate output in these designs is read and passed on; the race counter is 0 for the four
+positive designs and 1 for both controls. Limits: the XOR takes its literals from frozen sources
+(no shared n, so no fan-out inside it); (E) is checked on ideal traces from one start state, not
+guaranteed by a local rule; a delay-insensitive (monotone) discipline guarantees (E) but makes
+every gate monotone and so cannot carry hardness on its own. `compose_macro.chain_in_par` always
+demanded even parity; `compose_buffer.chain_in` fixes it.
+
 The window does not shrink with the length of the chain. The certificate can fail: at α = 0.05
 it reports negative slack for the NOR design and the simulation then gives wrong outputs.
 
@@ -251,10 +288,10 @@ it reports negative slack for the NOR design and the simulation then gives wrong
 2. **Far-field bound**: proved for areas (`farfield.md`), too weak at today's density. Missing:
    a lemma for islands on wires (curves) with a pitch P between unrelated wires, and a router
    that keeps that pitch.
-3. **Composition**: a gate whose reader sits next to an input with a transient fails (the XOR
-   output). Fix the reader placement, or add a buffer stage between two NAND levels; then a
-   readable XOR and a gadget library with fixed interfaces. With the native crossing, the
-   crossover from three XORs is no longer needed.
+3. **Composition**: gates can now be read and chained (third round) under the race rule (E),
+   checked per layout on traces. Missing: a delay schedule that guarantees (E) in deep circuits
+   (wire lengths per level), fan-out inside such layouts, the crossing inside a layout, and (E)
+   in the memoryless tile certificate of step 1.
 4. **Write-up** of the reduction (layout, class alignment by wire length mod 3, induction).
 5. **Lean**: the certificate is finite rational interval arithmetic. Lean can check it, and the
    induction can be formalised; then nobody has to trust the Python.

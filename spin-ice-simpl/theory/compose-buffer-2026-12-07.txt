@@ -1,0 +1,172 @@
+== diagnosis: compose_macro XOR with a 3-hop output chain on x (class A), all islands start at 0
+   gate class A: reader offsets satisfying (M3): none
+   gate class B: reader offsets satisfying (M3): [([1.0, 0.0], 'NOT'), ([-1.0, 0.0], 'NOT')]
+   gate class C: reader offsets satisfying (M3): [([0.5, 0.866], 'copy'), ([-0.5, -0.866], 'copy')]
+   67 islands; non-monotone: 48, of them C islands: 17
+   gate n (B): reader wnp_0 next to input a, J = +0.0375; push while s=0: [-1], while s=1: [-1, 1]
+   gate n (B): reader wnq_0 next to input b, J = +0.0375; push while s=0: [-1], while s=1: [-1, 1]
+   gate p (C): reader wpx_0 next to input pin, J = -0.0375; push while s=0: [-1], while s=1: [-1, 1]
+   gate q (C): reader wqx_0 next to input qin, J = -0.0375; push while s=0: [-1, 1], while s=1: [-1, 1]  HOSTILE
+   gate x (A): reader xo_0 next to input wqx_14, J = +0.0525; push while s=0: [-1, 1], while s=1: [-1, 1]  HOSTILE
+   wqx_11  (C) initial + first 8 evaluations, inputs (a,b)=00|01|10|11: 001001111 | 001001100 | 001001111 | 001001101
+   wqx_14  (C) initial + first 8 evaluations, inputs (a,b)=00|01|10|11: 000100111 | 000100110 | 000100111 | 000100110
+   x       (A) initial + first 8 evaluations, inputs (a,b)=00|01|10|11: 011101100 | 011101100 | 011101100 | 011101100
+   xo_0    (B) initial + first 8 evaluations, inputs (a,b)=00|01|10|11: 011101100 | 011101100 | 011101100 | 011101100
+   certificate: window -0.0244; tightest [('wqx_14', -0.0244), ('qin', -0.004), ('n', 0.0053)]  (the hostile inputs are the tightest islands)
+== XOR from three NANDs, x = NAND(NAND(a, NOT b), NAND(NOT a, b)); u, v in B, x in C; x read out by its reader and >= 3 further hops; filter: no hostile reader pair on a weak input
+  search: {'offsets': 36, 'chains': 28, 'meets': 6742, 'collide': 4592, 'near_x': 414, 'no_out': 5, 'audit': 1452, 'rule': 784, 'cert': 1}
+  u (0,0), v [-4.732  2.732], x [4.732 4.464], o [7.098 8.562]; wires u->x 9, v->x 15, x->o 6; audit: min foreign 1.732 ('x', 'wvx_13'), min self 1.732; float window +0.0246
+  C islands starting at 1 (falling, M1): 0; non-monotone islands: ['wux_3', 'wux_4', 'wux_5', 'wux_6', 'wux_7', 'wux_8', 'wvx_3', 'wvx_4', 'wvx_5', 'wvx_6', 'wvx_7', 'wvx_8', 'wvx_9', 'wvx_10', 'wvx_11', 'wvx_12', 'wvx_13', 'wvx_14', 'x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']; reader pairs 3, hostile none
+    gate u (B): reader wux_0 next to ui1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      ui1     (A) initial + evaluations 1..10 per input: 00111111111 | 00000000000 | 00111111111 | 00000000000
+      u       (B) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01000000000 | 01111111111
+      wux_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00111111111 | 00000000000
+    gate v (B): reader wvx_0 next to vi1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      vi1     (A) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00111111111
+      v       (B) initial + evaluations 1..10 per input: 01111111111 | 01000000000 | 01111111111 | 01111111111
+      wvx_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00000000000
+    gate x (C): reader wxo_0 next to wux_8 (true input J -0.0375), J -0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      wux_8   (B) initial + evaluations 1..10 per input: 01011111111 | 01011111111 | 01011000000 | 01011111111
+      x       (C) initial + evaluations 1..10 per input: 01101000000 | 01101001111 | 01101111111 | 01101000000
+      wxo_0   (A) initial + evaluations 1..10 per input: 00110100000 | 00110100111 | 00110111111 | 00110100000
+  ideal output wxo_5 over inputs ['a', 'b'] (binary order): [0, 1, 1, 0] -> o = f
+XOR3 + readout (49 isl, dmin 1.000) window +0.025, other_sublattice +0.109, reset +0.251, frozen +48.639, hold +1.883 | wrong own 0/4, flatspin 0/4
+   tightest: [('x', 0.0246), ('wux_6', 0.0326), ('wvx_3', 0.0403), ('wxo_1', 0.0403), ('u', 0.041), ('wvx_14', 0.0413)]
+  ExactCert [dyadic]: J max |exact - float| 2.8e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) +0.024564 at x; all conditions > 0 at eta = 0: True; max eta 0.01, re-verified exactly: True
+  exact slacks per kind: frozen +48.6385, hc>0 +0.9300, hold +1.8833, idle +0.1097, off +0.0128, on +0.0118, reset +0.2500
+== XOR from three NANDs, x = NAND(NAND(a, NOT b), NAND(NOT a, b)); u, v in B, x in B; x read out by its reader and >= 3 further hops; filter: no hostile reader pair on a weak input
+  search: {'offsets': 10, 'chains': 7, 'meets': 1376, 'collide': 902, 'near_x': 198, 'no_out': 0, 'audit': 8, 'rule': 36, 'cert': 1}
+  u (0,0), v [-2.366  4.098], x [4.732 5.464], o [9.464 8.196]; wires u->x 8, v->x 14, x->o 6; audit: min foreign 1.732 ('wxo_1', 'wvx_12'), min self 1.732; float window +0.0360
+  C islands starting at 1 (falling, M1): 0; non-monotone islands: ['wux_6', 'wux_7', 'wvx_3', 'wvx_4', 'wvx_5', 'wvx_6', 'wvx_7', 'wvx_8', 'wvx_9', 'wvx_10', 'wvx_11', 'wvx_12', 'wvx_13', 'x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']; reader pairs 3, hostile none
+    gate u (B): reader wux_0 next to ui1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      ui1     (A) initial + evaluations 1..10 per input: 00111111111 | 00000000000 | 00111111111 | 00000000000
+      u       (B) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01000000000 | 01111111111
+      wux_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00111111111 | 00000000000
+    gate v (B): reader wvx_0 next to vi1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      vi1     (A) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00111111111
+      v       (B) initial + evaluations 1..10 per input: 01111111111 | 01000000000 | 01111111111 | 01111111111
+      wvx_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00000000000
+    gate x (B): reader wxo_0 next to wux_7 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      wux_7   (A) initial + evaluations 1..10 per input: 00111111111 | 00111111111 | 00111000000 | 00111111111
+      x       (B) initial + evaluations 1..10 per input: 01101000000 | 01101001111 | 01101111111 | 01101000000
+      wxo_0   (C) initial + evaluations 1..10 per input: 00010111111 | 00010110000 | 00010000000 | 00010111111
+  ideal output wxo_5 over inputs ['a', 'b'] (binary order): [0, 1, 1, 0] -> o = f
+XOR3 + readout (47 isl, dmin 1.000) window +0.036, other_sublattice +0.114, reset +0.253, frozen +48.638, hold +1.878 | wrong own 0/4, flatspin 0/4
+   tightest: [('u', 0.036), ('v', 0.0375), ('x', 0.0407), ('wvx_13', 0.0419), ('wux_6', 0.0436), ('wvx_3', 0.0442)]
+  ExactCert [dyadic]: J max |exact - float| 4.2e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) +0.036046 at u; all conditions > 0 at eta = 0: True; max eta 0.0152, re-verified exactly: True
+  exact slacks per kind: frozen +48.6380, hc>0 +0.9270, hold +1.8784, idle +0.1137, off +0.0176, on +0.0185, reset +0.2529
+== control: the same search, keeping only layouts WITH a hostile reader pair on a weak input
+  search: {'offsets': 10, 'chains': 7, 'meets': 1376, 'collide': 902, 'near_x': 198, 'no_out': 0, 'audit': 16, 'rule': 16, 'cert': 3}
+  u (0,0), v [-2.366  4.098], x [4.732 5.464], o [9.464 8.196]; wires u->x 8, v->x 8, x->o 6; audit: min foreign 1.732 ('vi0_1', 'v'), min self 1.732; float window -0.0108
+  C islands starting at 1 (falling, M1): 0; non-monotone islands: ['wux_6', 'wux_7', 'wvx_3', 'wvx_4', 'wvx_5', 'wvx_6', 'wvx_7', 'x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']; reader pairs 3, hostile [('wux_7', 'wxo_0')]
+    gate u (B): reader wux_0 next to ui1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      ui1     (A) initial + evaluations 1..10 per input: 00111111111 | 00000000000 | 00111111111 | 00000000000
+      u       (B) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01000000000 | 01111111111
+      wux_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00111111111 | 00000000000
+    gate v (B): reader wvx_0 next to vi1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      vi1     (A) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00111111111
+      v       (B) initial + evaluations 1..10 per input: 01111111111 | 01000000000 | 01111111111 | 01111111111
+      wvx_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00000000000
+    gate x (B): reader wxo_0 next to wux_7 (true input J +0.0375), J +0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]  HOSTILE
+      wux_7   (A) initial + evaluations 1..10 per input: 00111111111 | 00111111111 | 00111000000 | 00111111111
+      x       (B) initial + evaluations 1..10 per input: 01100000000 | 01100111111 | 01100111111 | 01100000000
+      wxo_0   (C) initial + evaluations 1..10 per input: 00011111111 | 00011000000 | 00011000000 | 00011111111
+  ideal output wxo_5 over inputs ['a', 'b'] (binary order): [0, 1, 1, 0] -> o = f
+XOR3 control (hostile) (41 isl, dmin 1.000) window -0.011, other_sublattice +0.108, reset +0.255, frozen +48.638, hold +1.878 | wrong own 4/4, flatspin 3/4
+   tightest: [('wux_7', -0.0108), ('x', 0.0257), ('u', 0.036), ('v', 0.0378), ('wvx_1', 0.046), ('wux_6', 0.0471)]
+== control: x in class A with its copy reader (no reader position satisfies M3)
+  search: {'offsets': 1, 'chains': 1, 'meets': 268, 'collide': 180, 'near_x': 40, 'no_out': 0, 'audit': 96, 'rule': 0, 'cert': 3}
+  u (0,0), v [-4.098 -2.366], x [-0.866  5.964], o [2.866 9.696]; wires u->x 6, v->x 12, x->o 6; audit: min foreign 1.732 ('ui1_1', 'u'), min self 1.732; float window -0.0298
+  C islands starting at 1 (falling, M1): 0; non-monotone islands: ['u', 'v', 'wux_0', 'wux_1', 'wux_2', 'wux_3', 'wux_4', 'wux_5', 'wvx_0', 'wvx_1', 'wvx_2', 'wvx_3', 'wvx_4', 'wvx_5', 'wvx_6', 'wvx_7', 'wvx_8', 'wvx_9', 'wvx_10', 'wvx_11', 'x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']; reader pairs 3, hostile [('ui1', 'wux_0'), ('vi1', 'wvx_0'), ('wux_5', 'wxo_0')]
+    gate u (C): reader wux_0 next to ui1 (true input J -0.0375), J -0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]  HOSTILE
+      ui1     (B) initial + evaluations 1..10 per input: 00111111111 | 00000000000 | 00111111111 | 00000000000
+      u       (C) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01000000000 | 01111111111
+      wux_0   (A) initial + evaluations 1..10 per input: 00111111111 | 00111111111 | 00100000000 | 00111111111
+    gate v (C): reader wvx_0 next to vi1 (true input J -0.0375), J -0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]  HOSTILE
+      vi1     (B) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00111111111
+      v       (C) initial + evaluations 1..10 per input: 01111111111 | 01000000000 | 01111111111 | 01111111111
+      wvx_0   (A) initial + evaluations 1..10 per input: 00111111111 | 00100000000 | 00111111111 | 00111111111
+    gate x (A): reader wxo_0 next to wux_5 (true input J +0.0525), J +0.0525, push while s=0 [-1, 1], while s=1 [-1, 1]  HOSTILE
+      wux_5   (C) initial + evaluations 1..10 per input: 01011111111 | 01011111111 | 01010000000 | 01011111111
+      x       (A) initial + evaluations 1..10 per input: 01010100000 | 01010101111 | 01010111111 | 01010100000
+      wxo_0   (B) initial + evaluations 1..10 per input: 01010100000 | 01010101111 | 01010111111 | 01010100000
+  ideal output wxo_5 over inputs ['a', 'b'] (binary order): [1, 0, 0, 1] -> o = NOT f
+XOR3 control (x in A) (43 isl, dmin 1.000) window -0.030, other_sublattice +0.038, reset +0.232, frozen +48.551, hold +1.841 | wrong own 4/4, flatspin 4/4
+   tightest: [('wux_5', -0.0298), ('ui1', -0.0037), ('vi1', -0.0025), ('wvx_1', 0.0376), ('wvx_11', 0.038), ('u', 0.0393)]
+== two-level NAND tree x = NAND(NAND(a, b), NAND(c, d)); u, v in B, x in B; read out
+  search: {'offsets': 4, 'chains': 2, 'meets': 1360, 'collide': 886, 'near_x': 198, 'no_out': 0, 'audit': 8, 'rule': 64, 'cert': 1}
+  u (0,0), v [ 2.366 -4.098], x [7.098 1.366], o [11.83   4.098]; wires u->x 14, v->x 8, x->o 6; audit: min foreign 1.732 ('wxo_1', 'wux_12'), min self 1.732; float window +0.0354
+  C islands starting at 1 (falling, M1): 0; non-monotone islands: ['wux_3', 'wux_4', 'wux_5', 'wux_6', 'wux_7', 'wux_8', 'wux_9', 'wux_10', 'wux_11', 'wux_12', 'wux_13', 'wvx_6', 'wvx_7', 'x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']; reader pairs 3, hostile none
+    gate u (B): reader wux_0 next to ui1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      ui1     (A) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00000000000 | 00000000000
+      u       (B) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01111111111 | 01111111111
+      wux_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00000000000 | 00000000000
+    gate v (B): reader wvx_0 next to vi1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      vi1     (A) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00111111111
+      v       (B) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01111111111 | 01000000000
+      wvx_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00000000000 | 00111111111
+    gate x (B): reader wxo_0 next to wvx_7 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      wvx_7   (A) initial + evaluations 1..10 per input: 00111111111 | 00111111111 | 00111111111 | 00111000000
+      x       (B) initial + evaluations 1..10 per input: 01101000000 | 01101000000 | 01101000000 | 01101111111
+      wxo_0   (C) initial + evaluations 1..10 per input: 00010111111 | 00010111111 | 00010111111 | 00010000000
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd'] (binary order): [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1] -> o = f
+tree + readout (47 isl, dmin 1.000) window +0.035, other_sublattice +0.112, reset +0.252, frozen +48.634, hold +1.875 | wrong own 0/16, flatspin 0/16
+   tightest: [('wux_3', 0.0354), ('v', 0.0358), ('u', 0.037), ('x', 0.0407), ('wux_1', 0.0417), ('wux_13', 0.042)]
+  ExactCert [dyadic]: J max |exact - float| 4.2e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) +0.035376 at wux_3; all conditions > 0 at eta = 0: True; max eta 0.0153, re-verified exactly: True
+  exact slacks per kind: frozen +48.6343, hc>0 +0.9260, hold +1.8752, idle +0.1114, off +0.0178, on +0.0175, reset +0.2517
+== two-level NAND tree x = NAND(NAND(a, b), NAND(c, d)); u, v in B, x in C; read out
+  search: {'offsets': 30, 'chains': 21, 'meets': 8826, 'collide': 6090, 'near_x': 526, 'no_out': 1, 'audit': 1488, 'rule': 900, 'cert': 1}
+  u (0,0), v [ 4.732 -2.732], x [9.464 1.732], o [11.83  5.83]; wires u->x 15, v->x 9, x->o 6; audit: min foreign 1.732 ('wux_1', 'ui0_1'), min self 1.732; float window +0.0235
+  C islands starting at 1 (falling, M1): 0; non-monotone islands: ['wux_3', 'wux_4', 'wux_5', 'wux_6', 'wux_7', 'wux_8', 'wux_9', 'wux_10', 'wux_11', 'wux_12', 'wux_13', 'wux_14', 'wvx_3', 'wvx_4', 'wvx_5', 'wvx_6', 'wvx_7', 'wvx_8', 'x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']; reader pairs 3, hostile none
+    gate u (B): reader wux_0 next to ui1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      ui1     (A) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00000000000 | 00000000000
+      u       (B) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01111111111 | 01111111111
+      wux_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00000000000 | 00000000000
+    gate v (B): reader wvx_0 next to vi1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      vi1     (A) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00111111111
+      v       (B) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01111111111 | 01000000000
+      wvx_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00000000000 | 00111111111
+    gate x (C): reader wxo_0 next to wvx_8 (true input J -0.0375), J -0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      wvx_8   (B) initial + evaluations 1..10 per input: 01011111111 | 01011111111 | 01011111111 | 01011000000
+      x       (C) initial + evaluations 1..10 per input: 01101000000 | 01101000000 | 01101000000 | 01101111111
+      wxo_0   (A) initial + evaluations 1..10 per input: 00110100000 | 00110100000 | 00110100000 | 00110111111
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd'] (binary order): [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1] -> o = f
+tree + readout (49 isl, dmin 1.000) window +0.023, other_sublattice +0.109, reset +0.250, frozen +48.634, hold +1.880 | wrong own 0/16, flatspin 0/16
+   tightest: [('x', 0.0235), ('wvx_6', 0.0319), ('wux_14', 0.0373), ('wxo_1', 0.0385), ('wux_3', 0.0388), ('v', 0.0407)]
+  ExactCert [dyadic]: J max |exact - float| 4.2e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) +0.023465 at x; all conditions > 0 at eta = 0: True; max eta 0.00986, re-verified exactly: True
+  exact slacks per kind: frozen +48.6344, hc>0 +0.9300, hold +1.8805, idle +0.1085, off +0.0116, on +0.0119, reset +0.2499
+
+######## addendum (same day, after the main run): compose_buffer.race_events and a cleaner class-A control
+== addendum: race events (E) per (gate, input next to the reader, reader): (falls against the reader, other evaluations against it)
+   designs rebuilt with the same deterministic search as above
+   compose_macro XOR + 3-hop readout (window -0.0244): {('n', 'a', 'wnp_0'): (0, 0), ('n', 'b', 'wnq_0'): (0, 0), ('p', 'pin', 'wpx_0'): (0, 0), ('q', 'qin', 'wqx_0'): (0, 4), ('x', 'wqx_14', 'xo_0'): (6, 0)}
+   XOR3 B/C (+0.0246): 49 isl, window +0.0246: {('u', 'ui1', 'wux_0'): (0, 0), ('v', 'vi1', 'wvx_0'): (0, 0), ('x', 'wux_8', 'wxo_0'): (0, 0)}
+   XOR3 B/B (+0.0360): 47 isl, window +0.0360: {('u', 'ui1', 'wux_0'): (0, 0), ('v', 'vi1', 'wvx_0'): (0, 0), ('x', 'wux_7', 'wxo_0'): (0, 0)}
+   control hostile B/B (-0.0108): 41 isl, window -0.0108: {('u', 'ui1', 'wux_0'): (0, 0), ('v', 'vi1', 'wvx_0'): (0, 0), ('x', 'wux_7', 'wxo_0'): (1, 0)}
+   tree B/B (+0.0354): 47 isl, window +0.0354: {('u', 'ui1', 'wux_0'): (0, 0), ('v', 'vi1', 'wvx_0'): (0, 0), ('x', 'wvx_7', 'wxo_0'): (0, 0)}
+   tree B/C (+0.0235): 49 isl, window +0.0235: {('u', 'ui1', 'wux_0'): (0, 0), ('v', 'vi1', 'wvx_0'): (0, 0), ('x', 'wvx_8', 'wxo_0'): (0, 0)}
+== addendum control: x in class A with u, v in class B (as in the good designs)
+  search: {'offsets': 11, 'chains': 8, 'meets': 152, 'collide': 74, 'near_x': 16, 'no_out': 0, 'audit': 4, 'rule': 0, 'cert': 3}
+  u (0,0), v [-4.098  2.366], x [1.5   5.598], o [ 2.866 10.696]; wires u->x 7, v->x 7, x->o 6; audit: min foreign 1.732 ('vi0_1', 'v'), min self 1.732; float window -0.0343
+  C islands starting at 1 (falling, M1): 0; non-monotone islands: ['wux_6', 'wvx_6', 'x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']; reader pairs 3, hostile [('wux_6', 'wxo_0')]
+    gate u (B): reader wux_0 next to ui1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      ui1     (A) initial + evaluations 1..10 per input: 00111111111 | 00000000000 | 00111111111 | 00000000000
+      u       (B) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01000000000 | 01111111111
+      wux_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00000000000 | 00111111111 | 00000000000
+    gate v (B): reader wvx_0 next to vi1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+      vi1     (A) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00111111111
+      v       (B) initial + evaluations 1..10 per input: 01111111111 | 01000000000 | 01111111111 | 01111111111
+      wvx_0   (C) initial + evaluations 1..10 per input: 00000000000 | 00111111111 | 00000000000 | 00000000000
+    gate x (A): reader wxo_0 next to wux_6 (true input J +0.0525), J +0.0525, push while s=0 [-1, 1], while s=1 [-1, 1]  HOSTILE
+      wux_6   (C) initial + evaluations 1..10 per input: 01111111111 | 01111111111 | 01110000000 | 01111111111
+      x       (A) initial + evaluations 1..10 per input: 01000000000 | 01000111111 | 01000111111 | 01000000000
+      wxo_0   (B) initial + evaluations 1..10 per input: 01000000000 | 01000111111 | 01000111111 | 01000000000
+  race events (E) per (gate, input next to its reader): (falls against the reader, other evaluations against it): {('u', 'ui1', 'wux_0'): (0, 0), ('v', 'vi1', 'wvx_0'): (0, 0), ('x', 'wux_6', 'wxo_0'): (1, 0)}
+  ideal output wxo_5 over inputs ['a', 'b'] (binary order): [1, 0, 0, 1] -> o = NOT f
+XOR3 control (u, v in B, x in A) (39 isl, dmin 1.000) window -0.034, other_sublattice +0.038, reset +0.241, frozen +48.628, hold +1.836 | wrong own 4/4, flatspin 3/4
+   tightest: [('wux_6', -0.0343), ('wux_5', 0.0297), ('v', 0.0399), ('u', 0.0409), ('wvx_6', 0.0427), ('wux_3', 0.0464)]
+   race events: {('u', 'ui1', 'wux_0'): (0, 0), ('v', 'vi1', 'wvx_0'): (0, 0), ('x', 'wux_6', 'wxo_0'): (1, 0)}
