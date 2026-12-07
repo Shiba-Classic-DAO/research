@@ -1,0 +1,49 @@
+{
+ "n_informative": 34,
+ "intra_unmasked_pct": {
+  "jit0": 9.6,
+  "jit1": 12.6
+ },
+ "rates": [
+  {
+   "k": 1,
+   "genuine_mean_pct": 8.3,
+   "impostor_mean_pct": 22.5,
+   "best_threshold_pct": 5.5,
+   "FRR": 0.3888,
+   "FAR": 0.0907
+  },
+  {
+   "k": 2,
+   "genuine_mean_pct": 8.2,
+   "impostor_mean_pct": 22.4,
+   "best_threshold_pct": 13.0,
+   "FRR": 0.2281,
+   "FAR": 0.188
+  },
+  {
+   "k": 4,
+   "genuine_mean_pct": 8.2,
+   "impostor_mean_pct": 22.5,
+   "best_threshold_pct": 14.0,
+   "FRR": 0.1298,
+   "FAR": 0.1205
+  },
+  {
+   "k": 8,
+   "genuine_mean_pct": 8.2,
+   "impostor_mean_pct": 22.4,
+   "best_threshold_pct": 14.5,
+   "FRR": 0.0331,
+   "FAR": 0.0658
+  },
+  {
+   "k": 16,
+   "genuine_mean_pct": 8.2,
+   "impostor_mean_pct": 22.4,
+   "best_threshold_pct": 13.5,
+   "FRR": 0.0018,
+   "FAR": 0.0053
+  }
+ ]
+}

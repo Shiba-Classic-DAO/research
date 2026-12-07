@@ -1,0 +1,251 @@
+{
+ "n_cases": 24,
+ "kept_mean": 35.5,
+ "heldout_err_mean_pct": 6.4,
+ "heldout_err_median_pct": 1.2,
+ "share_cases_err_zero": 0.5,
+ "inter_on_kept_mean_pct": 24.4,
+ "share_cases_err_below_inter": 0.96,
+ "per_case": [
+  {
+   "seed": 7000,
+   "enrol": [
+    "ref",
+    "jit0"
+   ],
+   "kept": 36,
+   "err_pct": 0.0,
+   "inter_pct": 13.3
+  },
+  {
+   "seed": 7000,
+   "enrol": [
+    "ref",
+    "jit1"
+   ],
+   "kept": 40,
+   "err_pct": 10.0,
+   "inter_pct": 17.0
+  },
+  {
+   "seed": 7000,
+   "enrol": [
+    "jit0",
+    "jit1"
+   ],
+   "kept": 36,
+   "err_pct": 0.0,
+   "inter_pct": 13.3
+  },
+  {
+   "seed": 7001,
+   "enrol": [
+    "ref",
+    "jit0"
+   ],
+   "kept": 34,
+   "err_pct": 29.4,
+   "inter_pct": 38.2
+  },
+  {
+   "seed": 7001,
+   "enrol": [
+    "ref",
+    "jit1"
+   ],
+   "kept": 25,
+   "err_pct": 4.0,
+   "inter_pct": 32.8
+  },
+  {
+   "seed": 7001,
+   "enrol": [
+    "jit0",
+    "jit1"
+   ],
+   "kept": 29,
+   "err_pct": 17.2,
+   "inter_pct": 35.2
+  },
+  {
+   "seed": 7002,
+   "enrol": [
+    "ref",
+    "jit0"
+   ],
+   "kept": 39,
+   "err_pct": 0.0,
+   "inter_pct": 27.2
+  },
+  {
+   "seed": 7002,
+   "enrol": [
+    "ref",
+    "jit1"
+   ],
+   "kept": 39,
+   "err_pct": 0.0,
+   "inter_pct": 27.2
+  },
+  {
+   "seed": 7002,
+   "enrol": [
+    "jit0",
+    "jit1"
+   ],
+   "kept": 40,
+   "err_pct": 2.5,
+   "inter_pct": 28.0
+  },
+  {
+   "seed": 7006,
+   "enrol": [
+    "ref",
+    "jit0"
+   ],
+   "kept": 35,
+   "err_pct": 0.0,
+   "inter_pct": 14.9
+  },
+  {
+   "seed": 7006,
+   "enrol": [
+    "ref",
+    "jit1"
+   ],
+   "kept": 40,
+   "err_pct": 12.5,
+   "inter_pct": 17.0
+  },
+  {
+   "seed": 7006,
+   "enrol": [
+    "jit0",
+    "jit1"
+   ],
+   "kept": 35,
+   "err_pct": 0.0,
+   "inter_pct": 14.9
+  },
+  {
+   "seed": 7007,
+   "enrol": [
+    "ref",
+    "jit0"
+   ],
+   "kept": 39,
+   "err_pct": 0.0,
+   "inter_pct": 16.9
+  },
+  {
+   "seed": 7007,
+   "enrol": [
+    "ref",
+    "jit1"
+   ],
+   "kept": 40,
+   "err_pct": 2.5,
+   "inter_pct": 18.0
+  },
+  {
+   "seed": 7007,
+   "enrol": [
+    "jit0",
+    "jit1"
+   ],
+   "kept": 39,
+   "err_pct": 0.0,
+   "inter_pct": 16.9
+  },
+  {
+   "seed": 7008,
+   "enrol": [
+    "ref",
+    "jit0"
+   ],
+   "kept": 37,
+   "err_pct": 5.4,
+   "inter_pct": 33.0
+  },
+  {
+   "seed": 7008,
+   "enrol": [
+    "ref",
+    "jit1"
+   ],
+   "kept": 38,
+   "err_pct": 7.9,
+   "inter_pct": 35.3
+  },
+  {
+   "seed": 7008,
+   "enrol": [
+    "jit0",
+    "jit1"
+   ],
+   "kept": 35,
+   "err_pct": 0.0,
+   "inter_pct": 32.6
+  },
+  {
+   "seed": 7010,
+   "enrol": [
+    "ref",
+    "jit0"
+   ],
+   "kept": 35,
+   "err_pct": 0.0,
+   "inter_pct": 8.6
+  },
+  {
+   "seed": 7010,
+   "enrol": [
+    "ref",
+    "jit1"
+   ],
+   "kept": 35,
+   "err_pct": 0.0,
+   "inter_pct": 8.6
+  },
+  {
+   "seed": 7010,
+   "enrol": [
+    "jit0",
+    "jit1"
+   ],
+   "kept": 40,
+   "err_pct": 12.5,
+   "inter_pct": 10.5
+  },
+  {
+   "seed": 7011,
+   "enrol": [
+    "ref",
+    "jit0"
+   ],
+   "kept": 23,
+   "err_pct": 0.0,
+   "inter_pct": 41.7
+  },
+  {
+   "seed": 7011,
+   "enrol": [
+    "ref",
+    "jit1"
+   ],
+   "kept": 26,
+   "err_pct": 11.5,
+   "inter_pct": 43.8
+  },
+  {
+   "seed": 7011,
+   "enrol": [
+    "jit0",
+    "jit1"
+   ],
+   "kept": 37,
+   "err_pct": 37.8,
+   "inter_pct": 41.6
+  }
+ ]
+}

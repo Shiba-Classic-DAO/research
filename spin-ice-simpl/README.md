@@ -375,9 +375,8 @@ samples 2–6 (15 sample pairs).
   54 % of cases); the inter-distance on the kept islands is 21.3 %; the error is below that
   inter-distance in 91 % of cases. Masking is the standard remedy in PUFs and works here, but
   the tail (a few challenges with large error) remains.
-- **Consequence:** the challenge class matters more than expected. Random-angle challenges
-  (results 11, 12) were more reproducible on 10–15 seeds. Running: the same statistics run with
-  random-angle challenges (`--mode statsr`, 12 challenges) for a like-for-like comparison.
+- ~~Consequence: the challenge class matters more than expected.~~ **Withdrawn by result 16:**
+  random-angle challenges measured the same way are no more reproducible (12.3 % intra).
 
 **15. With the measured astroid, the point-dipole model is still further off than another
 sample** (`results/mumax-single-island-astroid-2.5nm.jsonl`, `…-astroid-fit.json`,
@@ -424,13 +423,53 @@ at angles 2.5–80° to the long axis against the magnetisation.
   published. The question becomes the cost of the cheapest model that reaches the
   intra-distance.
 
+**16. The intra-distance is about 10 % for both challenge classes; authentication needs about
+16 challenges** (`results/mumax-modal-stats-random-80-90mT.jsonl`, `…-random-analysis.json`,
+`…-random-masking.json`, `results/authentication-rates-pooled.json`; script
+`scripts/auth_estimate.py`; Modal L4, 2.5 nm, 7 December 2026, 3.33 $). Same set-up as result
+14 with uniformly random field angles (the class of results 11 and 12), 12 challenges, 8 of them
+informative.
+
+| informative challenges | random angles (8) | near-diagonal (26, result 14) |
+| --- | ---: | ---: |
+| intra-distance, mean | 12.3 % [6.2, 19.4] | 10.7 % [7.4, 14.0] |
+| inter-distance, mean | 29.9 % [21.0, 39.2] | 26.7 % [23.2, 30.5] |
+| held-out error after masking | 6.4 % (median 1.2 %) | 6.5 % (median 0 %) |
+| inter-distance on kept islands | 24.4 % | 21.3 % |
+
+- **Correction of results 11 and 12:** their intra-distance of 3.3–3.8 % is too optimistic.
+  It came from one jitter draw per challenge on 10–15 challenges, partly pre-selected as
+  informative. Over 34 informative challenges with two jitter draws each, the intra-distance
+  without masking is 9.6 % (first draw) and 12.6 % (second draw). The inter-distance (about
+  22–27 %) stands. The challenge class is not the cause (withdraws the consequence drawn in
+  result 14).
+- **Authentication with masking** (pooled 34 informative challenges; enrolment = two
+  measurements, only agreeing islands kept; genuine = third measurement; impostor = one of
+  samples 2–6 throughout; k challenges summed, best threshold):
+
+| challenges k | genuine | impostor | threshold | false reject | false accept |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 8.3 % | 22.5 % | 5.5 % | 39 % | 9 % |
+| 4 | 8.2 % | 22.5 % | 14 % | 13 % | 12 % |
+| 8 | 8.2 % | 22.4 % | 14.5 % | 3.3 % | 6.6 % |
+| 16 | 8.2 % | 22.4 % | 13.5 % | 0.2 % | 0.5 % |
+
+- The rates fall quickly with k: about 16 challenges (16 × 8 pulses) separate the genuine
+  sample from another one at the 0.5 % level. Only 5 impostor samples and 34 challenges are
+  behind this (at k = 16 the draws overlap heavily); rates below 0.1 % cannot be measured from
+  this data, and real targets (10⁻⁶) need more samples or a model of the distributions.
+- **Key:** a crude sketch with masking gives 35.5 × (0.5 − h₂(0.065)) ≈ 5 bits per challenge
+  (per-bit entropy from 6 samples, correlations ignored, so an upper estimate). A 128-bit key
+  would need on the order of 25 or more challenges, if they are independent, which is not yet
+  shown. Authentication is the realistic use of a 40-island array; a key needs larger arrays.
+
 ## Where this leaves the two models (7 December 2026, after result 11)
 
 **Private model (strong PUF, CRPs from enrolment kept secret): works in simulation.**
-- Inter-distance (about 22 % at 80–90 mT) is well above intra-distance (about 3 %), so a
-  verifier holding enrolment CRPs tells the genuine sample from another one. **Holds for
-  random-angle challenges only** (result 14): near-diagonal challenges give about 11 % intra;
-  there the verifier needs dark-bit masking, and the challenge class must be chosen with care.
+- Inter-distance (about 22 % at 80–90 mT) is well above intra-distance, so a verifier holding
+  enrolment CRPs tells the genuine sample from another one. **Corrected by result 16:** the
+  intra-distance is about 10 %, not 3 %; with dark-bit masking it is about 6.5 %, and about
+  16 challenges reach false-reject and false-accept rates near 0.5 %.
 - The model-error result hardly hurts here: an attacker would need a 1 %-accurate model of
   this particular sample, i.e. the sample in hand and every island characterised. Without it,
   the generic model is as far off as another sample.
@@ -497,12 +536,13 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    budget) the main line.
 2. **Damping calibration** (result 9). Not needed in the quasi-static protocol, which does not
    depend on damping. Only relevant again if a fast (pulsed) readout is pursued.
-3. **Mesh convergence** (done, result 12): 2.5 nm is converged; result 11 holds there.
+3. **Mesh convergence** (done, result 12): 2.5 nm is converged; result 11 holds there (its intra-distance corrected by result 16).
 3a. **Uniqueness with targeted challenges** (done, result 14): near-diagonal challenges give
    intra about 11 %, inter about 26 %; dark-bit masking brings the held-out error to 6.5 %.
-   Running: the same with random-angle challenges (`--mode statsr`, 12 challenges, about 4 $).
-   Then: key length after masking and a concrete code (repetition or BCH) from the measured
-   distributions, written down with formulas and a script that recomputes every number.
+   Random angles (result 16) are no better; authentication needs about 16 challenges.
+   Next: more impostor samples (rates below 0.1 %), a model of the distance distributions,
+   and a concrete code (repetition or BCH) for a key, written down with formulas and a script
+   that recomputes every number. Modal budget left in December: about 6.5 $.
 3b. **Cheap attacker model** (done for flatspin, results 13 and 15: 32 % off on informative challenges even with the measured astroid; SIMPL, question 2 and 3 above): the same samples and challenges in
    flatspin (point dipoles) against MuMax3. If flatspin stays within the intra-distance, the
    attacker has a fast model; measure its time per response against the device's.

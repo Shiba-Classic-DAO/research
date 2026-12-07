@@ -1,0 +1,195 @@
+{
+ "rows": 12,
+ "all": {
+  "n": 12,
+  "intra_mean_pct": 8.3,
+  "intra_ci95": [
+   4.0,
+   13.7
+  ],
+  "intra_max_pct": 42.5,
+  "inter_mean_pct": 22.6,
+  "inter_ci95": [
+   14.0,
+   31.4
+  ],
+  "share_intra_below_every_inter": 0.17
+ },
+ "informative": {
+  "n": 8,
+  "intra_mean_pct": 12.3,
+  "intra_ci95": [
+   6.2,
+   19.4
+  ],
+  "intra_max_pct": 42.5,
+  "inter_mean_pct": 29.9,
+  "inter_ci95": [
+   21.0,
+   39.2
+  ],
+  "share_intra_below_every_inter": 0.25
+ },
+ "bit_minus_share_all": 0.253,
+ "per_bit_entropy_estimate_bits": 0.524,
+ "share_bits_same_in_all_6_samples": 0.388,
+ "per_challenge": [
+  {
+   "seed": 7000,
+   "flip_frac": 0.225,
+   "informative": true,
+   "intra_ref_jit": [
+    10.0,
+    0.0
+   ],
+   "intra_jit_jit": 10.0,
+   "inter_mean": 20.7,
+   "inter_min": 2.5,
+   "intra_lt_inter_min": false
+  },
+  {
+   "seed": 7001,
+   "flip_frac": 0.425,
+   "informative": true,
+   "intra_ref_jit": [
+    15.0,
+    37.5
+   ],
+   "intra_jit_jit": 27.5,
+   "inter_mean": 45.0,
+   "inter_min": 17.5,
+   "intra_lt_inter_min": false
+  },
+  {
+   "seed": 7002,
+   "flip_frac": 0.2,
+   "informative": true,
+   "intra_ref_jit": [
+    2.5,
+    2.5
+   ],
+   "intra_jit_jit": 0.0,
+   "inter_mean": 30.2,
+   "inter_min": 10.0,
+   "intra_lt_inter_min": true
+  },
+  {
+   "seed": 7003,
+   "flip_frac": 0.05,
+   "informative": false,
+   "intra_ref_jit": [
+    2.5,
+    0.0
+   ],
+   "intra_jit_jit": 2.5,
+   "inter_mean": 14.3,
+   "inter_min": 0.0,
+   "intra_lt_inter_min": false
+  },
+  {
+   "seed": 7004,
+   "flip_frac": 0.0,
+   "informative": false,
+   "intra_ref_jit": [
+    0.0,
+    0.0
+   ],
+   "intra_jit_jit": 0.0,
+   "inter_mean": 0.0,
+   "inter_min": 0.0,
+   "intra_lt_inter_min": false
+  },
+  {
+   "seed": 7005,
+   "flip_frac": 0.0,
+   "informative": false,
+   "intra_ref_jit": [
+    0.0,
+    0.0
+   ],
+   "intra_jit_jit": 0.0,
+   "inter_mean": 3.3,
+   "inter_min": 0.0,
+   "intra_lt_inter_min": false
+  },
+  {
+   "seed": 7006,
+   "flip_frac": 0.15,
+   "informative": true,
+   "intra_ref_jit": [
+    12.5,
+    0.0
+   ],
+   "intra_jit_jit": 12.5,
+   "inter_mean": 17.0,
+   "inter_min": 5.0,
+   "intra_lt_inter_min": false
+  },
+  {
+   "seed": 7007,
+   "flip_frac": 0.4,
+   "informative": true,
+   "intra_ref_jit": [
+    2.5,
+    0.0
+   ],
+   "intra_jit_jit": 2.5,
+   "inter_mean": 23.7,
+   "inter_min": 0.0,
+   "intra_lt_inter_min": false
+  },
+  {
+   "seed": 7008,
+   "flip_frac": 0.575,
+   "informative": true,
+   "intra_ref_jit": [
+    7.5,
+    5.0
+   ],
+   "intra_jit_jit": 12.5,
+   "inter_mean": 38.2,
+   "inter_min": 20.0,
+   "intra_lt_inter_min": true
+  },
+  {
+   "seed": 7009,
+   "flip_frac": 0.0,
+   "informative": false,
+   "intra_ref_jit": [
+    0.0,
+    0.0
+   ],
+   "intra_jit_jit": 0.0,
+   "inter_mean": 14.0,
+   "inter_min": 0.0,
+   "intra_lt_inter_min": false
+  },
+  {
+   "seed": 7010,
+   "flip_frac": 0.125,
+   "informative": true,
+   "intra_ref_jit": [
+    12.5,
+    12.5
+   ],
+   "intra_jit_jit": 0.0,
+   "inter_mean": 11.7,
+   "inter_min": 0.0,
+   "intra_lt_inter_min": false
+  },
+  {
+   "seed": 7011,
+   "flip_frac": 0.55,
+   "informative": true,
+   "intra_ref_jit": [
+    42.5,
+    35.0
+   ],
+   "intra_jit_jit": 7.5,
+   "inter_mean": 52.7,
+   "inter_min": 37.5,
+   "intra_lt_inter_min": false
+  }
+ ],
+ "code_offset_sketch_bits_per_response": -0.6
+}
