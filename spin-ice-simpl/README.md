@@ -224,7 +224,7 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    asks for 0.25–0.5 exchange lengths, about 1.3–2.5 nm for permalloy).
 4. **A larger micromagnetic array** (8 x 8 cells, 144 islands), compared with the published
    clocking amplitudes for the same islands (75–76.5 mT).
-5. **Decide the security model, then the budget.** With a public description (SIMPL) an attacker
+5. **Both security models, side by side** (decided 7 December 2026). With a public description (SIMPL) an attacker
    can generate unlimited training pairs offline, so a challenge budget protects nothing and a
    key derived from responses is not secret: only time-bounded authentication remains, and the
    object must answer faster than any parallel simulation (t_Pred ≥ 2·t_Lat + k·t_Meas,
