@@ -616,6 +616,9 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    logic literature first. (b) Hoeffding-type bounds on FRR and FAR as a function of the
    number of challenges, under stated independence assumptions (see the review, C5 and C7).
    Both could be machine-checked in Lean.
+   Started 7 December 2026: [theory/THEORY.md](theory/THEORY.md) (P-completeness for designed
+   arrays with three island orientations and a three-phase field clock; gates certified by
+   computer, the full proof is open).
 
 ## Reproduce
 

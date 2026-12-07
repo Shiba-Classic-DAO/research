@@ -1,0 +1,5 @@
+NOT chain 6                  window +0.051, other_sublattice +0.234, reset +0.236, frozen +48.646, hold +2.048 | wrong own 0/2, flatspin 0/2
+NOT chain 12                 window +0.051, other_sublattice +0.232, reset +0.232, frozen +48.646, hold +2.047 | wrong own 0/2, flatspin 0/2
+NOT chain 24                 window +0.050, other_sublattice +0.231, reset +0.230, frozen +48.646, hold +2.047 | wrong own 0/2, flatspin 0/2
+NAND + fan-out 2 + chains    window +0.040, other_sublattice +0.144, reset +0.188, frozen +48.507, hold +1.909 | wrong own 0/4, flatspin 0/4
+NOR + fan-out 2 + chains     window +0.040, other_sublattice +0.101, reset +0.147, frozen +48.580, hold +1.880 | wrong own 0/4, flatspin 0/4
