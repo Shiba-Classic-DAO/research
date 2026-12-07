@@ -616,6 +616,11 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    logic literature first. (b) Hoeffding-type bounds on FRR and FAR as a function of the
    number of challenges, under stated independence assumptions (see the review, C5 and C7).
    Both could be machine-checked in Lean.
+   (b) done 7 December 2026: [theory/frr_far.md](theory/frr_far.md). FRR and FAR are bounded by
+   exp(-k KL) and exp(-2k m^2 (tau-p)^2) under stated assumptions (independent challenges, FAR per
+   impostor sample). The bounds hold against every measured rate but are loose by one to three
+   orders of magnitude, and with 34 challenges the estimated means leave no rigorous gap between
+   genuine and impostor: no guaranteed challenge count follows from the data yet.
    Started 7 December 2026: [theory/THEORY.md](theory/THEORY.md) (P-completeness, in the
    parallel-threshold (budrikis) switching model, for designed
    arrays with three island orientations and a three-phase field clock; gates certified by

@@ -1,0 +1,137 @@
+FRR/FAR bounds for the authentication protocol (theory/frr_far.md)
+==============================================================================
+
+[0] Input guards
+  [PASS] 42 challenge rows in the two statistics files  (42)
+  [PASS] 34 informative challenges (scenario A)  (34)
+  [PASS] 10 complete challenges with 8 new samples (scenario B)  (10)
+  [PASS] A genuine pooled 8.2 %  (8.21 %)
+  [PASS] A impostor pooled 22.3 %  (22.34 %)
+  [PASS] A per-sample 21.3/29.8/20.0/22.5/18.0 %  ([21.3, 29.8, 20.0, 22.5, 18.0])
+  [PASS] A mean kept islands 36.2  (36.18)
+  [PASS] B genuine pooled 6.43 %  (6.43 %)
+  [PASS] B closest sample 15.9 % (sample 4)  (15.94 %, oth4)
+  [PASS] B kept islands 40,40,40,40,40,38,36,39,39,37  ([40, 40, 40, 40, 40, 38, 36, 39, 39, 37])
+
+[1] Protocol as implemented, and the parameters of the theorem
+  A: 34 challenges, 5 impostors (samples 2-6)
+    p_intra (pooled ratio sum G / sum K)          = 8.21 %
+    mean of per-challenge fractions G/K           = 8.13 %   (the statistic is the ratio, not this)
+    E[K]/L (mean kept share of the 40 islands)    = 0.9044
+    p_inter per impostor sample (pooled ratio)   = oth2: 21.3, oth3: 29.8, oth4: 20.0, oth5: 22.5, oth6: 18.0
+    closest sample: oth6 at 18.05 %; mean over samples 22.34 %
+  B: 10 selected challenges, 13 impostors (samples 2-14)
+    p_intra (pooled ratio sum G / sum K)          = 6.43 %
+    mean of per-challenge fractions G/K           = 6.3 %   (the statistic is the ratio, not this)
+    E[K]/L (mean kept share of the 40 islands)    = 0.9725
+    p_inter per impostor sample (pooled ratio)   = oth2: 21.1, oth3: 24.9, oth4: 15.9, oth5: 20.1, oth6: 18.8, 7: 20.1, 8: 21.9, 9: 22.1, 10: 19.0, 11: 22.4, 12: 19.8, 13: 28.3, 14: 29.8
+    closest sample: oth4 at 15.94 %; mean over samples 21.85 %
+  scenario A classes: 26 near-diagonal + 8 random-angle informative challenges
+  genuine distance without mask, all 40 islands, repeat jit0: 9.56 %
+  genuine distance without mask, all 40 islands, repeat jit1: 12.57 %
+  stored k = 1 'genuine_mean_pct' 8.3: auth_estimate.py stream gives 8.309 %; its target (mean of G/K) 8.127 %, MC standard error 0.076 %, deviation 2.39 SE
+  ties sum(G)/sum(K) == tau exactly, k=16, tau=13.5 %, 50 000 draws: 2
+  [PASS] linearisation: exact rational decision equals the script's float decision  (0 disagreements)
+  [PASS] linearisation: mean(Y) > tau agrees with the exact decision off ties  (0 disagreements, 2 ties)
+
+[2] Challenges needed for FRR <= eps and FAR <= eps (plug-in means, i.i.d. challenges)
+    exponent E* = max over tau of min(E_FRR(tau), E_FAR(tau)); k = ceil(ln(1/eps)/E*)
+    rigorous given the means: Hoeffding, KL.  Not bounds: Bernstein with plug-in variance, normal approximation.
+    scenario / impostor                          method       tau*       E*  k@0.001  k@1e-06  k@1e-09
+    A: closest oth6                              Hoeffding   13.20  0.00393     1760     3520     5279
+    A: closest oth6                              KL          12.70  0.00895      772     1543     2315
+    A: closest oth6                              Bernstein   13.60  0.05009      138      276      414
+    A: closest oth6                              normal                           55      128      204
+    A: pooled mean (NOT valid)                   Hoeffding   15.30  0.00811      852     1704     2555
+    A: pooled mean (NOT valid)                   KL          14.40  0.01665      415      830     1245
+    B: closest oth4                              Hoeffding   11.20  0.00425     1627     3254     4880
+    B: closest oth4                              KL          10.60  0.01123      616     1231     1846
+    B: closest oth4                              Bernstein   12.00  0.06495      107      213      320
+    B: closest oth4                              normal                           33       78      124
+    B: pooled mean (NOT valid)                   Hoeffding   14.10  0.01122      616     1232     1848
+    B: pooled mean (NOT valid)                   KL          12.80  0.02522      274      548      822
+    A at tau* = 12.7 %: genuine Y mean 0.0864 sd 0.0942 (Bernoulli sd 0.2809); closest impostor Y mean 0.1753 sd 0.1173 (Bernoulli sd 0.3802)
+    B at tau* = 10.6 %: genuine Y mean 0.0654 sd 0.0748 (Bernoulli sd 0.2473); closest impostor Y mean 0.1579 sd 0.0962 (Bernoulli sd 0.3647)
+    review C5 vi normal approximation (one impostor mean 22.6 % for all samples): k@1e-3 = 28, k@1e-6 = 65
+    unmasked special case (K = 40, Y = G/40): exponent = 2 (tau - p)^2 resp. KL(tau || p).
+      with p_intra = 8.2 %, p_inter = 18.0 %, tau = midpoint: E = 0.00484, k@1e-3 = 1428, k@1e-6 = 2856
+
+[3] Rates of the scripts' rule (with replacement, 200 000 draws) against the bounds
+    FAR: mixture over impostor samples (as the scripts draw them); its bound is the mean of the per-sample bounds.
+    sc   k  tau%      FRR   KL bnd     Hoef      FAR   KL bnd     Hoef  FARclose   KL bnd     RC FRR,FAR
+    A    1   5.5   0.3827   1.0000   1.0000   0.0882   0.9100   0.9524    0.1778   0.9424  0.3827,0.0883
+    A    2  13.0   0.2277   0.9794   0.9925   0.1917   0.9492   0.9671    0.3536   0.9846  0.2276,0.1908
+    A    4  14.0   0.1363   0.9427   0.9783   0.1308   0.9205   0.9468    0.2777   0.9806  0.1362,0.1312
+    A    8  14.0   0.0678   0.8887   0.9571   0.0669   0.8517   0.8990    0.1919   0.9616  0.0676,0.0669
+    A   16  14.0   0.0179   0.7899   0.9160   0.0265   0.7390   0.8167    0.1019   0.9247  0.0193,0.0263
+    A   32  13.5   0.0035   0.6704   0.8638   0.0041   0.5430   0.6653    0.0198   0.8190  0.0037,0.0042
+    B    4  12.5   0.0600   0.9128   0.9725   0.0702   0.8890   0.9280    0.2330   0.9823  0.0602,0.0708
+    B    8  12.5   0.0135   0.8333   0.9457   0.0290   0.7955   0.8643    0.1552   0.9649  0.0134,0.0285
+    B   10  12.0   0.0111   0.8228   0.9429   0.0153   0.7314   0.8208    0.0972   0.9425  0.0113,0.0156
+    B   16  12.0   0.0019   0.7319   0.9103   0.0060   0.6176   0.7367    0.0501   0.9097  0.0019,0.0057
+    B   32  11.5   0.0001   0.5910   0.8557   0.0004   0.3757   0.5391    0.0043   0.7841  0.0001,0.0005
+  Checks: every Monte Carlo rate stays below its bound (per sample and for the mixture)
+  [PASS] empirical-distribution MC <= KL and Hoeffding bounds  (largest rate/KL-bound ratio 0.383)
+  [PASS] reproduces the review's with-replacement FRR and FAR at its thresholds  (A1,A2,A4,A8,A16,A32,B4,B8,B10,B16,B32)
+  Without replacement (scenario A, the estimator of the stored file), k = 16, tau = 13.5 %:
+    FRR 0.0015 (bound 0.8188); FAR per sample [0.0001, 0.0, 0.0009, 0.0, 0.028] (bounds [0.7638, 0.3695, 0.8243, 0.7047, 0.905])
+  [PASS] without-replacement MC <= KL bound (Hoeffding 1963, Thm 4 / sec. 6)
+
+[4] The means are estimates: one-sided confidence bounds, union over 3 + J statements, total 0.05
+  A: 34 challenges, 5 impostors (samples 2-6) (impostor side: closest sample oth6; the union covers all 5 samples)
+    plug-in                          E[G]/L  = 0.0743, E[I]/L  = 0.1632, E[K]/L  = 0.9044
+    Hoeffding                        E[G]/L <= 0.3475, E[I]/L >= 0.0000, E[K]/L in [0.6312, 1.0000]  ->  gap none
+    Maurer-Pontil                    E[G]/L <= 0.5378, E[I]/L >= 0.0000, E[K]/L in [0.4250, 1.0000]  ->  gap none
+    betting                          E[G]/L <= 0.2410, E[I]/L >= 0.0835, E[K]/L in [0.7440, 0.9838]  ->  gap none
+    bootstrap (approx.)              E[G]/L <= 0.1169, E[I]/L >= 0.1162, E[K]/L in [0.8478, 0.9515]  ->  gap none
+    bootstrap, 95 % each (approx.)   E[G]/L <= 0.1015, E[I]/L >= 0.1309, E[K]/L in [0.8691, 0.9368]  ->  gap YES, tau* 12.8 %, k = [14653, 29305, 43958]
+  B: 10 selected challenges, 13 impostors (samples 2-14) (impostor side: closest sample oth4; the union covers all 13 samples)
+    plug-in                          E[G]/L  = 0.0625, E[I]/L  = 0.1550, E[K]/L  = 0.9725
+    Hoeffding                        E[G]/L <= 0.5995, E[I]/L >= 0.0000, E[K]/L in [0.4355, 1.0000]  ->  gap none
+    Maurer-Pontil                    E[G]/L <= 1.0000, E[I]/L >= 0.0000, E[K]/L in [0.0000, 1.0000]  ->  gap none
+    betting                          E[G]/L <= 0.5418, E[I]/L >= 0.0000, E[K]/L in [0.4765, 1.0000]  ->  gap none
+    bootstrap (approx.)              E[G]/L <= 0.1300, E[I]/L >= 0.0762, E[K]/L in [0.9400, 0.9975]  ->  gap none
+    bootstrap, 95 % each (approx.)   E[G]/L <= 0.1025, E[I]/L >= 0.1075, E[K]/L in [0.9525, 0.9900]  ->  gap YES, tau* 10.8 %, k = [9702394, 19404788, 29107181]
+  Hoeffding intervals close the gap (half-width < 0.0445 in Y units) only from n = 1283 characterisation challenges (scenario A means, 8 statements).
+
+[5] Population of impostor samples: the per-sample theorem says nothing about samples with p_inter <= tau
+  A: mean 22.6 %, sd between samples 4.1 % (review: 4.1 %), F test p = 0.0001; share of a normal sample population with mean distance <= tau* = 12.7 %: 8.44e-03
+  [PASS] A: variance component matches the review
+     a fresh sample is closer than all 5 measured ones with probability 1/6 = 0.167 (exchangeability); 0 of 5 accepted gives FAR < 0.451 at 95 %
+  B: mean 21.8 %, sd between samples 1.7 % (review: 1.7 %), F test p = 0.2664; share of a normal sample population with mean distance <= tau* = 10.6 %: 1.08e-11
+  [PASS] B: variance component matches the review
+     a fresh sample is closer than all 13 measured ones with probability 1/14 = 0.071 (exchangeability); 0 of 13 accepted gives FAR < 0.206 at 95 %
+
+[6] Checks that can fail
+  (a) Bernoulli (two-point {0,1}) challenges: the extremal case of the convexity step
+      upper p=0.1 tau=0.3 k= 10: exact 7.019e-02  MC 7.001e-02  KL 2.151e-01  Hoeffding 4.493e-01  exp(-1.5 k KL) 9.976e-02  normal 1.751e-02
+      upper p=0.1 tau=0.3 k= 20: exact 1.125e-02  MC 1.131e-02  KL 4.627e-02  Hoeffding 2.019e-01  exp(-1.5 k KL) 9.953e-03  normal 1.435e-03
+      upper p=0.1 tau=0.3 k= 40: exact 3.808e-04  MC 3.745e-04  KL 2.141e-03  Hoeffding 4.076e-02  exp(-1.5 k KL) 9.906e-05  normal 1.241e-05
+      upper p=0.1 tau=0.3 k= 80: exact 5.882e-07  MC 5.000e-07  KL 4.583e-06  Hoeffding 1.662e-03  exp(-1.5 k KL) 9.812e-09  normal 1.239e-09
+      lower p=0.3 tau=0.1 k= 10: exact 1.493e-01  MC 1.493e-01  KL 3.125e-01  Hoeffding 4.493e-01  exp(-1.5 k KL) 1.747e-01  normal 8.377e-02
+      lower p=0.3 tau=0.1 k= 20: exact 3.548e-02  MC 3.547e-02  KL 9.764e-02  Hoeffding 2.019e-01  exp(-1.5 k KL) 3.051e-02  normal 2.548e-02
+      lower p=0.3 tau=0.1 k= 40: exact 2.561e-03  MC 2.540e-03  KL 9.534e-03  Hoeffding 4.076e-02  exp(-1.5 k KL) 9.309e-04  normal 2.888e-03
+      lower p=0.3 tau=0.1 k= 80: exact 1.771e-05  MC 1.750e-05  KL 9.090e-05  Hoeffding 1.662e-03  exp(-1.5 k KL) 8.667e-07  normal 4.739e-05
+  [PASS] exact tail <= KL bound <= Hoeffding bound, MC agrees with exact
+  [PASS] too-small bound exp(-1.5 k KL) is detected by MC  ([('upper', 20), ('upper', 40), ('lower', 20), ('lower', 40), ('lower', 80)])
+  [PASS] normal approximation is detected as not a bound  ([('upper', 10), ('upper', 20), ('upper', 40), ('lower', 10), ('lower', 20)])
+  (b) masked statistic, K in {1, 40} (P = 0.7, 0.3), G in {0, K} with P(G = K) = 0.08, ratio rule, tau = 0.2
+      k= 20: rate 1.292e-01  bound KL(tau||mu(tau)) 9.040e-01  naive KL(tau||p) 2.396e-01
+      k= 40: rate 7.219e-02  bound KL(tau||mu(tau)) 8.172e-01  naive KL(tau||p) 5.739e-02
+      k= 80: rate 2.356e-02  bound KL(tau||mu(tau)) 6.678e-01  naive KL(tau||p) 3.293e-03
+      k=160: rate 2.785e-03  bound KL(tau||mu(tau)) 4.460e-01  naive KL(tau||p) 1.085e-05
+  [PASS] masked-statistic MC <= masked KL bound
+  [PASS] naive bound that ignores the mask is detected  ([40, 80, 160])
+  (c) data: a bit-level Hoeffding bound over the kept islands (N = sum K independent bits), exp(-2 N (tau - p)^2) with N = k * n_bits * m
+      violations (k, bits per challenge, FRR, bit-level bound): [(32, 40, 0.0035, 0.00154)]
+  [PASS] bit-level bound with 40 independent islands is contradicted by the data
+  (d) data: FAR bound with the pooled impostor mean, scenario A, tau = 19 % (above sample 6)
+      k=  64: mixture FAR 0.2144 (sample 6: 0.7239)  mean of per-sample bounds 0.7842  pooled-mean bound 0.8384
+  [PASS] k=64: mixture FAR <= mean of per-sample bounds
+      k= 256: mixture FAR 0.1978 (sample 6: 0.8837)  mean of per-sample bounds 0.6213  pooled-mean bound 0.4941
+  [PASS] k=256: mixture FAR <= mean of per-sample bounds
+      k=1024: mixture FAR 0.1992 (sample 6: 0.9910)  mean of per-sample bounds 0.4132  pooled-mean bound 0.0596
+  [PASS] k=1024: mixture FAR <= mean of per-sample bounds
+  [PASS] pooled-mean FAR bound is contradicted (impostor heterogeneity)  ([1024])
+
+ALL CHECKS PASSED
