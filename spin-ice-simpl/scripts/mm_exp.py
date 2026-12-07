@@ -2,6 +2,7 @@
 
   bench N WORKERS            time one challenge, WORKERS copies in parallel
   window N LO,HI;LO,HI.. C   per band: distance of sample A to sample B and to A with 1 % error
+  calib N LO HI K OUT         damping calibration + free-damping attacker (see calib())
   nuisance N LO HI C OUT     per challenge, sample A at reference settings against
                              1 % Msat error (3 seeds), other sample (3), alpha 0.01,
                              cell 4 nm, pulse 1 ns; raw answers saved to OUT (.npz)
@@ -87,8 +88,59 @@ def nuisance(n, lo, hi, C, out):
         np.savez_compressed(out, **{k: np.array(v, dtype=np.int8) for k, v in raw.items()})
 
 
+ALPHA_TRUE = 0.013          # the device's damping; the verifier does not know it
+ALPHA_GRID = [0.010, 0.0125, 0.015, 0.020, 0.030]   # 0.020 = the verifier's nominal guess
+
+
+def calib(n, lo, hi, K, out, min_flip=0.1, max_tries=60):
+    """Damping calibration and a free-damping attacker.
+
+    Per challenge: the device (sample 1, exact thresholds, ALPHA_TRUE), and for every alpha in
+    ALPHA_GRID the verifier (sample 1, exact thresholds), an attacker with a 1 % Msat model
+    error, and another sample of the same design. Challenges where the device switches fewer
+    than min_flip of its islands carry no information and are skipped after the device run.
+    Stops after K useful challenges. Analysis is offline (calib_analyse.py)."""
+    raw = {"seed": [], "dev": []} | {f"{r}_{a}": [] for r in ("ver", "att", "oth") for a in ALPHA_GRID}
+    useful = 0
+    for c in range(max_tries):
+        if useful >= K:
+            break
+        ch = challenge(2000 + c, lo, hi)
+        t = time.perf_counter()
+        dev, _ = job(f"c_{n}_{c}_dev", n, ch, alpha=ALPHA_TRUE)
+        flip = float(np.mean(dev != 1))
+        row = {"seed": 2000 + c, "flipped": round(flip, 3)}
+        if flip < min_flip:
+            row["skipped"] = True
+            row["wall_s"] = round(time.perf_counter() - t, 1)
+            print(json.dumps(row), flush=True)
+            continue
+        jobs = []
+        for a in ALPHA_GRID:
+            jobs += [(f"c_{n}_{c}_ver_{a}", n, ch, {"alpha": a}),
+                     (f"c_{n}_{c}_att_{a}", n, ch, {"alpha": a, "err": 0.01, "err_seed": 0}),
+                     (f"c_{n}_{c}_oth_{a}", n, ch, {"alpha": a, "sample": 2})]
+        r = many(jobs)
+        raw["seed"].append(2000 + c)
+        raw["dev"].append(dev)
+        for i, a in enumerate(ALPHA_GRID):
+            ver, att, oth = r[3 * i][0], r[3 * i + 1][0], r[3 * i + 2][0]
+            raw[f"ver_{a}"].append(ver); raw[f"att_{a}"].append(att); raw[f"oth_{a}"].append(oth)
+            row[f"dev-ver@{a}"] = round(d(dev, ver), 3)
+            row[f"att-ver@{a}"] = round(d(att, ver), 3)
+            row[f"oth-ver@{a}"] = round(d(oth, ver), 3)
+        useful += 1
+        row["wall_s"] = round(time.perf_counter() - t, 1)
+        print(json.dumps(row), flush=True)
+        np.savez_compressed(out, **{k: np.array(v, dtype=np.int8) if k != "seed" else np.array(v)
+                                    for k, v in raw.items()})
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[0] == "calib":
+        calib(int(a[1]), float(a[2]) / 1e3, float(a[3]) / 1e3, int(a[4]), a[5])
+        sys.exit(0)
     if a[0] == "bench":
         bench(int(a[1]), int(a[2]))
     elif a[0] == "window":
