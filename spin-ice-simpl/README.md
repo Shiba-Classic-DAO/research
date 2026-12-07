@@ -287,6 +287,36 @@ Symmetric comparison per challenge (mean over the seeds of each kind; extra numb
   bits to pick; a key needs error correction over all 40.
 - All distances are at 0 K: thermal noise would add to the intra-distance.
 
+**12. 2.5 nm is converged, and result 11 holds there** (`results/mumax-modal-mesh-80-90mT.jsonl`,
+script `scripts/cloud/modal_next.py --mode mesh`; Modal, L4, 7 December 2026). The 10
+informative 80–90 mT challenges of result 11 (seeds 4100–4114), compared with the 2.5 nm
+response from result 11:
+
+| mean of 10 | distance to the 2.5 nm response | share of flipped islands |
+| --- | ---: | ---: |
+| 5 nm | (result 11) | 31.5 % |
+| 4 nm | (result 11) | 24.8 % |
+| 3 nm | 11.5 % | 34.2 % |
+| 2.5 nm | – | 24.2 % |
+| 2 nm | 2.8 % | 25.5 % |
+
+| at 2.5 nm (10 challenges, one seed each) | |
+| --- | ---: |
+| intra: field jitter | 3.8 % |
+| 1 % model error | 4.2 % |
+| inter: other sample | 20.2 % |
+
+- **2 nm and 2.5 nm agree** in 7 of 10 challenges exactly; the mean difference (2.8 %) is
+  below the intra-distance, and most of it is one challenge (seed 4113, 20 %) that is also
+  the most jitter-sensitive (27.5 %). 2.5 nm is taken as converged.
+- 3 nm is worse than 4 nm (11.5 % against 5.7 % in result 11): convergence is not monotonic,
+  so a mesh must be checked against a finer one, not trusted by size.
+- **Result 11 holds on the converged mesh:** intra 3.8 %, model error 4.2 %, inter 20.2 %,
+  the same picture as at 5 nm.
+- The band moves a little with the mesh: 2 of the 10 challenges flip nothing at 2.5 and 2 nm
+  although they did at 5 nm. Later runs use 2.5 nm and choose their band at 2.5 nm.
+- Time per response on an L4: about 55 s at 3 nm, 140 s at 2.5 nm, 340 s at 2 nm.
+
 ## Where this leaves the two models (7 December 2026, after result 11)
 
 **Private model (strong PUF, CRPs from enrolment kept secret): works in simulation.**
@@ -357,16 +387,11 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    budget) the main line.
 2. **Damping calibration** (result 9). Not needed in the quasi-static protocol, which does not
    depend on damping. Only relevant again if a fast (pulsed) readout is pursued.
-3. **Mesh convergence** (running on Modal, `scripts/cloud/modal_next.py --mode mesh`): the 10
-   informative 80–90 mT challenges of result 11 at 3 and 2 nm, and at 2.5 nm the jittered
-   repeat, a 1 % model error and another sample. Shows whether 2.5 nm is converged and whether
-   result 11 holds on the finer mesh.
+3. **Mesh convergence** (done, result 12): 2.5 nm is converged; result 11 holds there.
 3a. **Uniqueness with targeted challenges** (running, `--mode stats`): 30 challenges with
    fields within 15° of a diagonal at 80–90 mT, 2.5 nm, reference, 2 jittered repeats and 5
    other samples. Informative share, intra-distance, and inter-distance over 15 sample pairs
    for a first entropy estimate (what a fuzzy extractor could get from 40 islands).
-   First mesh observation (1 of 10 challenges, not yet a result): seed 4107 flips 7 islands at
-   3 nm and none at 2 nm, so the informative field band may move with the mesh.
 3b. **Cheap attacker model** (SIMPL, question 2 and 3 above): the same samples and challenges in
    flatspin (point dipoles) against MuMax3. If flatspin stays within the intra-distance, the
    attacker has a fast model; measure its time per response against the device's.
