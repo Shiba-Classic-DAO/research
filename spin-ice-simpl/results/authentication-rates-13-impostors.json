@@ -1,0 +1,137 @@
+{
+ "challenges": [
+  6001,
+  6004,
+  6008,
+  6012,
+  6017,
+  6021,
+  7000,
+  7002,
+  7007,
+  7008
+ ],
+ "impostors": 13,
+ "genuine_per_challenge_pct": [
+  17.5,
+  20.0,
+  12.5,
+  5.0,
+  0.0,
+  2.6,
+  0.0,
+  0.0,
+  0.0,
+  5.4
+ ],
+ "impostor_mean_per_sample_pct": {
+  "oth2": 21.1,
+  "oth3": 24.9,
+  "oth4": 15.9,
+  "oth5": 20.1,
+  "oth6": 18.8,
+  "7": 20.1,
+  "8": 21.9,
+  "9": 22.1,
+  "10": 19.0,
+  "11": 22.4,
+  "12": 19.8,
+  "13": 28.3,
+  "14": 29.8
+ },
+ "impostor_min_per_challenge_pct": [
+  5.0,
+  20.0,
+  2.5,
+  5.0,
+  7.5,
+  0.0,
+  0.0,
+  15.4,
+  0.0,
+  10.8
+ ],
+ "rates": [
+  {
+   "k": 1,
+   "genuine_mean_pct": 6.4,
+   "impostor_mean_pct": 21.7,
+   "threshold_pct": 5.5,
+   "FRR": 0.3056,
+   "FAR": 0.1085
+  },
+  {
+   "k": 2,
+   "genuine_mean_pct": 6.4,
+   "impostor_mean_pct": 21.7,
+   "threshold_pct": 13.0,
+   "FRR": 0.0669,
+   "FAR": 0.1368
+  },
+  {
+   "k": 3,
+   "genuine_mean_pct": 6.3,
+   "impostor_mean_pct": 21.8,
+   "threshold_pct": 13.0,
+   "FRR": 0.0314,
+   "FAR": 0.0871
+  },
+  {
+   "k": 4,
+   "genuine_mean_pct": 6.4,
+   "impostor_mean_pct": 21.9,
+   "threshold_pct": 13.0,
+   "FRR": 0.0124,
+   "FAR": 0.0561
+  },
+  {
+   "k": 5,
+   "genuine_mean_pct": 6.4,
+   "impostor_mean_pct": 21.9,
+   "threshold_pct": 12.0,
+   "FRR": 0.0037,
+   "FAR": 0.0182
+  },
+  {
+   "k": 6,
+   "genuine_mean_pct": 6.4,
+   "impostor_mean_pct": 21.8,
+   "threshold_pct": 11.0,
+   "FRR": 0.0,
+   "FAR": 0.0034
+  },
+  {
+   "k": 7,
+   "genuine_mean_pct": 6.4,
+   "impostor_mean_pct": 21.8,
+   "threshold_pct": 9.5,
+   "FRR": 0.0,
+   "FAR": 0.0
+  },
+  {
+   "k": 8,
+   "genuine_mean_pct": 6.4,
+   "impostor_mean_pct": 21.9,
+   "threshold_pct": 8.5,
+   "FRR": 0.0,
+   "FAR": 0.0
+  },
+  {
+   "k": 9,
+   "genuine_mean_pct": 6.4,
+   "impostor_mean_pct": 21.8,
+   "threshold_pct": 7.5,
+   "FRR": 0.0,
+   "FAR": 0.0
+  },
+  {
+   "k": 10,
+   "genuine_mean_pct": 6.4,
+   "impostor_mean_pct": 21.9,
+   "threshold_pct": 6.5,
+   "FRR": 0.0,
+   "FAR": 0.0
+  }
+ ],
+ "note": "10 challenges only: for k >= 6 the random draws come from at most C(10,k) subsets and share one genuine repeat per challenge; the threshold is chosen on the same data. Zero rates mean 'none observed in this small set', not 'below 1e-4'. Modal cost of the run: see README."
+}

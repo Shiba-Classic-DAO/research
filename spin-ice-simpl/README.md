@@ -10,6 +10,11 @@ on arXiv or in a journal. The simulations, analyses and texts were produced with
 maintainer. arXiv does not accept an AI tool as an author, so this repository, with its
 commit history, is the record of who did what.
 
+**Report and review (7 December 2026):** the preprint-style report is [REPORT.md](REPORT.md).
+A consistency review that recomputed the numbers of this log from the stored files is in
+[review/consistency-2026-12-07.md](review/consistency-2026-12-07.md). Corrections it led to are
+marked "Review" below; the log itself is otherwise unchanged.
+
 ## The question
 
 A **SIMPL system** (Rührmair 2009, [IACR ePrint 2009/255](https://eprint.iacr.org/2009/255)),
@@ -231,10 +236,11 @@ zero field, damping 0.008; 17 are useful (reference flips 10–90 % and is not p
 - Doubling the damping moves the answer about as far as a 1 % model error, i.e. about half
   as far as another sample. Compared with result 8 (0.5 ns, damping 0.01 vs 0.02: 25 %) the
   effect is smaller but has not gone away.
-- **At 70–80 mT the quasi-static answer flips nothing**: its distance equals the share of
-  islands the pulses flipped. With 5 ns pulses switching is still driven by the dynamics, not
-  by the static field. 5 ns pulses are therefore not yet a "realistic" stand-in for the
-  quasi-static experiments.
+- **At 70–80 mT the quasi-static answer flips almost nothing** (no island in 18 of the 20
+  challenges, one island in the other two; Review, A3): its distance (46.0 %) is close to the
+  share of islands the pulses flipped (46.3 %). With 5 ns pulses switching is still driven by
+  the dynamics, not by the static field. 5 ns pulses are therefore not yet a "realistic"
+  stand-in for the quasi-static experiments.
 - A field scan with the quasi-static protocol (same file, `"test": "scan"`, 80–160 mT,
   4 challenges per 10 mT) shows where it carries information: 80–100 mT gives mixed states;
   from 110 mT every answer is saturation along some direction, the same for every sample.
@@ -267,7 +273,8 @@ Symmetric comparison per challenge (mean over the seeds of each kind; extra numb
 
 - **Fingerprint:** the inter-distance is larger than the intra-distance in 83 % of the
   informative challenges. 80–90 mT is the best band (intra about 3 %, inter about 22 %); at
-  90–100 mT the jitter grows to 9–16 %.
+  90–100 mT the jitter grows to 9–16 %. (The intra-distance of about 3 % is corrected by
+  result 16: about 10 %.)
 - **Model error:** a 1 % model error moves the response about as far as the intra-distance:
   farther in 50 % of the challenges, 7.3 % against 9.5 % overall, 4.9 % against 3.3 % in the
   best band. Against the worst jittered repeat, the best of three error models was never
@@ -312,13 +319,15 @@ response from result 11:
 | 1 % model error | 4.2 % |
 | inter: other sample | 20.2 % |
 
-- **2 nm and 2.5 nm agree** in 7 of 10 challenges exactly; the mean difference (2.8 %) is
+- **2 nm and 2.5 nm agree** in 6 of 10 challenges exactly (three more differ by one island;
+  Review, A1: the log first said 7 of 10); the mean difference (2.8 %) is
   below the intra-distance, and most of it is one challenge (seed 4113, 20 %) that is also
   the most jitter-sensitive (27.5 %). 2.5 nm is taken as converged.
-- 3 nm is worse than 4 nm (11.5 % against 5.7 % in result 11): convergence is not monotonic,
+- 3 nm is worse than 4 nm (11.5 % against 3.0 % on the same 10 challenges; the 5.7 % of
+  result 11 is over all 36; Review, A6): convergence is not monotonic,
   so a mesh must be checked against a finer one, not trusted by size.
 - **Result 11 holds on the converged mesh:** intra 3.8 %, model error 4.2 %, inter 20.2 %,
-  the same picture as at 5 nm.
+  the same picture as at 5 nm. (The intra-distance is corrected by result 16.)
 - The band moves a little with the mesh: 2 of the 10 challenges flip nothing at 2.5 and 2 nm
   although they did at 5 nm. Later runs use 2.5 nm and choose their band at 2.5 nm.
 - Time per response on an L4: about 55 s at 3 nm, 140 s at 2.5 nm, 340 s at 2 nm.
@@ -327,9 +336,10 @@ response from result 11:
 (`results/flatspin-vs-mumax-literature-astroid.json`, script `scripts/fs_attack.py`; local CPU,
 7 December 2026). Attacker model: flatspin 2.6, square ice 4 × 4, all dipole pairs, 0 K,
 quasi-static (relax under each field and at zero field), each island's threshold scaled with its
-public Msat. Fitted on the 2.5 nm MuMax3 responses of the even seeds of result 11 (30
-challenges; grid over threshold 70–150 mT, coupling 0–0.002 and two published astroid shapes),
-tested on the odd seeds (28 challenges, 15 informative).
+public Msat. Fitted on the 2.5 nm MuMax3 responses of the even seeds of result 11 (32
+challenges; Review, A2: the log first said 30; grid over threshold 70–150 mT, coupling
+0–0.002 and two published astroid shapes), tested on the odd seeds (28 challenges, 15
+informative).
 
 | distance to the 2.5 nm MuMax3 response | all 28 | 15 informative |
 | --- | ---: | ---: |
@@ -363,13 +373,15 @@ samples 2–6 (15 sample pairs).
 | intra-distance (reference vs jittered repeat), mean | 11.1 % [8.0, 14.3] | 10.7 % [7.4, 14.0] |
 | intra-distance, worst single repeat | 42.5 % | 42.5 % |
 | inter-distance, mean over 15 sample pairs | 25.0 % [21.3, 28.6] | 26.7 % [23.2, 30.5] |
-| challenges where both repeats are closer than every other sample | 13 % | 12 % |
+| challenges where both repeats are closer than the closest of all 15 sample pairs | 13 % | 12 % |
+| challenges where both repeats are closer to the reference than every other sample is (Review, A4) | 23 % | 19 % |
 
 - **Intra-distance is about three times that of results 11 and 12** (3.3–3.8 % with uniformly
   random field angles). The intra-distance is bimodal: in 15 of 26 informative challenges one
   repeat is identical, while others differ by 20–40 %. Fields near 45° sit near the array's
   coercive field, where a small change of angle decides an avalanche; Gilbert et al. 2015 saw
-  the same in experiment (states do not repeat near the coercive field).
+  the same in experiment (states do not repeat near the coercive field). (The comparison with
+  results 11 and 12 and the role of the challenge class are withdrawn by result 16.)
 - The share of '-' over all bits is 31 %; 41 % of the island positions show the same value in
   all 6 samples of a challenge. A per-bit entropy estimate from 6 samples (0.48 bit) is crude
   and only an indication.
@@ -419,8 +431,16 @@ at angles 2.5–80° to the long axis against the magnetisation.
 | for comparison: another sample (result 12) | 20.2 % | |
 | for comparison: intra-distance (result 12) | 3.8 % | |
 
+**Review, A5:** the two comparison rows come from result 12, that is from 10 other challenges
+at 80–90 mT, and the 3.8 % is corrected by result 16. On the test challenges themselves (other
+samples exist there only at 5 nm) another sample differs by 20.4 % over all 28 and by 28.2 %
+over the 15 informative ones; a jittered repeat differs by 6.2 % and 11.1 %. On informative
+challenges the fitted model (32.3 %) is therefore about as far off as another sample (about
+28 %), not clearly further; with 15 challenges the difference is inside the scatter.
+
 - The right astroid removes most of the gross error. On informative challenges the model is
-  still 32 % off, which is further than another sample. The best coupling is 0, at the edge of
+  still 32 % off, which is further than another sample (about as far, see the note above). The
+  best coupling is 0, at the edge of
   the grid: point-dipole coupling does not improve the prediction at 300 nm spacing. The
   flatspin paper reports the same; agreement degrades below about 450 nm.
 - **Again not a bound on attackers.** A model that captures the near-field interaction
@@ -464,10 +484,20 @@ informative.
   sample from another one at the 0.5 % level. Only 5 impostor samples and 34 challenges are
   behind this (at k = 16 the draws overlap heavily); rates below 0.1 % cannot be measured from
   this data, and real targets (10⁻⁶) need more samples or a model of the distributions.
+  **Review, C5:** the 0.5 % comes from drawing 16 of only 34 challenges without replacement.
+  Drawn with replacement, the rates at k = 16 are a few percent (false reject 1.9 %, false
+  accept 2.6 %) and about 0.4 % at k = 32. A later run with 13 other samples on 10 of the
+  challenges is in `results/authentication-rates-13-impostors.json` (script
+  `scripts/auth_imp.py`, data `results/mumax-modal-impostors-80-90mT.jsonl`; Modal L4, 2.5 nm,
+  3.24 $; total Modal spend in December 2026: 26.73 $); it is described in
+  [REPORT.md](REPORT.md), section 4.4, with its caveats (Review, C6).
 - **Key:** a crude sketch with masking gives 35.5 × (0.5 − h₂(0.065)) ≈ 5 bits per challenge
   (per-bit entropy from 6 samples, correlations ignored, so an upper estimate). A 128-bit key
   would need on the order of 25 or more challenges, if they are independent, which is not yet
   shown. Authentication is the realistic use of a 40-island array; a key needs larger arrays.
+  **Review, C8:** with the measured entropy of the kept islands the sketch gives 3.7 to 4.6
+  bits per challenge, and between 0.2 and 7.4 bits depending on which measurement is held
+  out. It is not a bound in either direction.
 
 ## Where this leaves the two models (7 December 2026, after result 11)
 
@@ -475,14 +505,18 @@ informative.
 - Inter-distance (about 22 % at 80–90 mT) is well above intra-distance, so a verifier holding
   enrolment CRPs tells the genuine sample from another one. **Corrected by result 16:** the
   intra-distance is about 10 %, not 3 %; with dark-bit masking it is about 6.5 %, and about
-  16 challenges reach false-reject and false-accept rates near 0.5 %.
+  16 challenges reach false-reject and false-accept rates near 0.5 % (a few percent when the
+  challenges are drawn with replacement; Review, C5).
 - The model-error result hardly hurts here: an attacker would need a 1 %-accurate model of
   this particular sample, i.e. the sample in hand and every island characterised. Without it,
-  the generic model is as far off as another sample.
+  the generic model is as far off as another sample. (Measured for the point-dipole model in
+  results 13 and 15: 34.3 % with equal thresholds against about 28 % for another sample on the
+  same informative challenges; Review, A5.)
 - Uses: authentication of an object (anti-counterfeiting) and, through a fuzzy extractor with
   helper data, a key. Limits: 40 islands, about 20 % between samples and no fully stable bit
   give few secure key bits; larger arrays are needed (the uniqueness run, next steps 3a,
-  estimates how many).
+  estimates how many). (Results 14 and 16 gave distances and masking, not an array size;
+  Review, B3.)
 - Not new as a product: SRAM PUFs and secure elements (also with certified ML-DSA) already
   do this, and NFC chips cover anti-counterfeiting at €2–3 (literature search 5).
 
@@ -504,10 +538,12 @@ informative.
   1. the device's total time (quasi-static fields plus readout);
   2. the attacker's cheapest simulation that is still accurate enough: the micromagnetic one
      takes about 18 s per response on an L4, but a point-dipole model (flatspin) is orders of
-     magnitude faster;
+     magnitude faster (18 s is the 5 nm mesh; the converged 2.5 nm mesh takes 140–195 s, and
+     flatspin took 0.4–1.1 s on a CPU in results 13 and 15; Review, A7);
   3. whether that cheap model is accurate enough. Result 11 suggests approximate models may
      pass, which would force large arrays where even the cheap model on many GPUs is slower
-     than the device; result 5 (a small readout subset is enough) helps there.
+     than the device; result 5 (a small readout subset is enough) helps there. (Tested for
+     the point-dipole model in results 13 and 15: it does not pass.)
 
 ## What this does not show
 
@@ -528,14 +564,16 @@ informative.
 - **"1 % model error" is an assumption.** How well an attacker can measure a real array is not
   known.
 - Point dipoles are a simplification of real islands. The micromagnetic check (third round)
-  covers 40 islands at 0 K with a mesh that is not yet converged.
+  covers 40 islands at 0 K with a mesh that is not yet converged. (Since result 12 the mesh
+  is converged in the plane at 2.5 nm; the thickness is still one cell, Review, D2.)
 
 ## Next steps
 
 In order. Items 1 to 5 are needed before a first draft. Literature notes are in `literature/`.
 
 1. **Pulse regime** (done, results 10 and 11). 5 ns pulses are still dynamic; the quasi-static
-   protocol gives a fingerprint (intra about 3 %, inter about 22 % at 80–90 mT) but no window
+   protocol gives a fingerprint (intra about 3 %, inter about 22 % at 80–90 mT; the
+   intra-distance is corrected to about 10 % by result 16) but no window
    between intra-distance and a 1 % model error. Later runs use the quasi-static protocol and
    challenges chosen near the switching threshold. Proposal, not yet decided (both models are
    kept side by side since 7 December): make the private model (strong PUF with a challenge
@@ -545,7 +583,8 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
 3. **Mesh convergence** (done, result 12): 2.5 nm is converged; result 11 holds there (its intra-distance corrected by result 16).
 3a. **Uniqueness with targeted challenges** (done, result 14): near-diagonal challenges give
    intra about 11 %, inter about 26 %; dark-bit masking brings the held-out error to 6.5 %.
-   Random angles (result 16) are no better; authentication needs about 16 challenges.
+   Random angles (result 16) are no better; authentication needs about 16 challenges (more
+   when challenges are drawn with replacement; Review, C5).
    Next: more impostor samples (rates below 0.1 %), a model of the distance distributions,
    and a concrete code (repetition or BCH) for a key, written down with formulas and a script
    that recomputes every number. Modal budget left in December: about 6.5 $.

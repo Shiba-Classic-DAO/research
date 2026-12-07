@@ -8,6 +8,8 @@ stats  targeted challenges at 2.5 nm: fields within 15 deg of a diagonal (like t
        5 other samples. Intra- and inter-distance with enough samples for a uniqueness estimate.
 statsr the same as stats with uniform random field angles (the challenge class of results 11
        and 12), seeds 7000+, to compare the two challenge classes.
+imp    more impostors: samples 7-14 on 10 informative challenges of stats/statsr (one response
+       each, no jitter), for authentication rates with 13 other samples instead of 5.
 
 Run: python -m modal run modal_next.py --mode mesh --out mesh.jsonl
      python -m modal run modal_next.py --mode stats --out stats.jsonl
@@ -34,6 +36,7 @@ MESH = [("ref3", {"cell": 3e-9}), ("ref2", {"cell": 2e-9}),
         ("jit0_2.5", {"cell": 2.5e-9, "jit": 0}),
         ("err0_2.5", {"cell": 2.5e-9, "err": 0.01, "err_seed": 0}),
         ("oth2_2.5", {"cell": 2.5e-9, "sample": 2})]
+IMP_SEEDS = [6001, 6004, 6008, 6012, 6017, 6021, 7000, 7002, 7007, 7008]
 STATS = ([("ref", {"cell": 2.5e-9}), ("jit0", {"cell": 2.5e-9, "jit": 0}),
           ("jit1", {"cell": 2.5e-9, "jit": 1})]
          + [(f"oth{s}", {"cell": 2.5e-9, "sample": s}) for s in range(2, 7)])
@@ -61,7 +64,13 @@ def task(spec):
     sys.path.insert(0, "/root/mm")
     from mm_exp import job
     from mm_asi import challenge
-    test, seed, lo, hi = spec
+    test, seed, lo, hi = spec[:4]
+    if test == "imp":
+        sample = spec[4]
+        ch = challenge(seed, lo, hi) if seed >= 7000 else diag_challenge(seed, lo, hi)
+        spin, dt = job(f"imp_{seed}_s{sample}", 4, ch, cell=2.5e-9, sample=sample, qs=True)
+        return {"test": "imp", "seed": seed, "sample": sample, "band_mT": [lo * 1e3, hi * 1e3],
+                "sec": round(dt, 1), "answer": "".join("+" if v > 0 else "-" for v in spin)}
     ch = challenge(seed, lo, hi) if test in ("mesh", "statsr") else diag_challenge(seed, lo, hi)
     row = {"test": test, "seed": seed, "band_mT": [lo * 1e3, hi * 1e3], "sec": {}, "answer": {}}
     t0 = time.perf_counter()
@@ -79,6 +88,8 @@ def task(spec):
 def main(mode: str = "mesh", out: str = "next.jsonl", n: int = 30):
     if mode == "mesh":
         specs = [("mesh", s, 0.080, 0.090) for s in MESH_SEEDS]
+    elif mode == "imp":
+        specs = [("imp", sd, 0.080, 0.090, sm) for sd in IMP_SEEDS for sm in range(7, 15)]
     elif mode == "statsr":
         specs = [("statsr", 7000 + c, 0.080, 0.090) for c in range(n)]
     else:
