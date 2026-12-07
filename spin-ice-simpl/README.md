@@ -317,6 +317,33 @@ response from result 11:
   although they did at 5 nm. Later runs use 2.5 nm and choose their band at 2.5 nm.
 - Time per response on an L4: about 55 s at 3 nm, 140 s at 2.5 nm, 340 s at 2 nm.
 
+**13. An off-the-shelf point-dipole model does not predict the micromagnetic responses**
+(`results/flatspin-vs-mumax-literature-astroid.json`, script `scripts/fs_attack.py`; local CPU,
+7 December 2026). Attacker model: flatspin 2.6, square ice 4 × 4, all dipole pairs, 0 K,
+quasi-static (relax under each field and at zero field), each island's threshold scaled with its
+public Msat. Fitted on the 2.5 nm MuMax3 responses of the even seeds of result 11 (30
+challenges; grid over threshold 70–150 mT, coupling 0–0.002 and two published astroid shapes),
+tested on the odd seeds (28 challenges, 15 informative).
+
+| distance to the 2.5 nm MuMax3 response | all 28 | 15 informative |
+| --- | ---: | ---: |
+| fitted flatspin, island-specific thresholds | 48.1 % | 37.0 % |
+| fitted flatspin, equal thresholds | 48.1 % | 37.0 % |
+| predicting "nothing flips" | 26.5 % | 42.3 % |
+
+- The fitted model is worse than the trivial guess overall and barely better on informative
+  challenges; island-specific thresholds change nothing. The fit ends at the edge of the grid
+  (threshold 140–150 mT), a sign that the model shape, not its parameters, is off.
+- Example (seed 4100): MuMax3 keeps every horizontal island and flips a pattern of vertical
+  ones; flatspin flips every horizontal island. A field at about 12° from the long axis with
+  85 mT reverses an island in flatspin's published astroid but not in MuMax3 at 0 K.
+- **This is not a bound on attackers.** It shows only that the published astroid parameters do
+  not transfer to this protocol. Next: measure the single-island astroid in MuMax3 and fit
+  flatspin to it (running).
+- flatspin 2.6 needs about 1 s per response here (about 170 single flips, each step
+  re-evaluating all switching energies in Python); a dedicated implementation would be orders
+  of magnitude faster, so the step count, not this time, is the attacker's cost.
+
 ## Where this leaves the two models (7 December 2026, after result 11)
 
 **Private model (strong PUF, CRPs from enrolment kept secret): works in simulation.**
