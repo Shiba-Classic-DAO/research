@@ -277,6 +277,15 @@ Symmetric comparison per challenge (mean over the seeds of each kind; extra numb
 - About 40 % of random challenges carry no information (nothing flips, or every island
   saturates). A verifier has to choose challenges near the switching threshold of their
   direction rather than draw them at random.
+- **Uncertainty** (bootstrap over the 36 challenges, 95 %): intra 9.5 % [6.0, 13.9], model error
+  7.3 % [5.3, 9.4], inter 26.0 % [21.6, 30.9]; model error minus intra −2.2 % [−5.8, +0.7]. The
+  data rule out that a 1 % model error is clearly farther than the honest repeat.
+- **Uniqueness is limited:** the two other samples differ from each other by 20.1 %
+  [16.5, 23.8], far from the 50 % of independent bits. Inter-distance grows with the share of
+  flipped islands (correlation 0.59). 34 of 36 reference responses are distinct. Every island
+  flips under jitter at least once (at most 17 % of repeats), so there are no fully stable
+  bits to pick; a key needs error correction over all 40.
+- All distances are at 0 K: thermal noise would add to the intra-distance.
 
 ## What this does not show
 
@@ -309,10 +318,16 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    challenges chosen near the switching threshold. Proposal, not yet decided (both models are
    kept side by side since 7 December): make the private model (strong PUF with a challenge
    budget) the main line.
-2. **Damping calibration** (result 9, stopped early in the 0.5 ns regime). Repeat in the
-   realistic regime only if item 1 shows that damping still matters.
-3. **Mesh convergence** with the protocol from item 1: 4, 3 and 2.5 nm cells (the MuMax3 rule
-   asks for 0.25–0.5 exchange lengths, about 1.3–2.5 nm for permalloy).
+2. **Damping calibration** (result 9). Not needed in the quasi-static protocol, which does not
+   depend on damping. Only relevant again if a fast (pulsed) readout is pursued.
+3. **Mesh convergence** (running on Modal, `scripts/cloud/modal_next.py --mode mesh`): the 10
+   informative 80–90 mT challenges of result 11 at 3 and 2 nm, and at 2.5 nm the jittered
+   repeat, a 1 % model error and another sample. Shows whether 2.5 nm is converged and whether
+   result 11 holds on the finer mesh.
+3a. **Uniqueness with targeted challenges** (running, `--mode stats`): 30 challenges with
+   fields within 15° of a diagonal at 80–90 mT, 2.5 nm, reference, 2 jittered repeats and 5
+   other samples. Informative share, intra-distance, and inter-distance over 15 sample pairs
+   for a first entropy estimate (what a fuzzy extractor could get from 40 islands).
 4. **A larger micromagnetic array** (8 x 8 cells, 144 islands), compared with the published
    clocking amplitudes for the same islands (75–76.5 mT).
 5. **Both security models, side by side** (decided 7 December 2026). With a public description (SIMPL) an attacker
