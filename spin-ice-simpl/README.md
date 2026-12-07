@@ -189,6 +189,26 @@ The device has damping 0.013; the verifier tries 0.010, 0.0125, 0.015, 0.020 and
 - Four test challenges are very few; the run was stopped because the literature showed the
   0.5 ns regime and damping 0.02 are unrealistic (next steps, item 1).
 
+**Run time on a cloud GPU** (`results/mumax-cloud-l4-bench.jsonl`, scripts in
+`scripts/cloud/`; one NVIDIA L4 spot machine, 15 minutes, 7 December 2026). Same 4 × 4 job and
+same input file as the local benchmark:
+
+| job (40 islands, 8 pulses) | RTX 2060 (local) | L4 (cloud) |
+| --- | ---: | ---: |
+| 0.5 ns pulses, damping 0.02 | 30.8 s | 12.5 s |
+| 5 ns pulses, 1 ns off, damping 0.008 | not measured | 73.6 s |
+| quasi-static (relax under field), damping 0.008 | not measured | 10.5 s |
+
+- One L4 is about 2.5 times as fast as the RTX 2060.
+- Running several jobs at once on one card does not help: 2, 4 and 8 parallel jobs took 32.6,
+  66.5 and 134.2 s, i.e. more time per job than one after another. The gain has to come from
+  more cards, one job each.
+- The L4 gave the same answer as the RTX 2060 on the same input. This challenge flips every
+  island the same way, so it shows only that nothing differs grossly between the two GPUs; a
+  check with a mixed answer is still open.
+- The quasi-static answer is the cheapest of the three, which matters for the protocol choice
+  in next steps, item 1.
+
 ## What this does not show
 
 - **The gap is against flatspin, not against all simulators.** A smarter simulator could update

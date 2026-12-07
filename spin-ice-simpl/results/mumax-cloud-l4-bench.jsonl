@@ -1,0 +1,11 @@
+{"what": "machine", "gpu": "NVIDIA L4 (GCP g2-standard-4, spot, europe-west4-a)", "driver": "580.178.04", "image": "deeplearning-platform-release common-cu129-ubuntu-2204-nvidia-580", "mumax": "3.12 linux cuda12.9", "date": "2026-12-07", "vm_minutes": 15}
+{"n": 4, "workers": 1, "wall_s": 13.4, "each_s": [13.4], "same_answer": true}
+{"n": 4, "workers": 1, "wall_s": 12.5, "each_s": [12.5], "same_answer": true}
+{"n": 4, "workers": 1, "wall_s": 12.5, "each_s": [12.5], "same_answer": true}
+{"n": 4, "workers": 2, "wall_s": 32.6, "each_s": [32.6, 32.6], "same_answer": true}
+{"n": 4, "workers": 4, "wall_s": 66.5, "each_s": [66.4, 66.4, 66.5, 66.5], "same_answer": true}
+{"n": 4, "workers": 8, "wall_s": 134.2, "each_s": [134.2, 134.0, 133.9, 134.1, 134.2, 134.1, 134.1, 134.1], "same_answer": true}
+{"job": "p0.5ns", "sec": 12.5, "answer": "--------------------++++++++++++++++++++"}
+{"job": "p5ns", "sec": 73.6, "answer": "--------------------++++++++++++++++++++"}
+{"job": "qs", "sec": 10.5, "answer": "++++++++++++++++++++++++++++++++++++++++"}
+{"what": "reference", "gpu": "NVIDIA RTX 2060 (local)", "job": "p0.5ns", "sec": 30.8, "answer": "--------------------++++++++++++++++++++", "note": "bench 4 1 from mumax-bench.jsonl; same .mx3 input as on the L4, same answer"}
