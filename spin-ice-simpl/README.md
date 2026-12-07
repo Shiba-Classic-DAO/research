@@ -339,12 +339,13 @@ response from result 11:
   summary in this session said SIMPL fails at the model error as well; that was wrong.
 - The model-error result is good news for the verifier: the public description need not be
   perfect for genuine samples to pass.
-- The time gap is inverted with a magnetic force microscope (minutes). Faster readouts are
-  reported but not yet read in full (literature search 2, section 5, both UNVERIFIED):
-  magnetoresistance distinguishes ASI states (Nat. Commun. 2023,
-  doi:10.1038/s41467-023-38286-y); perpendicular ASI on Hall bars reads 25 magnets singly
-  (arXiv:2408.12182); a CoFeB-dot PUF uses Hall readout (Zhang 2022, literature search 1).
-  Remanence FMR is fast but gives only population-level information.
+- The time gap is inverted with a magnetic force microscope (minutes). Faster readouts
+  (literature search 2, section 5, re-checked 7 December): magnetoresistance distinguishes
+  *global* ASI states (Hu et al. 2023, abstract); anomalous Hall readout of perpendicular Co/Pt
+  magnets gives a fast global signal, and per-island readout of 25 magnets is so far only a
+  COMSOL proposal (Kurenkov et al., arXiv:2408.12182). No experiment reads individual in-plane
+  islands electrically and fast. A fast per-island readout is therefore still an open
+  engineering question, and it may require perpendicular magnets instead of our ellipses.
 - With an electrical readout in milliseconds, three questions decide SIMPL:
   1. the device's total time (quasi-static fields plus readout);
   2. the attacker's cheapest simulation that is still accurate enough: the micromagnetic one
@@ -395,8 +396,8 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
 3b. **Cheap attacker model** (SIMPL, question 2 and 3 above): the same samples and challenges in
    flatspin (point dipoles) against MuMax3. If flatspin stays within the intra-distance, the
    attacker has a fast model; measure its time per response against the device's.
-3c. **Read the electrical readout papers** (Nat. Commun. 2023 magnetoresistance,
-   arXiv:2408.12182 Hall bars) and record measured readout times and island counts.
+3c. **Electrical readout papers** (done, literature search 2, section 5): global signals are
+   fast; per-island electrical readout is not yet shown in experiment.
 4. **A larger micromagnetic array** (8 x 8 cells, 144 islands), compared with the published
    clocking amplitudes for the same islands (75–76.5 mT).
 5. **Both security models, side by side** (decided 7 December 2026). With a public description (SIMPL) an attacker

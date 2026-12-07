@@ -55,9 +55,24 @@ few switching measurements.
 - XMCD-PEEM with in-situ fields: 5 100 magnets. VERIFIED.
 - Remanence FMR "spectral fingerprinting" (Vanstone et al. 2022, NJP, arXiv:2106.04406):
   population-level only. VERIFIED (abstract).
-- Electrical: magnetoresistance distinguishes ASI states (Nat. Commun. 2023,
-  doi:10.1038/s41467-023-38286-y); perpendicular ASI on Hall bars, 25 magnets read singly
-  (arXiv:2408.12182). UNVERIFIED.
+- Electrical (re-checked 7 December 2026; the earlier one-line summary overstated both):
+  - **Hu et al. 2023, "Distinguishing artificial spin ice states using magnetoresistance effect
+    for neuromorphic computing", Nat. Commun., doi:10.1038/s41467-023-38286-y, PMC10160026.**
+    VERIFIED (abstract only; full text not retrievable). Tri-axial ASI on a permalloy base layer
+    with a Cu spacer; lateral transport resolves *different global spin states*. Not a
+    per-island readout; no readout time in the abstract.
+  - **Kurenkov et al., "Perpendicular-anisotropy artificial spin ice with spontaneous
+    ordering", arXiv:2408.12182 (2024; journal DOI 10.1038/s44172-025-00499-y).** VERIFIED
+    (full-text PDF). Out-of-plane Co/Pt nanomagnets (disks, 140–800 nm), not in-plane
+    permalloy ellipses. Anomalous Hall readout on Hall bars: a 5 × 5 lattice shows 25 binary
+    steps in a field sweep (global signal). **Reading all 25 individual states is a COMSOL
+    simulation** with 5 electrode pairs per side, not an experiment. The authors say the
+    average magnetisation can be tracked with nanosecond resolution, while per-island
+    quantities "may be slower"; their transport measurements ran on timescales of tens of
+    seconds, at room temperature.
+  - Conclusion: no experiment found yet that reads individual in-plane islands electrically
+    and fast. A fast global signal exists; per-island electrical readout is a proposal, and for
+    perpendicular magnets.
 - No per-image acquisition times found.
 
 ## 6. Point dipole vs micromagnetics, mesh
