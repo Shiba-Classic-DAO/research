@@ -2,6 +2,7 @@
 
   bench N WORKERS            time one challenge, WORKERS copies in parallel
   window N LO,HI;LO,HI.. C   per band: distance of sample A to sample B and to A with 1 % error
+  regime N LO HI K T_ON OUT    is the damping effect a short-pulse artefact? (see regime())
   calib N LO HI K OUT         damping calibration + free-damping attacker (see calib())
   nuisance N LO HI C OUT     per challenge, sample A at reference settings against
                              1 % Msat error (3 seeds), other sample (3), alpha 0.01,
@@ -136,8 +137,51 @@ def calib(n, lo, hi, K, out, min_flip=0.1, max_tries=60):
                                     for k, v in raw.items()})
 
 
+REGIME = [("ref", {"alpha": 0.008}), ("alpha016", {"alpha": 0.016}),
+          ("err0", {"alpha": 0.008, "err": 0.01, "err_seed": 0}),
+          ("err1", {"alpha": 0.008, "err": 0.01, "err_seed": 1}),
+          ("oth2", {"alpha": 0.008, "sample": 2}), ("oth3", {"alpha": 0.008, "sample": 3})]
+
+
+def regime(n, lo, hi, K, t_on, out, min_flip=0.1, max_tries=40):
+    """Is the damping effect a short-pulse artefact? Measured damping of permalloy is about
+    0.007-0.011. Per challenge, pulses of t_on with 1 ns off: sample A at alpha 0.008 against
+    alpha 0.016, 1 % Msat error (2 seeds) and other samples (2); plus the quasi-static answer
+    (Relax under field). Empty challenges (device switches < min_flip) are skipped."""
+    raw = {"seed": []} | {k: [] for k, _ in REGIME} | {"qs": []}
+    useful = 0
+    for c in range(max_tries):
+        if useful >= K:
+            break
+        ch = challenge(3000 + c, lo, hi)
+        t = time.perf_counter()
+        tag = f"r_{n}_{int(t_on*1e10)}_{c}"
+        ref, _ = job(tag + "_ref", n, ch, t_on=t_on, t_off=1e-9, alpha=0.008)
+        row = {"seed": 3000 + c, "flipped": round(float(np.mean(ref != 1)), 3)}
+        if row["flipped"] < min_flip:
+            row["skipped"] = True
+            row["wall_s"] = round(time.perf_counter() - t, 1)
+            print(json.dumps(row), flush=True)
+            continue
+        jobs = [(tag + "_" + k, n, ch, kw | {"t_on": t_on, "t_off": 1e-9}) for k, kw in REGIME[1:]]
+        jobs.append((tag + "_qs", n, ch, {"qs": True}))
+        r = many(jobs)
+        raw["seed"].append(3000 + c); raw["ref"].append(ref)
+        for (k, _), (s_, _) in zip(REGIME[1:], r[:-1]):
+            raw[k].append(s_); row[k] = round(d(ref, s_), 3)
+        raw["qs"].append(r[-1][0]); row["qs"] = round(d(ref, r[-1][0]), 3)
+        useful += 1
+        row["wall_s"] = round(time.perf_counter() - t, 1)
+        print(json.dumps(row), flush=True)
+        np.savez_compressed(out, **{k: np.array(v, dtype=np.int8) if k != "seed" else np.array(v)
+                                    for k, v in raw.items()})
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[0] == "regime":
+        regime(int(a[1]), float(a[2]) / 1e3, float(a[3]) / 1e3, int(a[4]), float(a[5]), a[6])
+        sys.exit(0)
     if a[0] == "calib":
         calib(int(a[1]), float(a[2]) / 1e3, float(a[3]) / 1e3, int(a[4]), a[5])
         sys.exit(0)

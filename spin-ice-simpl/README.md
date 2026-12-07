@@ -155,9 +155,12 @@ distance to sample A over the other 10:
 - The fingerprint holds: on every one of the 10 challenges the other samples are further
   away than the 1 % error (per challenge 3–25 % against 21–43 %, mean over seeds). The closest
   case is 20 % against 25 %.
-- **Damping moves the answer almost as far as another sample.** Damping is a material value
-  that is not known exactly for a given film, so a verifier that has to assume it cannot tell
-  the device from a stranger.
+- **Damping moves the answer almost as far as another sample** — with 0.5 ns pulses. Damping
+  is not known exactly for a given film, so a verifier that has to assume it cannot tell the
+  device from a stranger. **Caveat (literature, 7 December):** measured permalloy damping is
+  about 0.006–0.011, not 0.02, and every ASI experiment found uses quasi-static fields. The
+  strong damping effect may be an artefact of the precessional, pulse-limited regime; this is
+  tested next (`scripts/mm_exp.py regime`).
 - **The 5 nm cells are not converged:** 4 nm moves the answer by 16 %, more than the 1 %
   error. Absolute numbers from this model need a finer mesh.
 - Pulse length is part of the protocol and fixed by it, so its effect is no obstacle.
@@ -194,25 +197,33 @@ case over the grid is counted, which flatters them.
 
 ## Next steps
 
-In order. Items 1 to 5 are needed before a first draft.
+In order. Items 1 to 5 are needed before a first draft. Literature notes are in `literature/`.
 
-1. **Damping calibration** (running): can the verifier learn the damping from a few
-   calibration answers, and does an attacker gain anything if it may name the damping itself?
-2. **Mesh convergence:** repeat the key distances with 4, 3 and 2.5 nm cells until the answer
-   stops moving by more than the 1 % model error.
-3. **A larger micromagnetic array** (8 x 8 cells, 144 islands) to check that the window and the
-   gap between "same sample" and "other sample" survive beyond 40 islands.
-4. **Challenge budget:** how many answers may one key give before a learned model reaches the
-   verifier's threshold? Train attackers on 1 000 to 50 000 pairs of the 840-magnet flatspin
-   model (a dense network and a local model per magnet), fit the learning curve, and read off
-   where it crosses the threshold. The design consequence is already clear: the object should
-   never sign itself. It unlocks or derives a conventional key, and each use answers a fresh
-   challenge, so recorded transactions contain no answers of the object.
-5. **A wider literature search** for spin ice, nanomagnet arrays and magnetic PUFs, before any
-   claim of novelty.
-6. How far does an avalanche reach? This bounds a parallel speed-up for the attacker.
-7. Warm micromagnetic runs over realistic pulse lengths (needs a longer-time method than
-   MuMax3 alone).
+1. **Pulse regime** (queued): with measured damping (0.008) and 5 ns pulses, does damping still
+   move the answer more than a 1 % model error? Compared with a quasi-static reference
+   (relaxation under each field). If the effect collapses, the damping obstacle was an artefact
+   of 0.5 ns pulses, and all later runs use the realistic protocol.
+2. **Damping calibration** (running, 0.5 ns regime): can the verifier learn the damping from a
+   few calibration answers, and does an attacker gain by naming it? Kept as a record; its
+   relevance depends on item 1. Precedent: Majzoobi & Koushanfar 2011 send temperature and
+   voltage with each response.
+3. **Mesh convergence** with the protocol from item 1: 4, 3 and 2.5 nm cells (the MuMax3 rule
+   asks for 0.25–0.5 exchange lengths, about 1.3–2.5 nm for permalloy).
+4. **A larger micromagnetic array** (8 x 8 cells, 144 islands), compared with the published
+   clocking amplitudes for the same islands (75–76.5 mT).
+5. **Decide the security model, then the budget.** With a public description (SIMPL) an attacker
+   can generate unlimited training pairs offline, so a challenge budget protects nothing and a
+   key derived from responses is not secret: only time-bounded authentication remains, and the
+   object must answer faster than any parallel simulation (t_Pred ≥ 2·t_Lat + k·t_Meas,
+   Rührmair 2022). With a private description it is a strong PUF; then a Lockdown-style budget
+   (Yu et al. 2016) applies and the learning curve of item 6 sets it.
+6. **Attacker learning curve** (private model only): 1 000 to 50 000 pairs, tied to a target
+   error rate, plus the reservoir-computing separability metrics (kernel quality,
+   generalisation).
+7. Avalanche reach: use published bounds (Chern et al. 2014) after converting our disorder,
+   instead of a new study.
+8. Realistic pulse lengths with thermal effects: kinetic Monte Carlo (Hotspice) rather than
+   micromagnetics.
 
 ## Reproduce
 

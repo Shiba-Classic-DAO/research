@@ -32,7 +32,9 @@ def islands(n):
 
 
 def mx3(n, challenge, sample=1, dis=0.05, err=0.0, err_seed=0, temp=0.0, therm_seed=0,
-        alpha=0.02, t_on=0.5e-9, t_off=0.5e-9, cell=5e-9, dt=1e-13):
+        alpha=0.02, t_on=0.5e-9, t_off=0.5e-9, cell=5e-9, dt=1e-13, qs=False):
+    """qs=True: quasi-static protocol, Relax() under each field and at zero field (no precession,
+    so damping has no effect by construction; the reference for slow fields)."""
     isl = islands(n)
     size = n * A + L + 2 * 40e-9
     N = int(np.ceil(size / cell / 16) * 16)
@@ -55,9 +57,9 @@ def mx3(n, challenge, sample=1, dis=0.05, err=0.0, err_seed=0, temp=0.0, therm_s
         s += [f"Temp = {temp}", f"ThermSeed({therm_seed})", "SetSolver(2)", f"FixDt = {dt}"]
     for amp, ang in challenge:
         s.append(f"B_ext = Vector({amp*np.cos(ang):.6f}, {amp*np.sin(ang):.6f}, 0)")
-        s.append(f"Run({t_on})")
+        s.append("Relax()" if qs else f"Run({t_on})")
         s.append("B_ext = Vector(0, 0, 0)")
-        s.append(f"Run({t_off})")
+        s.append("Relax()" if qs else f"Run({t_off})")
         s.append("TableSave()")
     if not temp:
         s.append("Relax()")
