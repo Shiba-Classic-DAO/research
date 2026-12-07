@@ -1,9 +1,11 @@
 # Theory track: is predicting a spin-ice response P-complete?
 
-**Status, 7 December 2026: work in progress.** Proven: the problem is in P. Not proven: that
-it is P-hard. What exists for hardness is a proof plan and a floating-point check of single gate
-gadgets; a gate with computed inputs is checked in isolation, a dense XOR fails, a spaced-out
-XOR is not yet built. All of it is for the parallel-threshold
+**Status, 7 December 2026 (evening): work in progress.** Proven: the problem is in P. Not proven: that
+it is P-hard. What exists for hardness is a proof plan, single gadgets certified in floating point
+and re-checked in exact rational arithmetic (NOT chain, NAND, NOR, NAND with computed inputs), a
+native wire crossing, a spaced-out XOR whose output cannot yet be read out, and a proved
+far-field bound that is too weak for local certificates at today's island density.
+All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
 
@@ -174,18 +176,85 @@ Composition (`compose_nand.py`, `compose_core.py`; output in `compose-nand-2026-
 - A wire must not pass close to itself: island k+2 of a wire is in the predecessor class of
   island k and would act on it as an extra input.
 
+### Second round (7 December 2026, evening; four parallel agents, every result re-run by the main loop)
+
+**Exact re-check** (`certify_exact.py`, output `certify-exact-2026-12-07.txt`). The bounds of
+`certify()` are recomputed with Python `Fraction`: axes exact in Q(√3), √3 and r enclosed to
+2⁻²⁰⁰, couplings rounded outward to 10⁻³⁰, thresholds hc chosen as rationals inside each window.
+A noise budget η lets every coupling move by a relative η and the field vector by η|h|.
+
+| design | float window | exact window | max η |
+| --- | ---: | ---: | ---: |
+| NOT chain, 12 | +0.0505 | +0.050519 | 0.0227 |
+| NAND, fan-out 2, chains | +0.0395 | +0.039513 | 0.0174 |
+| NOR, fan-out 2, chains | +0.0395 | +0.039513 | 0.0174 |
+| NAND with computed inputs (3/3, 1.7) | +0.0210 | +0.021012 | 0.0090 |
+
+Float rounding made none of these unsound. The re-check found three logic gaps in `certify()`,
+none triggered by these designs: an island with the same value for every input is never
+compared with its threshold; the evaluate step assumes the island starts at −1 without checking
+it; and in the two-class mode a same-class NOT copy is fixed at −1 in the on/off and causality
+bounds. The reported window is on_lo − off_hi; the margin of each side against hc is about half
+of it.
+
+**Native wire crossing** (`crossover.py`, output `crossover-2026-12-07.txt`). Two wires cross
+once in the plane; each output copies or inverts its own input only. 22 islands (a core of 5
+per wire, leads of 3, two frozen sources), window +0.0214, 0/4 wrong in the own simulator and
+in flatspin; the exact re-check gives +0.021437 and η = 0.0096. The clock gives no
+time-multiplexing for free (when class X evaluates, class X−1 is read and class X switches in
+the same step); the crossing comes from geometry: a differential-evolution search places the
+close cross pairs of the two wires near the zero lines of the angular factor
+½cos(θi−θj) + 3/2cos(θi+θj−2ψ). Controls: a naive crossing gives −0.26 (4/4 wrong); moving one
+core island by 0.2 gives −0.11 and −0.08. The crossing holds only for α ≤ 0.03 at E = 1,
+R = 1.4 (hold slack +0.066; negative from α = 0.04). Rotations, mirror images and the crossing
+inside a larger layout are not checked.
+
+**Spaced-out XOR** (`compose_macro.py`, output `compose-macro-2026-12-07.txt`). Wires are made
+of straight three-hop macros; gates sit where the wires land. Best layout: 65 islands, window
++0.0144, x = a XOR b for all four inputs, 0/4 wrong (own and flatspin). The limiting gate is n:
+both of its output wires put their second island at 1.73 from n (J = +0.0101), forced by the
+lattice. Found on the way:
+
+- `compose_core.chain_in` ignores the NOT parity of its chain, so the input island can be the
+  inverse of its source. The certificates stay valid (they check the gate against the values its
+  input islands really take), but a label "input a" means "input island a", not "source a".
+  `compose_macro.chain_in_par` fixes it.
+- A gate's reader always sits at distance 1 from one of the gate's input islands and acts on it
+  like a second input carrying the gate's previous value. If that input is itself a NAND output
+  with a transient, the stale reader cancels the true input. Layouts must put the reader next to
+  an input that has no transient.
+- **x cannot be read out yet.** Both inputs of x are NAND outputs, so the reader conflict above
+  cannot be avoided: with a 3-hop output chain the best layout gives −0.024 (4/4 wrong). This is
+  the main gap of the composition.
+
+**Far-field bound** (`farfield.md`, `farfield.py`, output `farfield-2026-12-07.txt`). Proved: for
+islands with minimum distance d, the sum of |J| over islands farther than R is at most
+16α/(d²R) + 20α/(dR²) (R ≥ d/2), within about 10 % of the best bound that uses d alone; a grid
+density version is also proved. The check script finds the bound above the actual sum in every
+case, and fails when the constant is halved. The tail falls only like 1/R: to stay below a
+quarter of a 0.02 window it needs R ≈ 97 at d = 1, far beyond a gadget's radius of 3 to 6. A
+signed (cancelling) bound does not hold under this clock, because a reset sets a whole class to
+−1. Not proved yet, but plausible: wires are curves, not areas, so a wire at distance D acts like
+1/D² and a pitch of about ten lattice units between unrelated wires would make the far field
+small enough. That would enlarge a layout by a constant factor only.
+
 The window does not shrink with the length of the chain. The certificate can fail: at α = 0.05
 it reports negative slack for the NOR design and the simulation then gives wrong outputs.
 
 ## Open steps
 
-1. **Rigorous local certificate** (exact rational interval arithmetic, not floats) in the memoryless form above (enumerate predecessor-class assignments
-   per island instead of following traces from one initial state), with the noise budget η, for a
-   finite catalogue of tiles: straight wires in each direction, turns, fan-out, NAND, class
-   padding.
-2. **Far-field bound** with explicit constants (d0, P, r0) and a check that the tiles satisfy it.
-3. **End-to-end example**: a spaced-out XOR, then a planar crossover from three XOR gates
-   (twelve NANDs), certified. Needs a router that keeps a same-class pitch above 1.4.
+1. **Rigorous local certificate** in the memoryless form above (enumerate predecessor-class
+   assignments per island instead of following traces from one initial state), for a finite
+   catalogue of tiles: straight wires in each direction, turns, fan-out, NAND, crossing, class
+   padding. Exact arithmetic and η exist (`certify_exact.py`) for trace-based certificates; the
+   three logic gaps of `certify()` must be closed first.
+2. **Far-field bound**: proved for areas (`farfield.md`), too weak at today's density. Missing:
+   a lemma for islands on wires (curves) with a pitch P between unrelated wires, and a router
+   that keeps that pitch.
+3. **Composition**: a gate whose reader sits next to an input with a transient fails (the XOR
+   output). Fix the reader placement, or add a buffer stage between two NAND levels; then a
+   readable XOR and a gadget library with fixed interfaces. With the native crossing, the
+   crossover from three XORs is no longer needed.
 4. **Write-up** of the reduction (layout, class alignment by wire length mod 3, induction).
 5. **Lean**: the certificate is finite rational interval arithmetic. Lean can check it, and the
    induction can be formalised; then nobody has to trust the Python.

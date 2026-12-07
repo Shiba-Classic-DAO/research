@@ -1,0 +1,99 @@
+crossover search, alpha=0.03, E=1, R=1.4, core 5 islands per wire
+score = min over core islands of |J own input| - sum |J harmful| (units of alpha); a plain NOT hop at distance 1 has |J| = 1.25, a copy hop 1.75
+screen off=0 seed=0: min score +0.390 penalty 0.000  per island +0.87 +0.56 +0.50 +0.39 +0.59 +0.90 +0.44 +0.41 +0.41 +0.46  (149s)
+screen off=0 seed=1: min score +0.255 penalty 0.000  per island +0.76 +0.59 +0.36 +0.37 +0.59 +1.02 +0.64 +0.64 +0.25 +1.67  (298s)
+screen off=0 seed=2: min score +0.441 penalty 0.000  per island +0.91 +0.69 +0.53 +0.45 +0.49 +0.93 +0.47 +0.46 +0.44 +1.43  (455s)
+screen off=0 seed=3: min score +0.533 penalty 0.000  per island +0.73 +1.20 +0.58 +0.53 +1.43 +1.18 +0.62 +0.61 +0.64 +0.58  (626s)
+screen off=1 seed=0: min score +0.470 penalty 0.001  per island +1.10 +0.69 +0.84 +0.47 +0.73 +0.98 +1.11 +0.52 +0.47 +0.79  (824s)
+screen off=1 seed=1: min score +0.445 penalty 0.000  per island +0.91 +0.89 +0.51 +0.44 +0.48 +1.02 +0.92 +0.51 +0.50 +0.71  (1018s)
+screen off=1 seed=2: min score +0.175 penalty 0.000  per island +0.93 +0.60 +0.36 +0.17 +0.23 +0.59 +0.95 +0.20 +0.17 +0.21  (1205s)
+screen off=1 seed=3: min score +0.475 penalty 0.000  per island +1.15 +1.03 +0.79 +0.48 +0.56 +0.99 +0.90 +0.82 +0.50 +0.63  (1358s)
+screen off=2 seed=0: min score +0.258 penalty 0.000  per island +0.97 +0.65 +0.57 +0.35 +0.38 +1.00 +0.63 +0.34 +0.26 +0.50  (1498s)
+screen off=2 seed=1: min score +0.030 penalty 0.000  per island +1.13 +0.59 +0.13 +0.04 +0.16 +1.06 +0.35 +0.09 +0.03 +0.38  (1638s)
+screen off=2 seed=2: min score +0.225 penalty 0.000  per island +0.85 +1.27 +1.39 +0.29 +0.28 +0.99 +0.29 +0.45 +0.23 +0.71  (1781s)
+screen off=2 seed=3: min score +0.194 penalty 0.000  per island +0.87 +0.25 +0.27 +0.20 +0.28 +0.95 +0.32 +0.36 +0.19 +0.38  (1964s)
+
+best screen per class offset (feasible = penalty 0):
+  off=0: +0.441  P1=[[0.615, 2.108], [-0.076, 1.391], [0.075, 0.544], [-0.079, -0.575], [-0.839, -1.536]] P2=[[2.616, 0.042], [1.516, -0.252], [0.717, -0.288], [-0.678, 0.272], [-1.609, -0.036]]
+  off=1: +0.475  P1=[[-1.143, 2.286], [-0.89, 1.373], [-0.722, 0.583], [0.457, -0.369], [0.705, -1.414]] P2=[[2.943, 0.044], [1.937, 0.163], [0.925, 0.292], [-0.293, -0.093], [-0.741, -0.801]]
+  off=2: +0.258  P1=[[1.764, 2.132], [0.783, 1.507], [0.531, 0.518], [-0.223, -0.218], [-1.594, -0.548]] P2=[[1.474, -2.454], [0.708, -1.502], [0.389, -0.767], [-0.302, 0.595], [-1.275, 1.418]]
+
+embedding + certificate (any flip order) + own simulation + flatspin:
+off=1 seed=3 screen +0.48          n=22 crossings=1 dmin=0.80 window +0.0189, other_sublattice +0.0780, reset +0.2495, frozen +48.6351, hold +1.8250 | wrong own 0/4, flatspin 0/4 | semantics ok
+off=1 seed=1 screen +0.44          n=22 crossings=1 dmin=0.80 window +0.0152, other_sublattice +0.0336, reset +0.2536, frozen +48.6353, hold +1.7981 | wrong own 0/4, flatspin 0/4 | semantics ok
+off=0 seed=2 screen +0.44          n=22 crossings=1 dmin=0.80 window +0.0218, other_sublattice +0.0660, reset +0.2445, frozen +48.6393, hold +1.8490 | wrong own 0/4, flatspin 0/4 | semantics ok
+off=0 seed=0 screen +0.39          n=22 crossings=1 dmin=0.80 window +0.0198, other_sublattice +0.1080, reset +0.2470, frozen +48.6430, hold +1.8654 | wrong own 0/4, flatspin 0/4 | semantics ok
+off=2 seed=0 screen +0.26          n=22 crossings=1 dmin=0.80 window +0.0124, other_sublattice +0.1611, reset +0.2226, frozen +48.6430, hold +1.9067 | wrong own 0/4, flatspin 0/4 | semantics ok
+off=0 seed=1: embedding failed: weak core hop v3: +0.283
+off=2 seed=2: embedding failed: weak core hop v3: +0.264
+off=1 seed=2: embedding failed: weak core hop v3: +0.227
+off=2 seed=1: embedding failed: weak core hop u4: -0.243
+
+controls:
+naive crossing off=0: screen min -4.384
+naive crossing off=0               n=22 crossings=1 dmin=0.71 window -0.2614, other_sublattice +0.0420, reset +0.1101, frozen +48.6425, hold +1.8459 | wrong own 4/4, flatspin 3/4 | semantics ok
+naive crossing off=1: screen min -16.012
+naive crossing off=1: embedding failed: islands closer than 0.7 lattice units (0.500)
+naive crossing off=2: screen min -7.957
+naive crossing off=2: embedding failed: islands closer than 0.7 lattice units (0.500)
+best, wire2 island 2 moved 0.2     n=22 crossings=1 dmin=0.71 window -0.1135, other_sublattice +0.0610, reset +0.2312, frozen +48.6392, hold +1.8440 | wrong own 3/4, flatspin 3/4 | semantics ok
+moved control: islands closer than 0.7 lattice units (0.668)
+best, wire1 island 3 moved 0.2     n=22 crossings=1 dmin=0.77 window -0.0800, other_sublattice +0.0650, reset +0.2445, frozen +48.6393, hold +1.8480 | wrong own 4/4, flatspin 2/4 | semantics ok
+
+robustness of the recorded gadget (off=0 seed=2, rounded coordinates):
+  core classes wire u ABCAB, wire v ABCAB; core screen min +0.435
+alpha=0.02 leads 3/3               n=22 crossings=1 dmin=0.80 window +0.0143, other_sublattice +0.1441, reset +0.2963, frozen +48.6262, hold +1.8994 | wrong own 0/4, flatspin 0/4 | semantics ok
+alpha=0.02 leads 5/5               n=30 crossings=1 dmin=0.80 window +0.0100, other_sublattice +0.1434, reset +0.2962, frozen +48.5615, hold +1.8987 | wrong own 0/4, flatspin 0/4 | semantics ok
+alpha=0.03 leads 3/3               n=22 crossings=1 dmin=0.80 window +0.0214, other_sublattice +0.0661, reset +0.2444, frozen +48.6393, hold +1.8491 | wrong own 0/4, flatspin 0/4 | semantics ok
+alpha=0.03 leads 5/5               n=30 crossings=1 dmin=0.80 window +0.0151, other_sublattice +0.0651, reset +0.2442, frozen +48.5422, hold +1.8480 | wrong own 0/4, flatspin 0/4 | semantics ok
+alpha=0.04 leads 3/3               n=22 crossings=1 dmin=0.80 window +0.0286, other_sublattice -0.0119, reset +0.1925, frozen +48.6523, hold +1.7988 | wrong own 2/4, flatspin 2/4 | semantics ok
+alpha=0.04 leads 5/5               n=30 crossings=1 dmin=0.80 window +0.0201, other_sublattice -0.0132, reset +0.1923, frozen +48.5229, hold +1.7974 | wrong own 4/4, flatspin 2/4 | semantics ok
+alpha=0.05 leads 3/3               n=22 crossings=1 dmin=0.80 window +0.0357, other_sublattice -0.0899, reset +0.1406, frozen +48.6654, hold +1.7485 | wrong own 2/4, flatspin 2/4 | semantics ok
+alpha=0.05 leads 5/5               n=30 crossings=1 dmin=0.80 window +0.0251, other_sublattice -0.0915, reset +0.1404, frozen +48.5037, hold +1.7467 | wrong own 4/4, flatspin 2/4 | semantics ok
+  island list of the alpha=0.03, 3/3 design (name class x y fn input):
+    Su      A +0.615 +4.840 src 
+    uin0    B +1.115 +3.974 NOT Su
+    uin1    C +1.115 +2.974 ID  uin0
+    u0      A +0.615 +2.108 ID  uin1
+    u1      B -0.076 +1.391 ID  u0
+    u2      C +0.075 +0.544 ID  u1
+    u3      A -0.079 -0.575 ID  u2
+    u4      B -0.839 -1.536 ID  u3
+    uout0   C -0.839 -2.536 ID  u4
+    uout1   A -1.339 -3.402 ID  uout0
+    uout2   B -2.205 -3.902 ID  uout1
+    Sv      A +5.348 +0.042 src 
+    vin0    B +4.482 -0.458 ID  Sv
+    vin1    C +3.482 -0.458 NOT vin0
+    v0      A +2.616 +0.042 NOT vin1
+    v1      B +1.516 -0.252 ID  v0
+    v2      C +0.717 -0.288 NOT v1
+    v3      A -0.678 +0.272 NOT v2
+    v4      B -1.609 -0.036 ID  v3
+    vout0   C -2.609 -0.036 NOT v4
+    vout1   A -3.475 +0.464 NOT vout0
+    vout2   B -4.341 -0.036 ID  vout1
+
+notes (written by crossover.py robust):
+* Clock structure: when class X evaluates, X-1 holds and is read, X switches in the same step
+  (noise), X+1 was just reset to -1 (constant bias). J is symmetric, so every cross-wire pair is a
+  read in one direction or same-phase noise; there is no free time-multiplexing, and an island
+  shared by both wires holds one bit per cycle. A native crossing therefore has to come from
+  geometry: each island's own input must dominate the sum of |J| from cross-wire islands of its
+  predecessor and own class. The angular factor 0.5 cos(ti-tj) + 1.5 cos(ti+tj-2 psi) has two
+  zero lines per class pair; the optimiser puts the close cross pairs near them.
+* The screen is conservative (independent worst-case signs); the certificate uses the real traces.
+* Every core island reads a computed island (lead-in chains of 3 from frozen sources), as in a
+  real layout; outputs feed lead-out chains of 3.
+* All three class offsets (class of wire v minus class of wire u at the crossing hop) certify,
+  so a layout does not need to align classes at a crossing.
+* The binding margin of the crossing is the idle-class slack, not the window: at E=1, R=1.4 it is
+  +0.066 at alpha=0.03 (chains +0.23, NAND +0.14) and negative from alpha=0.04 on, where outputs
+  go wrong although the window is positive. Control: a NOT chain of 6 passes at alpha 0.03, 0.04,
+  0.05 (idle slack +0.23, +0.21, +0.19). So the crossing narrows the usable alpha range to about
+  <= 0.03 at this E, R; the dense core eats the idle-class margin.
+* The screen with the best score (off=0 seed=3, +0.533) was never embedded: its penalty printed
+  as 0.000 but failed the pen < 1e-9 filter. Its window is unknown.
+* Not checked: rotated/mirrored copies of the gadget, the gadget inside a larger layout (far
+  field, same-class pitch to other gadgets), other alpha than the table above, rational arithmetic.
+

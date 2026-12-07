@@ -1,0 +1,98 @@
+certify_exact.py -- exact rational / outward-rounded re-check of Clocked.certify()
+couplings enclosed to 10^-30, sqrt(3) and sqrt(r^2) to 2^-200, thresholds on a 10^-3 grid
+noise model: each J_kj by relative eta, field vector within eta|h| (any direction)
+
+== NOT chain 12 [ideal coordinates]: 13 islands, 1 inputs, 36 field steps, 1011 conditions
+   J: max |exact mid - float| = 1.04e-16, max enclosure width = 1.00e-30
+   same-class copy islands (up/down non-empty): 0; evaluate steps with before != 0: 0; constant islands (excluded from float window): none
+   window  float +0.0505   exact (lower bound) +0.050519   tightest g1; max |per-island float - exact| = 6.1e-16
+   float slacks: other_sublattice +0.232, reset +0.232, frozen +48.646, hold +2.047
+   exact slacks at eta=0 with rational hc: frozen +48.6456 (x), hc>0 +0.9990 (-), hold +2.0476 (g11), idle +0.2321 (g5), off +0.0254 (g1), on +0.0251 (g1), reset +0.2320 (g7)
+   all conditions > 0 at eta = 0: True; max |hc exact - hc float| = 4.7e-04
+   max eta (3 sig. digits, rounded down) = 0.0227; re-verified exactly at that eta: True; fails at eta + 2 units: True
+   mutation (tightest hc moved onto its on / off bound) detected: True
+   hc (exact rationals): g0=1041/1000, g1=1053/1000, g2=1037/1000, g3=1039/1000, g4=1063/1000, g5=1037/1000, g6=519/500, g7=1063/1000, g8=259/250, g9=1037/1000, g10=1063/1000, g11=999/1000
+
+== NOT chain 12 [dyadic coordinates]: 13 islands, 1 inputs, 36 field steps, 1011 conditions
+   J: max |exact mid - float| = 2.08e-17, max enclosure width = 1.00e-30
+   same-class copy islands (up/down non-empty): 0; evaluate steps with before != 0: 0; constant islands (excluded from float window): none
+   window  float +0.0505   exact (lower bound) +0.050519   tightest g1; max |per-island float - exact| = 6.1e-16
+   float slacks: other_sublattice +0.232, reset +0.232, frozen +48.646, hold +2.047
+   exact slacks at eta=0 with rational hc: frozen +48.6456 (x), hc>0 +0.9990 (-), hold +2.0476 (g11), idle +0.2321 (g5), off +0.0254 (g1), on +0.0251 (g1), reset +0.2320 (g7)
+   all conditions > 0 at eta = 0: True; max |hc exact - hc float| = 4.7e-04
+   max eta (3 sig. digits, rounded down) = 0.0227; re-verified exactly at that eta: True; fails at eta + 2 units: True
+   mutation (tightest hc moved onto its on / off bound) detected: True
+   hc (exact rationals): g0=1041/1000, g1=1053/1000, g2=1037/1000, g3=1039/1000, g4=1063/1000, g5=1037/1000, g6=519/500, g7=1063/1000, g8=259/250, g9=1037/1000, g10=1063/1000, g11=999/1000
+
+== NAND + fan-out 2 + chains [ideal coordinates]: 12 islands, 2 inputs, 24 field steps, 1217 conditions
+   J: max |exact mid - float| = 4.86e-17, max enclosure width = 1.00e-30
+   same-class copy islands (up/down non-empty): 0; evaluate steps with before != 0: 0; constant islands (excluded from float window): none
+   window  float +0.0395   exact (lower bound) +0.039513   tightest p0; max |per-island float - exact| = 5.2e-16
+   float slacks: other_sublattice +0.144, reset +0.188, frozen +48.507, hold +1.909
+   exact slacks at eta=0 with rational hc: frozen +48.5071 (b), hc>0 +0.9370 (-), hold +1.9087 (q0), idle +0.1445 (q1), off +0.0198 (p0), on +0.0197 (p0), reset +0.1880 (o1)
+   all conditions > 0 at eta = 0: True; max |hc exact - hc float| = 4.2e-04
+   max eta (3 sig. digits, rounded down) = 0.0174; re-verified exactly at that eta: True; fails at eta + 2 units: True
+   mutation (tightest hc moved onto its on / off bound) detected: True
+   hc (exact rationals): g=1039/1000, o1=1091/1000, o2=501/500, p0=259/250, p1=26/25, p2=1061/1000, p3=1, q0=937/1000, q1=949/1000, q2=497/500
+
+== NAND + fan-out 2 + chains [dyadic coordinates]: 12 islands, 2 inputs, 24 field steps, 1217 conditions
+   J: max |exact mid - float| = 2.08e-17, max enclosure width = 1.00e-30
+   same-class copy islands (up/down non-empty): 0; evaluate steps with before != 0: 0; constant islands (excluded from float window): none
+   window  float +0.0395   exact (lower bound) +0.039513   tightest p0; max |per-island float - exact| = 5.2e-16
+   float slacks: other_sublattice +0.144, reset +0.188, frozen +48.507, hold +1.909
+   exact slacks at eta=0 with rational hc: frozen +48.5071 (b), hc>0 +0.9370 (-), hold +1.9087 (q0), idle +0.1445 (q1), off +0.0198 (p0), on +0.0197 (p0), reset +0.1880 (o1)
+   all conditions > 0 at eta = 0: True; max |hc exact - hc float| = 4.2e-04
+   max eta (3 sig. digits, rounded down) = 0.0174; re-verified exactly at that eta: True; fails at eta + 2 units: True
+   mutation (tightest hc moved onto its on / off bound) detected: True
+   hc (exact rationals): g=1039/1000, o1=1091/1000, o2=501/500, p0=259/250, p1=26/25, p2=1061/1000, p3=1, q0=937/1000, q1=949/1000, q2=497/500
+
+== NOR + fan-out 2 + chains [ideal coordinates]: 12 islands, 2 inputs, 24 field steps, 1241 conditions
+   J: max |exact mid - float| = 4.86e-17, max enclosure width = 1.00e-30
+   same-class copy islands (up/down non-empty): 0; evaluate steps with before != 0: 0; constant islands (excluded from float window): none
+   window  float +0.0395   exact (lower bound) +0.039513   tightest p0; max |per-island float - exact| = 4.4e-16
+   float slacks: other_sublattice +0.101, reset +0.147, frozen +48.580, hold +1.880
+   exact slacks at eta=0 with rational hc: frozen +48.5803 (b), hc>0 +0.9270 (-), hold +1.8801 (o2), idle +0.1008 (o2), off +0.0198 (p0), on +0.0197 (p0), reset +0.1471 (g)
+   all conditions > 0 at eta = 0: True; max |hc exact - hc float| = 2.9e-04
+   max eta (3 sig. digits, rounded down) = 0.0174; re-verified exactly at that eta: True; fails at eta + 2 units: True
+   mutation (tightest hc moved onto its on / off bound) detected: True
+   hc (exact rationals): g=557/500, o1=127/125, o2=927/1000, p0=259/250, p1=1039/1000, p2=1063/1000, p3=499/500, q0=93/100, q1=947/1000, q2=993/1000
+
+== NOR + fan-out 2 + chains [dyadic coordinates]: 12 islands, 2 inputs, 24 field steps, 1241 conditions
+   J: max |exact mid - float| = 2.08e-17, max enclosure width = 1.00e-30
+   same-class copy islands (up/down non-empty): 0; evaluate steps with before != 0: 0; constant islands (excluded from float window): none
+   window  float +0.0395   exact (lower bound) +0.039513   tightest p0; max |per-island float - exact| = 4.6e-16
+   float slacks: other_sublattice +0.101, reset +0.147, frozen +48.580, hold +1.880
+   exact slacks at eta=0 with rational hc: frozen +48.5803 (b), hc>0 +0.9270 (-), hold +1.8801 (o2), idle +0.1008 (o2), off +0.0198 (p0), on +0.0197 (p0), reset +0.1471 (g)
+   all conditions > 0 at eta = 0: True; max |hc exact - hc float| = 2.9e-04
+   max eta (3 sig. digits, rounded down) = 0.0174; re-verified exactly at that eta: True; fails at eta + 2 units: True
+   mutation (tightest hc moved onto its on / off bound) detected: True
+   hc (exact rationals): g=557/500, o1=127/125, o2=927/1000, p0=259/250, p1=1039/1000, p2=1063/1000, p3=499/500, q0=93/100, q1=947/1000, q2=993/1000
+
+== NAND computed inputs 3/3/1.7 [ideal coordinates]: 15 islands, 2 inputs, 48 field steps, 3064 conditions
+   J: max |exact mid - float| = 1.11e-16, max enclosure width = 1.00e-30
+   same-class copy islands (up/down non-empty): 0; evaluate steps with before != 0: 0; constant islands (excluded from float window): none
+   window  float +0.0210   exact (lower bound) +0.021012   tightest o1_0; max |per-island float - exact| = 4.9e-16
+   float slacks: other_sublattice +0.137, reset +0.227, frozen +48.637, hold +1.881
+   exact slacks at eta=0 with rational hc: frozen +48.6374 (Sb), hc>0 +0.9350 (-), hold +1.8807 (o1_0), idle +0.1364 (o1_0), off +0.0103 (o1_0), on +0.0107 (o1_0), reset +0.2273 (g)
+   all conditions > 0 at eta = 0: True; max |hc exact - hc float| = 4.0e-04
+   max eta (3 sig. digits, rounded down) = 0.00898; re-verified exactly at that eta: True; fails at eta + 2 units: True
+   mutation (tightest hc moved onto its on / off bound) detected: True
+   hc (exact rationals): g=207/200, a_0=937/1000, a_1=263/250, a=261/250, b_0=937/1000, b_1=263/250, b=261/250, o1_0=187/200, o1_1=937/1000, o1_2=997/1000, o2_0=187/200, o2_1=937/1000, o2_2=997/1000
+
+== NAND computed inputs 3/3/1.7 [dyadic coordinates]: 15 islands, 2 inputs, 48 field steps, 3064 conditions
+   J: max |exact mid - float| = 2.08e-17, max enclosure width = 1.00e-30
+   same-class copy islands (up/down non-empty): 0; evaluate steps with before != 0: 0; constant islands (excluded from float window): none
+   window  float +0.0210   exact (lower bound) +0.021012   tightest o1_0; max |per-island float - exact| = 4.9e-16
+   float slacks: other_sublattice +0.137, reset +0.227, frozen +48.637, hold +1.881
+   exact slacks at eta=0 with rational hc: frozen +48.6374 (Sb), hc>0 +0.9350 (-), hold +1.8807 (o2_0), idle +0.1364 (o2_0), off +0.0103 (o1_0), on +0.0107 (o2_0), reset +0.2273 (g)
+   all conditions > 0 at eta = 0: True; max |hc exact - hc float| = 4.0e-04
+   max eta (3 sig. digits, rounded down) = 0.00898; re-verified exactly at that eta: True; fails at eta + 2 units: True
+   mutation (tightest hc moved onto its on / off bound) detected: True
+   hc (exact rationals): g=207/200, a_0=937/1000, a_1=263/250, a=261/250, b_0=937/1000, b_1=263/250, b=261/250, o1_0=187/200, o1_1=937/1000, o1_2=997/1000, o2_0=187/200, o2_1=937/1000, o2_2=997/1000
+
+summary (ideal = coordinates in Z/2 + Z/2 sqrt 3, the intended lattice; dyadic = the binary64 coordinates)
+design                            float window  ideal window  ideal eta    ok  dyadic window  dyadic eta    ok
+NOT chain 12                           +0.0505     +0.050519     0.0227  True      +0.050519      0.0227  True
+NAND + fan-out 2 + chains              +0.0395     +0.039513     0.0174  True      +0.039513      0.0174  True
+NOR + fan-out 2 + chains               +0.0395     +0.039513     0.0174  True      +0.039513      0.0174  True
+NAND computed inputs 3/3/1.7           +0.0210     +0.021012    0.00898  True      +0.021012     0.00898  True

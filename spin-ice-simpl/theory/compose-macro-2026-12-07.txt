@@ -1,0 +1,33 @@
+config {'cl': 1.7, 'kmax_x': 4, 'L_n': 3}
+  p: 8 sites, best [-5.098  2.366]
+  q: 8 sites, best [5.732 2.732]
+  4468 (p, q, x) combinations
+  p [-3.732  4.732] q [7.098 2.366] x [ 4.232 11.062]; wires n->p 12, n->q 9, p->x 12, q->x 12; audit: min foreign distance 1.732 ('pin_1', 'p'), min self 1.732; reader conflicts 0
+macro XOR (65 isl, dmin 1.000), ideal x = XOR: True window +0.014, other_sublattice +0.114, reset +0.227, frozen +48.596, hold +1.869 | wrong own 0/4, flatspin 0/4
+   tightest: [('n', 0.0144), ('q', 0.0245), ('p', 0.026), ('pin_1', 0.0269), ('qin_1', 0.0275), ('pin_0', 0.0305)]
+config {'cl': 1.7, 'kmax_x': 4, 'L_n': 1}
+  p: 8 sites, best [-5.098  2.366]
+  q: 8 sites, best [5.732 2.732]
+  4742 (p, q, x) combinations
+  p [-3.732  4.732] q [7.098 2.366] x [ 4.232 11.062]; wires n->p 12, n->q 9, p->x 12, q->x 12; audit: min foreign distance 1.732 ('pin_1', 'p'), min self 1.732; reader conflicts 0
+macro XOR (61 isl, dmin 1.000), ideal x = XOR: True window +0.002, other_sublattice +0.109, reset +0.207, frozen +48.601, hold +1.868 | wrong own 0/4, flatspin 0/4
+   tightest: [('n', 0.0019), ('p', 0.0248), ('q', 0.0252), ('pin_0', 0.0265), ('qin_1', 0.0277), ('pin_1', 0.0307)]
+config {'cl': 1.7, 'kmax_x': 4, 'L_n': 1, 'skip': 1}
+  p: 8 sites, best [-5.098  2.366]
+  q: 8 sites, best [5.732 2.732]
+  4742 (p, q, x) combinations
+  p [-3.732  4.732] q [ 5.732 -0.   ] x [ 4.232 11.062]; wires n->p 12, n->q 6, p->x 12, q->x 15; audit: min foreign distance 1.732 ('pin_1', 'p'), min self 1.732; reader conflicts 0
+macro XOR (61 isl, dmin 1.000), ideal x = XOR: True window +0.003, other_sublattice +0.109, reset +0.205, frozen +48.602, hold +1.868 | wrong own 0/4, flatspin 0/4
+   tightest: [('n', 0.003), ('p', 0.0246), ('q', 0.0255), ('pin_0', 0.0263), ('qin_1', 0.0274), ('pin_1', 0.0305)]
+config {'cl': 1.7, 'kmax_x': 4, 'out_chain': 3}
+  p: 8 sites, best [-5.098  2.366]
+  q: 8 sites, best [5.732 2.732]
+  4742 (p, q, x) combinations
+  layout failed: no layout passes the audit
+config {'cl': 1.7, 'kmax_x': 4, 'out_chain': 3, 'max_conflicts': 1000000}
+  p: 8 sites, best [-5.098  2.366]
+  q: 8 sites, best [5.732 2.732]
+  4742 (p, q, x) combinations
+  p [-3.732  4.732] q [8.464 2.732] x [ 1.866 12.428]; wires n->p 12, n->q 9, p->x 12, q->x 15; audit: min foreign distance 1.732 ('pin_1', 'p'), min self 1.732; reader conflicts 22
+macro XOR (67 isl, dmin 1.000), ideal x = XOR: True window -0.024, other_sublattice +0.040, reset +0.206, frozen +48.557, hold +1.840 | wrong own 4/4, flatspin 2/4
+   tightest: [('wqx_14', -0.0244), ('qin', -0.004), ('n', 0.0053), ('p', 0.024), ('pin_0', 0.0262), ('pin_1', 0.0295)]
