@@ -395,7 +395,11 @@ at angles 2.5–80° to the long axis against the magnetisation.
   near the long axis. That explains result 13. At exactly 0° the island does not reverse up to
   200 mT at 0 K (no torque on a symmetric state); this point is left out.
 - flatspin's generalised Stoner-Wohlfarth form fits the MuMax3 curve to 0.6 % (rms of the log):
-  parallel 167 mT, perpendicular 195 mT, β 2.11, γ 3.44.
+  parallel 167 mT, perpendicular 195 mT, β 2.11, γ 3.44 (fit on 2.5–80°, used for the attack).
+  The run finished later with 85° (151 mT) and 90° (no reversal up to 200 mT, field
+  transverse). Refitting with 85° gives parallel 166 mT, perpendicular 205 mT, β 2.04, γ 3.81,
+  same rms (`…-astroid-fit-with-85deg.json`). The shape near 45°, where the challenges act,
+  hardly moves; the attack was not rerun.
 - **The isolated island needs at least 101 mT, yet in the array islands flip at 80–90 mT.**
   The neighbours supply the difference.
 - Attack with the fitted astroid (same split as result 13; threshold 150–240 mT, coupling
