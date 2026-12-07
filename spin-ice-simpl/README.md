@@ -266,9 +266,9 @@ Symmetric comparison per challenge (mean over the seeds of each kind; extra numb
   farther in 50 % of the challenges, 7.3 % against 9.5 % overall, 4.9 % against 3.3 % in the
   best band. Against the worst jittered repeat, the best of three error models was never
   farther (1.5 % against 12.8 %, a lower bound for the attacker as in result 9). So in this
-  protocol a 1 % model error is not separable from honest noise; a public model (SIMPL) could
-  not rely on simulation being inaccurate, only on the time gap, which literature search 3
-  found inverted for a slow readout. All of this is at the 5 nm mesh.
+  protocol a 1 % model error is not separable from honest noise. All of this is at the 5 nm
+  mesh. What this means for each security model is in "Where this leaves the two models"
+  below.
 - **Mesh:** 5 nm cells are not converged: 4 nm and 2.5 nm change 12.5 % and 9.9 % of the
   response. 4 nm and 2.5 nm differ by 5.7 % (identical in 47 % of the challenges; 3.0 % at
   80–90 mT, the size of the intra-distance there). Whether 2.5 nm is converged is open; a
@@ -286,6 +286,43 @@ Symmetric comparison per challenge (mean over the seeds of each kind; extra numb
   flips under jitter at least once (at most 17 % of repeats), so there are no fully stable
   bits to pick; a key needs error correction over all 40.
 - All distances are at 0 K: thermal noise would add to the intra-distance.
+
+## Where this leaves the two models (7 December 2026, after result 11)
+
+**Private model (strong PUF, CRPs from enrolment kept secret): works in simulation.**
+- Inter-distance (about 22 % at 80–90 mT) is well above intra-distance (about 3 %), so a
+  verifier holding enrolment CRPs tells the genuine sample from another one.
+- The model-error result hardly hurts here: an attacker would need a 1 %-accurate model of
+  this particular sample, i.e. the sample in hand and every island characterised. Without it,
+  the generic model is as far off as another sample.
+- Uses: authentication of an object (anti-counterfeiting) and, through a fuzzy extractor with
+  helper data, a key. Limits: 40 islands, about 20 % between samples and no fully stable bit
+  give few secure key bits; larger arrays are needed (the uniqueness run, next steps 3a,
+  estimates how many).
+- Not new as a product: SRAM PUFs and secure elements (also with certified ML-DSA) already
+  do this, and NFC chips cover anti-counterfeiting at €2–3 (literature search 5).
+
+**Public model (SIMPL): open, and the question is time only.**
+- With a public description the attacker has an accurate model anyway. SIMPL never relied on
+  models being inaccurate; its only protection is that the physical answer comes faster than
+  any (parallel) simulation, t_Pred ≥ 2·t_Lat + k·t_Meas (literature search 3). An earlier
+  summary in this session said SIMPL fails at the model error as well; that was wrong.
+- The model-error result is good news for the verifier: the public description need not be
+  perfect for genuine samples to pass.
+- The time gap is inverted with a magnetic force microscope (minutes). Faster readouts are
+  reported but not yet read in full (literature search 2, section 5, both UNVERIFIED):
+  magnetoresistance distinguishes ASI states (Nat. Commun. 2023,
+  doi:10.1038/s41467-023-38286-y); perpendicular ASI on Hall bars reads 25 magnets singly
+  (arXiv:2408.12182); a CoFeB-dot PUF uses Hall readout (Zhang 2022, literature search 1).
+  Remanence FMR is fast but gives only population-level information.
+- With an electrical readout in milliseconds, three questions decide SIMPL:
+  1. the device's total time (quasi-static fields plus readout);
+  2. the attacker's cheapest simulation that is still accurate enough: the micromagnetic one
+     takes about 18 s per response on an L4, but a point-dipole model (flatspin) is orders of
+     magnitude faster;
+  3. whether that cheap model is accurate enough. Result 11 suggests approximate models may
+     pass, which would force large arrays where even the cheap model on many GPUs is slower
+     than the device; result 5 (a small readout subset is enough) helps there.
 
 ## What this does not show
 
@@ -328,6 +365,13 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    fields within 15° of a diagonal at 80–90 mT, 2.5 nm, reference, 2 jittered repeats and 5
    other samples. Informative share, intra-distance, and inter-distance over 15 sample pairs
    for a first entropy estimate (what a fuzzy extractor could get from 40 islands).
+   First mesh observation (1 of 10 challenges, not yet a result): seed 4107 flips 7 islands at
+   3 nm and none at 2 nm, so the informative field band may move with the mesh.
+3b. **Cheap attacker model** (SIMPL, question 2 and 3 above): the same samples and challenges in
+   flatspin (point dipoles) against MuMax3. If flatspin stays within the intra-distance, the
+   attacker has a fast model; measure its time per response against the device's.
+3c. **Read the electrical readout papers** (Nat. Commun. 2023 magnetoresistance,
+   arXiv:2408.12182 Hall bars) and record measured readout times and island counts.
 4. **A larger micromagnetic array** (8 x 8 cells, 144 islands), compared with the published
    clocking amplitudes for the same islands (75–76.5 mT).
 5. **Both security models, side by side** (decided 7 December 2026). With a public description (SIMPL) an attacker
