@@ -138,12 +138,38 @@ Run times and a few set-up findings are in `results/mumax-bench.jsonl`: one answ
 a row; a single island switches at 130 mT (field 5 degrees off its axis) and does not switch
 at all when the field lies exactly on the axis; thermal runs need a fixed time step.
 
-**Running:** at 70–80 mT, 20 challenges, sample A against 1 % Msat error (3 seeds), other
-samples (3), damping 0.01 instead of 0.02, 4 nm instead of 5 nm cells, and 1 ns instead of
-0.5 ns pulses. The question: do things a verifier cannot pin down (damping, discretisation,
-pulse length) move the answer less than a 1 % model error? If not, a micromagnetic verifier
-hits the same wall as flatspin. Warmth is left out on purpose: MuMax3 covers nanoseconds,
-real pulses last much longer, and thermally activated switching would be underestimated.
+**8. A verifier cannot leave the damping open** (`results/mumax-nuisance-4x4-70-80mT.jsonl`,
+raw answers in `results/mumax-nuisance-4x4-70-80mT.npz`). 20 challenges at 70–80 mT, 0 K,
+2.6 h on the RTX 2060. On 10 of them fewer than 10 % of the islands switched; every variant
+then gives almost the same answer, so they carry no information and are left out. Mean
+distance to sample A over the other 10:
+
+| change | mean | min | max |
+| --- | ---: | ---: | ---: |
+| 1 % Msat error (3 seeds) | 12 % | 0 % | 28 % |
+| other sample (3) | 30 % | 13 % | 55 % |
+| damping 0.01 instead of 0.02 | 25 % | 13 % | 43 % |
+| 4 nm instead of 5 nm cells | 16 % | 3 % | 30 % |
+| 1 ns instead of 0.5 ns pulses | 23 % | 5 % | 38 % |
+
+- The fingerprint holds: on every one of the 10 challenges the other samples are further
+  away than the 1 % error (per challenge 3–25 % against 21–43 %, mean over seeds). The closest
+  case is 20 % against 25 %.
+- **Damping moves the answer almost as far as another sample.** Damping is a material value
+  that is not known exactly for a given film, so a verifier that has to assume it cannot tell
+  the device from a stranger.
+- **The 5 nm cells are not converged:** 4 nm moves the answer by 16 %, more than the 1 %
+  error. Absolute numbers from this model need a finer mesh.
+- Pulse length is part of the protocol and fixed by it, so its effect is no obstacle.
+- Half the challenges in this band are empty. A protocol should draw challenges from a
+  stronger band or reject empty ones.
+
+**Running:** can the verifier learn the damping instead of assuming it? The device has damping
+0.013. The verifier simulates at 0.010, 0.0125, 0.015, 0.020 and 0.030, picks the value that
+best matches the device on 4 calibration challenges and is then compared on 8 more
+(`scripts/mm_exp.py calib`, analysis `scripts/calib_analyse.py`). The same run lets an
+attacker with a 1 % model error, and another sample, name any damping per answer; their best
+case over the grid is counted, which flatters them.
 
 ## What this does not show
 
@@ -163,7 +189,8 @@ real pulses last much longer, and thermally activated switching would be underes
   distribution, not a single answer.
 - **"1 % model error" is an assumption.** How well an attacker can measure a real array is not
   known.
-- Point dipoles are a simplification of real islands. A micromagnetic check (MuMax3) is not done.
+- Point dipoles are a simplification of real islands. The micromagnetic check (third round)
+  covers 40 islands at 0 K with a mesh that is not yet converged.
 
 ## Next steps
 

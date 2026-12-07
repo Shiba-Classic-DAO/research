@@ -12,3 +12,9 @@
 {"challenge": 11, "flipped": 0.675, "err0": 0.275, "err1": 0.2, "err2": 0.275, "oth2": 0.375, "oth3": 0.25, "oth4": 0.45, "alpha01": 0.275, "cell4": 0.3, "pulse1ns": 0.325, "wall_s": 480.7}
 {"challenge": 12, "flipped": 0.075, "err0": 0.075, "err1": 0.05, "err2": 0.15, "oth2": 0.075, "oth3": 0.075, "oth4": 0.075, "alpha01": 0.1, "cell4": 0.075, "pulse1ns": 0.1, "wall_s": 365.6}
 {"challenge": 13, "flipped": 0.025, "err0": 0.05, "err1": 0.0, "err2": 0.075, "oth2": 0.075, "oth3": 0.025, "oth4": 0.075, "alpha01": 0.1, "cell4": 0.075, "pulse1ns": 0.075, "wall_s": 370.7}
+{"challenge": 14, "flipped": 0.075, "err0": 0.1, "err1": 0.05, "err2": 0.05, "oth2": 0.075, "oth3": 0.075, "oth4": 0.075, "alpha01": 0.15, "cell4": 0.05, "pulse1ns": 0.075, "wall_s": 366.0}
+{"challenge": 15, "flipped": 0.275, "err0": 0.15, "err1": 0.15, "err2": 0.075, "oth2": 0.3, "oth3": 0.475, "oth4": 0.25, "alpha01": 0.225, "cell4": 0.175, "pulse1ns": 0.325, "wall_s": 663.8}
+{"challenge": 16, "flipped": 0.05, "err0": 0.05, "err1": 0.0, "err2": 0.0, "oth2": 0.05, "oth3": 0.05, "oth4": 0.1, "alpha01": 0.175, "cell4": 0.0, "pulse1ns": 0.05, "wall_s": 635.2}
+{"challenge": 17, "flipped": 0.45, "err0": 0.15, "err1": 0.175, "err2": 0.275, "oth2": 0.225, "oth3": 0.3, "oth4": 0.225, "alpha01": 0.125, "cell4": 0.175, "pulse1ns": 0.125, "wall_s": 563.1}
+{"challenge": 18, "flipped": 0.025, "err0": 0.075, "err1": 0.075, "err2": 0.05, "oth2": 0.075, "oth3": 0.025, "oth4": 0.125, "alpha01": 0.2, "cell4": 0.025, "pulse1ns": 0.075, "wall_s": 352.5}
+{"challenge": 19, "flipped": 0.35, "err0": 0.125, "err1": 0.125, "err2": 0.15, "oth2": 0.25, "oth3": 0.4, "oth4": 0.25, "alpha01": 0.25, "cell4": 0.225, "pulse1ns": 0.325, "wall_s": 369.6}
