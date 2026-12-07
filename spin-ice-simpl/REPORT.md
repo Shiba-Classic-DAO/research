@@ -1011,7 +1011,8 @@ lowers the inter-distance. *Would refute:* neither changes it.
 
 ### 5.7 Which security model the data favour
 
-This report takes no decision between the two models. That decision is open. The data give the
+This report takes no decision between the two models, and the maintainer chose none (7 December
+2026): the study is groundwork for others to reproduce and build on. The data give the
 following picture.
 
 **Private model: nearer, with one decisive gap.** In the simulation the samples differ
