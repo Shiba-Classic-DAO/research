@@ -3,3 +3,12 @@
 {"challenge": 2, "flipped": 0.3, "err0": 0.15, "err1": 0.025, "err2": 0.075, "oth2": 0.275, "oth3": 0.45, "oth4": 0.275, "alpha01": 0.425, "cell4": 0.25, "pulse1ns": 0.375, "wall_s": 556.3}
 {"challenge": 3, "flipped": 0.325, "err0": 0.075, "err1": 0.075, "err2": 0.0, "oth2": 0.35, "oth3": 0.25, "oth4": 0.25, "alpha01": 0.175, "cell4": 0.1, "pulse1ns": 0.05, "wall_s": 646.0}
 {"challenge": 4, "flipped": 0.275, "err0": 0.05, "err1": 0.1, "err2": 0.175, "oth2": 0.275, "oth3": 0.35, "oth4": 0.275, "alpha01": 0.225, "cell4": 0.225, "pulse1ns": 0.175, "wall_s": 627.2}
+{"challenge": 5, "flipped": 0.275, "err0": 0.05, "err1": 0.025, "err2": 0.025, "oth2": 0.25, "oth3": 0.25, "oth4": 0.2, "alpha01": 0.125, "cell4": 0.025, "pulse1ns": 0.175, "wall_s": 388.7}
+{"challenge": 6, "flipped": 0.125, "err0": 0.1, "err1": 0.025, "err2": 0.1, "oth2": 0.225, "oth3": 0.55, "oth4": 0.5, "alpha01": 0.4, "cell4": 0.025, "pulse1ns": 0.175, "wall_s": 391.3}
+{"challenge": 7, "flipped": 0.025, "err0": 0.025, "err1": 0.175, "err2": 0.05, "oth2": 0.025, "oth3": 0.05, "oth4": 0.125, "alpha01": 0.1, "cell4": 0.05, "pulse1ns": 0.225, "wall_s": 451.2}
+{"challenge": 8, "flipped": 0.175, "err0": 0.05, "err1": 0.15, "err2": 0.1, "oth2": 0.2, "oth3": 0.125, "oth4": 0.3, "alpha01": 0.25, "cell4": 0.05, "pulse1ns": 0.225, "wall_s": 494.5}
+{"challenge": 9, "flipped": 0.025, "err0": 0.1, "err1": 0.0, "err2": 0.025, "oth2": 0.025, "oth3": 0.05, "oth4": 0.05, "alpha01": 0.075, "cell4": 0.0, "pulse1ns": 0.0, "wall_s": 499.7}
+{"challenge": 10, "flipped": 0.0, "err0": 0.05, "err1": 0.075, "err2": 0.05, "oth2": 0.0, "oth3": 0.075, "oth4": 0.075, "alpha01": 0.05, "cell4": 0.025, "pulse1ns": 0.075, "wall_s": 419.8}
+{"challenge": 11, "flipped": 0.675, "err0": 0.275, "err1": 0.2, "err2": 0.275, "oth2": 0.375, "oth3": 0.25, "oth4": 0.45, "alpha01": 0.275, "cell4": 0.3, "pulse1ns": 0.325, "wall_s": 480.7}
+{"challenge": 12, "flipped": 0.075, "err0": 0.075, "err1": 0.05, "err2": 0.15, "oth2": 0.075, "oth3": 0.075, "oth4": 0.075, "alpha01": 0.1, "cell4": 0.075, "pulse1ns": 0.1, "wall_s": 365.6}
+{"challenge": 13, "flipped": 0.025, "err0": 0.05, "err1": 0.0, "err2": 0.075, "oth2": 0.075, "oth3": 0.025, "oth4": 0.075, "alpha01": 0.1, "cell4": 0.075, "pulse1ns": 0.075, "wall_s": 370.7}
