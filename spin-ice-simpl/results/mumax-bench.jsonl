@@ -1,0 +1,7 @@
+{"what": "single island 220x80x25 nm, field sweep 0-300 mT at 5 deg, 0 K, Minimize per step", "sec": 7.3, "switch_mT": 130}
+{"what": "single island, field exactly along the axis, sweep to 115 mT", "sec": 3.0, "switch_mT": null, "note": "no switch: stays in a metastable state without any tilt"}
+{"what": "2x2 square ice, 12 islands, 8 pulses, t_on=t_off=1 ns, 0 K", "sec": 44.4}
+{"what": "2x2 square ice, 12 islands, 8 pulses, t_on=t_off=0.5 ns, 0 K", "sec": 25.9}
+{"what": "2x2 square ice, 12 islands, 300 K, Heun without fixed step", "sec": null, "note": "no table after 600 s, stopped; stochastic runs need FixDt"}
+{"what": "4x4 square ice, 40 islands, 8 pulses, 0.5 ns, 0 K, one process", "sec": 30.8}
+{"what": "4x4 square ice, 40 islands, three processes in parallel on one GPU", "wall_sec": 124.8, "each_sec": [123.5, 124.8, 124.6], "same_answer": true, "note": "slower than three runs in a row (92 s)"}

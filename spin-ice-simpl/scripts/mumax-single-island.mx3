@@ -1,0 +1,14 @@
+// One permalloy island 220 x 80 x 25 nm, field sweep along the long axis.
+SetGridSize(64, 32, 8)
+SetCellSize(4e-9, 4e-9, 3.125e-9)
+SetGeom(Ellipse(220e-9, 80e-9))
+Msat = 860e3
+Aex = 13e-12
+alpha = 0.02
+m = Uniform(1, 0.01, 0)
+TableAdd(B_ext)
+for B := 0.0; B <= 0.30; B += 0.005 {
+    B_ext = Vector(-B*cos(0.087), B*sin(0.087), 0)
+    Minimize()
+    TableSave()
+}

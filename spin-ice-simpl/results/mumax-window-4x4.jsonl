@@ -1,0 +1,5 @@
+{"n": 4, "band_mT": [60.0, 70.0], "challenges": 4, "flipped": 0.044, "other_sample": 0.05, "err1pct": 0.019, "wall_s": 514.3}
+{"n": 4, "band_mT": [70.0, 80.0], "challenges": 4, "flipped": 0.394, "other_sample": 0.312, "err1pct": 0.15, "wall_s": 657.4}
+{"n": 4, "band_mT": [80.0, 90.0], "challenges": 4, "flipped": 0.625, "other_sample": 0.019, "err1pct": 0.019, "wall_s": 591.5}
+{"n": 4, "band_mT": [90.0, 100.0], "challenges": 4, "flipped": 0.675, "other_sample": 0.062, "err1pct": 0.013, "wall_s": 497.4}
+{"n": 4, "band_mT": [100.0, 110.0], "challenges": 4, "flipped": 0.731, "other_sample": 0.031, "err1pct": 0.019, "wall_s": 559.9}

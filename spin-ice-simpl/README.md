@@ -109,6 +109,42 @@ itself about 4 %. The attacker is still far above the verifier's threshold, but 
 falling with more data. Past signatures leak training data, so a key must limit how many
 challenges it ever answers.
 
+## Third round: micromagnetic check (in progress, 7 December 2026)
+
+Because the update rule matters (result 4), the key measurements are repeated with
+[MuMax3](https://mumax.github.io/) 3.12 (Vansteenkiste et al., AIP Advances 4, 107133 (2014)),
+a GPU micromagnetic simulator that follows the real magnetisation dynamics instead of a flip
+rule. Set-up (`scripts/mm_asi.py`, `scripts/mm_exp.py`): closed square ice of 4 x 4 cells,
+40 permalloy ellipses of 220 x 80 x 25 nm, lattice spacing 300 nm, 5 nm cells, damping 0.02,
+switching spread through Msat per island (5 %), 8 in-plane pulses of 0.5 ns each followed by
+0.5 ns of zero field, then a relaxation. 0 K unless stated.
+
+**7. MuMax3 shows a window at the same field** (`results/mumax-window-4x4.jsonl`, 4 challenges
+per band, 0 K):
+
+| band (mT) | islands switched | other sample | 1 % Msat error |
+| --- | ---: | ---: | ---: |
+| 60–70 | 4 % | 5 % | 2 % |
+| 70–80 | 39 % | 31 % | 15 % |
+| 80–90 | 63 % | 2 % | 2 % |
+| 90–100 | 68 % | 6 % | 1 % |
+| 100–110 | 73 % | 3 % | 2 % |
+
+Above 80 mT the last pulses decide the answer and every sample answers alike. Only the
+70–80 mT band carries the fingerprint. Four challenges are a small sample.
+
+Run times and a few set-up findings are in `results/mumax-bench.jsonl`: one answer of the
+40-island array takes about 31 s; three processes on one GPU are slower than running them in
+a row; a single island switches at 130 mT (field 5 degrees off its axis) and does not switch
+at all when the field lies exactly on the axis; thermal runs need a fixed time step.
+
+**Running:** at 70–80 mT, 20 challenges, sample A against 1 % Msat error (3 seeds), other
+samples (3), damping 0.01 instead of 0.02, 4 nm instead of 5 nm cells, and 1 ns instead of
+0.5 ns pulses. The question: do things a verifier cannot pin down (damping, discretisation,
+pulse length) move the answer less than a 1 % model error? If not, a micromagnetic verifier
+hits the same wall as flatspin. Warmth is left out on purpose: MuMax3 covers nanoseconds,
+real pulses last much longer, and thermally activated switching would be underestimated.
+
 ## What this does not show
 
 - **The gap is against flatspin, not against all simulators.** A smarter simulator could update
