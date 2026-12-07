@@ -2,7 +2,8 @@
 
 **Status, 7 December 2026: work in progress.** Proven: the problem is in P. Not proven: that
 it is P-hard. What exists for hardness is a proof plan and a floating-point check of single gate
-gadgets; the first composed circuit (XOR) is being tested. All of it is for the parallel-threshold
+gadgets; a gate with computed inputs is checked in isolation, a dense XOR fails, a spaced-out
+XOR is not yet built. All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
 
@@ -154,6 +155,25 @@ simulates the design and runs the same design in **flatspin itself** (`CustomSpi
 | NAND, fan-out 2, two chains | +0.040 | +0.144 | +0.188 | 0/4, 0/4 |
 | NOR, fan-out 2, two chains | +0.040 | +0.101 | +0.147 | 0/4, 0/4 |
 
+Composition (`compose_nand.py`, `compose_core.py`; output in `compose-nand-2026-12-07.txt` and
+`compose-core-2026-12-07.txt`; the router attempt is `compose_xor.py`):
+
+| design | window | wrong (own / flatspin) |
+| --- | ---: | --- |
+| NAND, both inputs computed (chains of 3 from distant sources), fan-out 2 into chains of 3 | +0.021 | 0/4, 0/4 |
+| the same with chains of 5 | +0.019 | 0/4, 0/4 |
+| dense XOR core (n between p and q at distance 1, inputs and outputs by chains) | −0.004 | 2/4, 2/4 |
+
+- A gate that reads **computed** islands works when it stands alone, but its window halves
+  (0.040 with frozen inputs, about 0.020 with computed ones).
+- The dense XOR core fails: islands of the same class at distance 1.4 couple with half the
+  strength of an input, and because they switch in the same step they act as noise. Gates in a
+  layout therefore need a pitch of more than 1.4 lattice units between unrelated islands of the
+  same class. A spaced-out, reconvergent XOR (and the crossover) is not yet built; the first
+  router attempts did not find layouts.
+- A wire must not pass close to itself: island k+2 of a wire is in the predecessor class of
+  island k and would act on it as an extra input.
+
 The window does not shrink with the length of the chain. The certificate can fail: at α = 0.05
 it reports negative slack for the NOR design and the simulation then gives wrong outputs.
 
@@ -164,7 +184,8 @@ it reports negative slack for the NOR design and the simulation then gives wrong
    finite catalogue of tiles: straight wires in each direction, turns, fan-out, NAND, class
    padding.
 2. **Far-field bound** with explicit constants (d0, P, r0) and a check that the tiles satisfy it.
-3. **End-to-end example**: a planar crossover from three XOR gates (twelve NANDs), certified.
+3. **End-to-end example**: a spaced-out XOR, then a planar crossover from three XOR gates
+   (twelve NANDs), certified. Needs a router that keeps a same-class pitch above 1.4.
 4. **Write-up** of the reduction (layout, class alignment by wire length mod 3, induction).
 5. **Lean**: the certificate is finite rational interval arithmetic. Lean can check it, and the
    induction can be formalised; then nobody has to trust the Python.

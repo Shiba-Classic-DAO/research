@@ -70,7 +70,7 @@ class Clocked:
             for j in range(n):
                 if i != j:
                     self.J[i, j] = self.alpha * self.AX[self.lat[i]] @ dip(self.pos[i] - self.pos[j], self.AX[self.lat[j]])
-        self.inputs = [x for k, x in enumerate(self.nm) if self.fn[k] is None and x not in self.copy]
+        self.inputs = sorted({self.copy.get(x, x) for k, x in enumerate(self.nm) if self.fn[k] is None})
         self.cycles = cycles
         cyc = self.schedule or [("H", -self.R), ("H", self.E), ("V", -self.R), ("V", self.E)]
         self.steps = []
@@ -168,6 +168,7 @@ class Clocked:
                 # constant gate over all inputs: put hc at the side with room
                 pass
             self.hc[k] = (on_lo[k] + off_hi[k]) / 2 if np.isfinite(on_lo[k] + off_hi[k]) else self.E * 0.9
+        self.per_island = {self.nm[k]: on_lo[k] - off_hi[k] for k in gates}
         window = min((on_lo[k] - off_hi[k]) for k in gates if np.isfinite(on_lo[k] + off_hi[k]))
         return {"window": window, "other_sublattice": slack_other, "reset": slack_reset,
                 "frozen": slack_frozen, "hold": slack_hold}
@@ -245,9 +246,17 @@ class Clocked:
         bad = 0
         for b in itertools.product((0, 1), repeat=len(self.inputs)):
             a = dict(zip(self.inputs, b))
-            if not np.array_equal(self.simulate(a)[-1], self.ideal_trace(a)[-1]):
+            sim, ide = self.simulate(a), self.ideal_trace(a)
+            if any(not np.array_equal(x, y) for x, y in zip(sim, ide)):   # every field step, not only the last
                 bad += 1
         return bad, 2 ** len(self.inputs)
+
+    def value_after_eval(self, assign, name):
+        """value of island `name` right after the last evaluation step of its class"""
+        tr = self.ideal_trace(assign)
+        k = self.idx[name]
+        t = max(t for t, (lat, h) in enumerate(self.steps) if lat == self.lat[k] and h > 0)
+        return int(tr[t][k])
 
     def run_certified(self):
         r1 = self.certify()        # synthesises hc

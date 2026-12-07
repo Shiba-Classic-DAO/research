@@ -1,0 +1,6 @@
+NAND, computed inputs, in 3 out 3 cl 1.7 (15 isl) window +0.021, other_sublattice +0.137, reset +0.227, frozen +48.637, hold +1.881 | wrong own 0/4, flatspin 0/4
+   tightest: [('o1_0', 0.021), ('o2_0', 0.021), ('g', 0.028)]
+NAND, computed inputs, in 5 out 5 cl 1.7 (23 isl) window +0.019, other_sublattice +0.129, reset +0.228, frozen +48.555, hold +1.880 | wrong own 0/4, flatspin 0/4
+   tightest: [('o1_0', 0.019), ('o2_0', 0.019), ('g', 0.025)]
+5 5 2.0 layout failed: chain a blocked
+8 8 2.0 layout failed: chain a blocked
