@@ -167,12 +167,27 @@ distance to sample A over the other 10:
 - Half the challenges in this band are empty. A protocol should draw challenges from a
   stronger band or reject empty ones.
 
-**Running:** can the verifier learn the damping instead of assuming it? The device has damping
-0.013. The verifier simulates at 0.010, 0.0125, 0.015, 0.020 and 0.030, picks the value that
-best matches the device on 4 calibration challenges and is then compared on 8 more
-(`scripts/mm_exp.py calib`, analysis `scripts/calib_analyse.py`). The same run lets an
-attacker with a 1 % model error, and another sample, name any damping per answer; their best
-case over the grid is counted, which flatters them.
+**9. Calibrating the damping works, a free damping helps the attacker** (0.5 ns regime,
+stopped early: 8 useful challenges, 4 for calibration and 4 for testing;
+`results/mumax-calib-0.5ns-partial.*`, analysis `results/mumax-calib-0.5ns-analysis.json`).
+The device has damping 0.013; the verifier tries 0.010, 0.0125, 0.015, 0.020 and 0.030.
+
+| distance on the 4 test challenges | |
+| --- | ---: |
+| device vs verifier at the nominal 0.020 | 11.3 % |
+| device vs verifier at the calibrated value (0.0125, found from 4 answers) | 5.6 % |
+| attacker with 1 % model error, at the calibrated value | 10.6 % |
+| other sample, at the calibrated value | 18.8 % |
+| attacker naming the best damping per answer (lower bound) | 4.4 % |
+| attacker with the best single damping for all answers | 6.9 % |
+
+- Four calibration answers found the right grid point and halved the honest distance.
+- **A damping the prover may name per answer is dangerous:** in the best case the attacker gets
+  closer than the honest device. Even one fixed but freely chosen value brings it near. The
+  damping must therefore be fixed at enrolment and published, never sent with the answer.
+  This matches the gap left open by Majzoobi & Koushanfar 2011.
+- Four test challenges are very few; the run was stopped because the literature showed the
+  0.5 ns regime and damping 0.02 are unrealistic (next steps, item 1).
 
 ## What this does not show
 
@@ -203,10 +218,8 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    move the answer more than a 1 % model error? Compared with a quasi-static reference
    (relaxation under each field). If the effect collapses, the damping obstacle was an artefact
    of 0.5 ns pulses, and all later runs use the realistic protocol.
-2. **Damping calibration** (running, 0.5 ns regime): can the verifier learn the damping from a
-   few calibration answers, and does an attacker gain by naming it? Kept as a record; its
-   relevance depends on item 1. Precedent: Majzoobi & Koushanfar 2011 send temperature and
-   voltage with each response.
+2. **Damping calibration** (result 9, stopped early in the 0.5 ns regime). Repeat in the
+   realistic regime only if item 1 shows that damping still matters.
 3. **Mesh convergence** with the protocol from item 1: 4, 3 and 2.5 nm cells (the MuMax3 rule
    asks for 0.25–0.5 exchange lengths, about 1.3–2.5 nm for permalloy).
 4. **A larger micromagnetic array** (8 x 8 cells, 144 islands), compared with the published

@@ -1,0 +1,62 @@
+{
+ "useful_challenges": 8,
+ "calibration": 4,
+ "test": 4,
+ "grid": [
+  0.01,
+  0.0125,
+  0.015,
+  0.02,
+  0.03
+ ],
+ "alpha_fit": 0.0125,
+ "calibration_error_per_alpha": [
+  0.15,
+  0.075,
+  0.112,
+  0.156,
+  0.156
+ ],
+ "test1": {
+  "device_vs_verifier_nominal_0.020": 0.113,
+  "device_vs_verifier_calibrated": 0.056,
+  "attacker_1pct_at_calibrated_alpha": 0.106,
+  "other_sample_at_calibrated_alpha": 0.188
+ },
+ "test2": {
+  "attacker_best_alpha_per_challenge": 0.044,
+  "other_sample_best_alpha_per_challenge": 0.163,
+  "attacker_best_single_alpha": 0.069,
+  "honest_device_calibrated": 0.056
+ },
+ "per_challenge_test": [
+  {
+   "seed": 2005,
+   "flipped": 0.75,
+   "dev_cal": 0.05,
+   "att_best": 0.125,
+   "oth_best": 0.35
+  },
+  {
+   "seed": 2006,
+   "flipped": 0.475,
+   "dev_cal": 0.05,
+   "att_best": 0.025,
+   "oth_best": 0.075
+  },
+  {
+   "seed": 2007,
+   "flipped": 0.5,
+   "dev_cal": 0.125,
+   "att_best": 0.025,
+   "oth_best": 0.225
+  },
+  {
+   "seed": 2008,
+   "flipped": 0.5,
+   "dev_cal": 0.0,
+   "att_best": 0.0,
+   "oth_best": 0.0
+  }
+ ]
+}
