@@ -209,6 +209,36 @@ same input file as the local benchmark:
 - The quasi-static answer is the cheapest of the three, which matters for the protocol choice
   in next steps, item 1.
 
+**10. With 5 ns pulses and measured damping, damping still matters as much as a 1 % model
+error** (`results/mumax-modal-scan-regime-5ns.jsonl`, analysis
+`results/mumax-modal-regime-5ns-analysis.json`; run on Modal, L4 GPUs, 7 December 2026;
+script `scripts/cloud/modal_final.py`). 20 challenges at 70–80 mT, 8 pulses of 5 ns with 1 ns at
+zero field, damping 0.008; 17 are useful (reference flips 10–90 % and is not plain saturation).
+
+| distance to the reference answer (mean of 17) | |
+| --- | ---: |
+| damping 0.016 instead of 0.008 | 14.3 % |
+| 1 % Msat model error (2 seeds) | 11.3 / 10.9 % |
+| other sample (2) | 26.8 / 29.1 % |
+| quasi-static answer at the same fields | 46.0 % |
+
+- Doubling the damping moves the answer about as far as a 1 % model error, i.e. about half
+  as far as another sample. Compared with result 8 (0.5 ns, damping 0.01 vs 0.02: 25 %) the
+  effect is smaller but has not gone away.
+- **At 70–80 mT the quasi-static answer flips nothing**: its distance equals the share of
+  islands the pulses flipped. With 5 ns pulses switching is still driven by the dynamics, not
+  by the static field. 5 ns pulses are therefore not yet a "realistic" stand-in for the
+  quasi-static experiments.
+- A field scan with the quasi-static protocol (same file, `"test": "scan"`, 80–160 mT,
+  4 challenges per 10 mT) shows where it carries information: 80–100 mT gives mixed states;
+  from 110 mT every answer is saturation along some direction, the same for every sample.
+  A first quasi-static run at 55–65 mT flipped nothing in 7 challenges and was stopped
+  (`results/mumax-modal-qs-55-65mT-empty.jsonl`). Simulated switching fields at 0 K lie above
+  the measured array coercivity (about 65 mT, literature search 2), as expected without
+  thermal activation and edge roughness.
+- Modal preempted single containers during the run; each was restarted and every challenge
+  has exactly one result.
+
 ## What this does not show
 
 - **The gap is against flatspin, not against all simulators.** A smarter simulator could update
@@ -234,10 +264,10 @@ same input file as the local benchmark:
 
 In order. Items 1 to 5 are needed before a first draft. Literature notes are in `literature/`.
 
-1. **Pulse regime** (queued): with measured damping (0.008) and 5 ns pulses, does damping still
-   move the answer more than a 1 % model error? Compared with a quasi-static reference
-   (relaxation under each field). If the effect collapses, the damping obstacle was an artefact
-   of 0.5 ns pulses, and all later runs use the realistic protocol.
+1. **Pulse regime** (5 ns done, result 10: damping still matters as much as a 1 % model error;
+   the quasi-static run at 75–100 mT with field jitter, model error, other samples and 4 / 2.5 nm
+   cells is running). The quasi-static protocol has no damping by construction; if it keeps a
+   window between honest repeat and model error, all later runs use it.
 2. **Damping calibration** (result 9, stopped early in the 0.5 ns regime). Repeat in the
    realistic regime only if item 1 shows that damping still matters.
 3. **Mesh convergence** with the protocol from item 1: 4, 3 and 2.5 nm cells (the MuMax3 rule
