@@ -239,7 +239,7 @@ zero field, damping 0.008; 17 are useful (reference flips 10–90 % and is not p
 - Modal preempted single containers during the run; each was restarted and every challenge
   has exactly one result.
 
-**11. Quasi-static: a good fingerprint, but a 1 % model error hides inside the honest noise**
+**11. Quasi-static: a usable fingerprint, but a 1 % model error is as large as the honest noise**
 (`results/mumax-modal-qs-75-100mT.jsonl`, analysis `results/mumax-modal-qs-75-100mT-analysis.json`;
 Modal, L4, 7 December 2026). 60 challenges, 15 per band 75–85, 80–90, 85–95 and 90–100 mT, each
 8 fields relaxed under field and at zero field (no damping dependence by construction); 36 are
@@ -251,16 +251,29 @@ the reference sample at 5 nm cells:
 | all 36 | 9.0 / 10.1 % | 9.1 / 6.9 / 5.9 % | 25.6 / 26.4 % | 12.5 % | 9.9 % |
 | 80–90 mT (10) | 3.0 / 3.5 % | 5.5 / 6.0 / 3.2 % | 22.0 / 21.7 % | 7.8 % | 8.2 % |
 
-- **Fingerprint:** in 72 % of the informative challenges the nearer other sample is farther
-  than the worse of the two jittered repeats. 80–90 mT is the best band (intra about 3 %,
-  inter about 22 %); at 90–100 mT the jitter grows to 9–16 %.
-- **Model error:** for no challenge was the best of the three 1 %-error models farther from the
-  reference than the worse jittered repeat (mean 1.5 % against 12.8 %). In the quasi-static
-  protocol a model that is 1 % wrong reproduces the response about as well as the sample
-  itself. A public model (SIMPL) can therefore not rely on simulation being inaccurate; only
-  the time gap would remain, and literature search 3 found that inverted for a slow readout.
-- **Mesh:** 5 nm cells are not converged; 2.5 nm changes 10 % of the response, more than the
-  model error. Later runs need 2.5 nm (about 140 s per run instead of 18 s on an L4).
+Symmetric comparison per challenge (mean over the seeds of each kind; extra numbers in
+`results/mumax-modal-qs-75-100mT-symmetric.json`):
+
+| mean of 36 | intra | 1 % model error | inter | 4 nm vs 2.5 nm |
+| --- | ---: | ---: | ---: | ---: |
+| all bands | 9.5 % | 7.3 % | 26.0 % | 5.7 % |
+| 80–90 mT (10) | 3.3 % | 4.9 % | 21.9 % | 3.0 % |
+
+- **Fingerprint:** the inter-distance is larger than the intra-distance in 83 % of the
+  informative challenges. 80–90 mT is the best band (intra about 3 %, inter about 22 %); at
+  90–100 mT the jitter grows to 9–16 %.
+- **Model error:** a 1 % model error moves the response about as far as the intra-distance:
+  farther in 50 % of the challenges, 7.3 % against 9.5 % overall, 4.9 % against 3.3 % in the
+  best band. Against the worst jittered repeat, the best of three error models was never
+  farther (1.5 % against 12.8 %, a lower bound for the attacker as in result 9). So in this
+  protocol a 1 % model error is not separable from honest noise; a public model (SIMPL) could
+  not rely on simulation being inaccurate, only on the time gap, which literature search 3
+  found inverted for a slow readout. All of this is at the 5 nm mesh.
+- **Mesh:** 5 nm cells are not converged: 4 nm and 2.5 nm change 12.5 % and 9.9 % of the
+  response. 4 nm and 2.5 nm differ by 5.7 % (identical in 47 % of the challenges; 3.0 % at
+  80–90 mT, the size of the intra-distance there). Whether 2.5 nm is converged is open; a
+  2 nm comparison would show it. One run takes about 18 s at 5 nm, 24 s at 4 nm and 140 s at
+  2.5 nm on an L4.
 - About 40 % of random challenges carry no information (nothing flips, or every island
   saturates). A verifier has to choose challenges near the switching threshold of their
   direction rather than draw them at random.
@@ -292,9 +305,10 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
 
 1. **Pulse regime** (done, results 10 and 11). 5 ns pulses are still dynamic; the quasi-static
    protocol gives a fingerprint (intra about 3 %, inter about 22 % at 80–90 mT) but no window
-   between intra-distance and a 1 % model error. Later runs use the quasi-static protocol,
-   2.5 nm cells and challenges chosen near the switching threshold; the private model (strong
-   PUF with a challenge budget) becomes the main line.
+   between intra-distance and a 1 % model error. Later runs use the quasi-static protocol and
+   challenges chosen near the switching threshold. Proposal, not yet decided (both models are
+   kept side by side since 7 December): make the private model (strong PUF with a challenge
+   budget) the main line.
 2. **Damping calibration** (result 9, stopped early in the 0.5 ns regime). Repeat in the
    realistic regime only if item 1 shows that damping still matters.
 3. **Mesh convergence** with the protocol from item 1: 4, 3 and 2.5 nm cells (the MuMax3 rule

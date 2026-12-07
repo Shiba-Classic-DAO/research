@@ -1,0 +1,4 @@
+{"source": "results/mumax-modal-qs-75-100mT.jsonl", "informative": 36,
+ "all": {"intra_mean_pct": 9.5, "model_error_mean_pct": 7.3, "inter_mean_pct": 26.0, "cell4_vs_cell2.5_pct": 5.7, "cell4_vs_cell2.5_identical_share": 0.47, "jit0_vs_jit1_pct": 8.2, "share_model_error_farther_than_intra": 0.50, "share_inter_farther_than_intra": 0.83},
+ "band_80_90": {"n": 10, "intra_mean_pct": 3.3, "model_error_mean_pct": 4.9, "inter_mean_pct": 21.9, "cell4_vs_cell2.5_pct": 3.0},
+ "note": "per challenge mean over seeds of each kind; distances against the 5 nm reference response"}
