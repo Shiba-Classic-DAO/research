@@ -338,8 +338,7 @@ tested on the odd seeds (28 challenges, 15 informative).
   ones; flatspin flips every horizontal island. A field at about 12° from the long axis with
   85 mT reverses an island in flatspin's published astroid but not in MuMax3 at 0 K.
 - **This is not a bound on attackers.** It shows only that the published astroid parameters do
-  not transfer to this protocol. Next: measure the single-island astroid in MuMax3 and fit
-  flatspin to it (running).
+  not transfer to this protocol. Follow-up with the measured astroid: result 15.
 - flatspin 2.6 needs about 1 s per response here (about 170 single flips, each step
   re-evaluating all switching energies in Python); a dedicated implementation would be orders
   of magnitude faster, so the step count, not this time, is the attacker's cost.
@@ -379,6 +378,47 @@ samples 2–6 (15 sample pairs).
 - **Consequence:** the challenge class matters more than expected. Random-angle challenges
   (results 11, 12) were more reproducible on 10–15 seeds. Running: the same statistics run with
   random-angle challenges (`--mode statsr`, 12 challenges) for a like-for-like comparison.
+
+**15. With the measured astroid, the point-dipole model is still further off than another
+sample** (`results/mumax-single-island-astroid-2.5nm.jsonl`, `…-astroid-fit.json`,
+`results/flatspin-vs-mumax-fitted-astroid.json`; scripts `scripts/astroid.py`,
+`scripts/astroid_fit.py`, `scripts/fs_attack_fitted.py`; local RTX 2060 and CPU,
+7 December 2026). One isolated island, 2.5 nm, 0 K, field raised in 1 mT steps with `Relax()`
+at angles 2.5–80° to the long axis against the magnetisation.
+
+| angle | 2.5° | 10° | 20° | 30° | 45° | 60° | 70° | 80° |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MuMax3 switching field (mT) | 156 | 132 | 116 | 108 | 101 | 105 | 114 | 133 |
+| flatspin published astroid (mT) | 76 | 73 | 71 | 70 | 73 | 82 | 93 | 113 |
+
+- The published astroid (h_k 0.186 T, b 0.41, β 1.5, γ 3.9) switches at about half the field
+  near the long axis. That explains result 13. At exactly 0° the island does not reverse up to
+  200 mT at 0 K (no torque on a symmetric state); this point is left out.
+- flatspin's generalised Stoner-Wohlfarth form fits the MuMax3 curve to 0.6 % (rms of the log):
+  parallel 167 mT, perpendicular 195 mT, β 2.11, γ 3.44.
+- **The isolated island needs at least 101 mT, yet in the array islands flip at 80–90 mT.**
+  The neighbours supply the difference.
+- Attack with the fitted astroid (same split as result 13; threshold 150–240 mT, coupling
+  0–0.003 T, point-dipole estimate about 0.0011 T):
+
+| distance to the 2.5 nm MuMax3 response | all 28 | 15 informative |
+| --- | ---: | ---: |
+| fitted astroid, island-specific thresholds | 19.6 % | 32.3 % |
+| fitted astroid, equal thresholds | 18.7 % | 34.3 % |
+| published astroid (result 13) | 48.1 % | 37.0 % |
+| predicting "nothing flips" | 26.5 % | 42.3 % |
+| for comparison: another sample (result 12) | 20.2 % | |
+| for comparison: intra-distance (result 12) | 3.8 % | |
+
+- The right astroid removes most of the gross error. On informative challenges the model is
+  still 32 % off, which is further than another sample. The best coupling is 0, at the edge of
+  the grid: point-dipole coupling does not improve the prediction at 300 nm spacing. The
+  flatspin paper reports the same; agreement degrades below about 450 nm.
+- **Again not a bound on attackers.** A model that captures the near-field interaction
+  (micromagnetic, or a surrogate trained on many CRPs) is the real test; that is the learning
+  curve of next step 6. For SIMPL this means the attacker's cheap model is not flatspin as
+  published. The question becomes the cost of the cheapest model that reaches the
+  intra-distance.
 
 ## Where this leaves the two models (7 December 2026, after result 11)
 
@@ -459,7 +499,7 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    Running: the same with random-angle challenges (`--mode statsr`, 12 challenges, about 4 $).
    Then: key length after masking and a concrete code (repetition or BCH) from the measured
    distributions, written down with formulas and a script that recomputes every number.
-3b. **Cheap attacker model** (SIMPL, question 2 and 3 above): the same samples and challenges in
+3b. **Cheap attacker model** (done for flatspin, results 13 and 15: 32 % off on informative challenges even with the measured astroid; SIMPL, question 2 and 3 above): the same samples and challenges in
    flatspin (point dipoles) against MuMax3. If flatspin stays within the intra-distance, the
    attacker has a fast model; measure its time per response against the device's.
 3c. **Electrical readout papers** (done, literature search 2, section 5): global signals are
