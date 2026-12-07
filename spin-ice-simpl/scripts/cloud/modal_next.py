@@ -6,6 +6,8 @@ mesh   the 10 informative 80-90 mT challenges of result 11 (seeds 41xx): referen
 stats  targeted challenges at 2.5 nm: fields within 15 deg of a diagonal (like the experiments,
        both sublattices addressed), 80-90 mT. Per challenge: reference, 2 jittered repeats,
        5 other samples. Intra- and inter-distance with enough samples for a uniqueness estimate.
+statsr the same as stats with uniform random field angles (the challenge class of results 11
+       and 12), seeds 7000+, to compare the two challenge classes.
 
 Run: python -m modal run modal_next.py --mode mesh --out mesh.jsonl
      python -m modal run modal_next.py --mode stats --out stats.jsonl
@@ -60,7 +62,7 @@ def task(spec):
     from mm_exp import job
     from mm_asi import challenge
     test, seed, lo, hi = spec
-    ch = challenge(seed, lo, hi) if test == "mesh" else diag_challenge(seed, lo, hi)
+    ch = challenge(seed, lo, hi) if test in ("mesh", "statsr") else diag_challenge(seed, lo, hi)
     row = {"test": test, "seed": seed, "band_mT": [lo * 1e3, hi * 1e3], "sec": {}, "answer": {}}
     t0 = time.perf_counter()
     for name, kw in (MESH if test == "mesh" else STATS):
@@ -77,6 +79,8 @@ def task(spec):
 def main(mode: str = "mesh", out: str = "next.jsonl", n: int = 30):
     if mode == "mesh":
         specs = [("mesh", s, 0.080, 0.090) for s in MESH_SEEDS]
+    elif mode == "statsr":
+        specs = [("statsr", 7000 + c, 0.080, 0.090) for c in range(n)]
     else:
         specs = [("stats", 6000 + c, 0.080, 0.090) for c in range(n)]
     t = time.perf_counter()

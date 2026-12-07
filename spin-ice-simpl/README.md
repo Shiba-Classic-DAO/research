@@ -344,11 +344,49 @@ tested on the odd seeds (28 challenges, 15 informative).
   re-evaluating all switching energies in Python); a dedicated implementation would be orders
   of magnitude faster, so the step count, not this time, is the attacker's cost.
 
+**14. Near-diagonal challenges are much less reproducible; masking unstable islands helps**
+(`results/mumax-modal-stats-diagonal-80-90mT.jsonl`, analysis
+`results/mumax-modal-stats-diagonal-analysis.json` and `…-masking.json`, scripts
+`scripts/stats_analyse.py`, `scripts/mask_analyse.py`; Modal L4, 2.5 nm, quasi-static,
+7 December 2026, 10.75 $). 30 challenges, each of 8 pulses at 80–90 mT with the field within
+15° of a diagonal (like the experiments, which drive both sublattices near 45°). Per challenge:
+sample 1, two repeats of sample 1 with field jitter (amplitude 1 mT, angle 0.5° per pulse), and
+samples 2–6 (15 sample pairs).
+
+| | all 30 | 26 informative |
+| --- | ---: | ---: |
+| intra-distance (reference vs jittered repeat), mean | 11.1 % [8.0, 14.3] | 10.7 % [7.4, 14.0] |
+| intra-distance, worst single repeat | 42.5 % | 42.5 % |
+| inter-distance, mean over 15 sample pairs | 25.0 % [21.3, 28.6] | 26.7 % [23.2, 30.5] |
+| challenges where both repeats are closer than every other sample | 13 % | 12 % |
+
+- **Intra-distance is about three times that of results 11 and 12** (3.3–3.8 % with uniformly
+  random field angles). The intra-distance is bimodal: in 15 of 26 informative challenges one
+  repeat is identical, while others differ by 20–40 %. Fields near 45° sit near the array's
+  coercive field, where a small change of angle decides an avalanche; Gilbert et al. 2015 saw
+  the same in experiment (states do not repeat near the coercive field).
+- The share of '-' over all bits is 31 %; 41 % of the island positions show the same value in
+  all 6 samples of a challenge. A per-bit entropy estimate from 6 samples (0.48 bit) is crude
+  and only an indication.
+- **Without masking, no key:** 40 × (0.48 − h₂(0.107)) ≈ −0.5 bit per response, i.e. the
+  error correction would consume all the entropy (a sketch, not a bound).
+- **Dark-bit masking with a held-out repeat:** enrolment measures a challenge twice and keeps
+  only islands that agree; the third measurement checks it (all three rotations, 78 cases).
+  On average 35.5 of 40 islands are kept; the held-out error is 6.5 % mean, 0 % median (0 in
+  54 % of cases); the inter-distance on the kept islands is 21.3 %; the error is below that
+  inter-distance in 91 % of cases. Masking is the standard remedy in PUFs and works here, but
+  the tail (a few challenges with large error) remains.
+- **Consequence:** the challenge class matters more than expected. Random-angle challenges
+  (results 11, 12) were more reproducible on 10–15 seeds. Running: the same statistics run with
+  random-angle challenges (`--mode statsr`, 12 challenges) for a like-for-like comparison.
+
 ## Where this leaves the two models (7 December 2026, after result 11)
 
 **Private model (strong PUF, CRPs from enrolment kept secret): works in simulation.**
 - Inter-distance (about 22 % at 80–90 mT) is well above intra-distance (about 3 %), so a
-  verifier holding enrolment CRPs tells the genuine sample from another one.
+  verifier holding enrolment CRPs tells the genuine sample from another one. **Holds for
+  random-angle challenges only** (result 14): near-diagonal challenges give about 11 % intra;
+  there the verifier needs dark-bit masking, and the challenge class must be chosen with care.
 - The model-error result hardly hurts here: an attacker would need a 1 %-accurate model of
   this particular sample, i.e. the sample in hand and every island characterised. Without it,
   the generic model is as far off as another sample.
@@ -416,10 +454,11 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
 2. **Damping calibration** (result 9). Not needed in the quasi-static protocol, which does not
    depend on damping. Only relevant again if a fast (pulsed) readout is pursued.
 3. **Mesh convergence** (done, result 12): 2.5 nm is converged; result 11 holds there.
-3a. **Uniqueness with targeted challenges** (running, `--mode stats`): 30 challenges with
-   fields within 15° of a diagonal at 80–90 mT, 2.5 nm, reference, 2 jittered repeats and 5
-   other samples. Informative share, intra-distance, and inter-distance over 15 sample pairs
-   for a first entropy estimate (what a fuzzy extractor could get from 40 islands).
+3a. **Uniqueness with targeted challenges** (done, result 14): near-diagonal challenges give
+   intra about 11 %, inter about 26 %; dark-bit masking brings the held-out error to 6.5 %.
+   Running: the same with random-angle challenges (`--mode statsr`, 12 challenges, about 4 $).
+   Then: key length after masking and a concrete code (repetition or BCH) from the measured
+   distributions, written down with formulas and a script that recomputes every number.
 3b. **Cheap attacker model** (SIMPL, question 2 and 3 above): the same samples and challenges in
    flatspin (point dipoles) against MuMax3. If flatspin stays within the intra-distance, the
    attacker has a fast model; measure its time per response against the device's.
