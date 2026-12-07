@@ -194,10 +194,25 @@ case over the grid is counted, which flatters them.
 
 ## Next steps
 
-1. Repeat the key measurements with a micromagnetic model, since the update rule matters.
-2. How far does an avalanche reach? This bounds a parallel speed-up.
-3. A stronger attacker still: a local model per magnet, a convolutional network, more data.
-4. How many challenges may one key answer before a learned model catches up?
+In order. Items 1 to 5 are needed before a first draft.
+
+1. **Damping calibration** (running): can the verifier learn the damping from a few
+   calibration answers, and does an attacker gain anything if it may name the damping itself?
+2. **Mesh convergence:** repeat the key distances with 4, 3 and 2.5 nm cells until the answer
+   stops moving by more than the 1 % model error.
+3. **A larger micromagnetic array** (8 x 8 cells, 144 islands) to check that the window and the
+   gap between "same sample" and "other sample" survive beyond 40 islands.
+4. **Challenge budget:** how many answers may one key give before a learned model reaches the
+   verifier's threshold? Train attackers on 1 000 to 50 000 pairs of the 840-magnet flatspin
+   model (a dense network and a local model per magnet), fit the learning curve, and read off
+   where it crosses the threshold. The design consequence is already clear: the object should
+   never sign itself. It unlocks or derives a conventional key, and each use answers a fresh
+   challenge, so recorded transactions contain no answers of the object.
+5. **A wider literature search** for spin ice, nanomagnet arrays and magnetic PUFs, before any
+   claim of novelty.
+6. How far does an avalanche reach? This bounds a parallel speed-up for the attacker.
+7. Warm micromagnetic runs over realistic pulse lengths (needs a longer-time method than
+   MuMax3 alone).
 
 ## Reproduce
 
