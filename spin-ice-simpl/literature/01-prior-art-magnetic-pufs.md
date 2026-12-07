@@ -66,3 +66,15 @@ lattice.
 - No magnetic PUF above reports a modelling-attack result or field-pulse CRP statistics.
 - No source gives intra-HD under thermal noise for coupled nanomagnets.
 - The exposure: a realistic open simulator (flatspin) is also the attacker's tool.
+
+## Re-check, 7 December 2026 (evening)
+
+Two further web searches ("artificial spin ice" with "physical unclonable function"; nanomagnet
+array PUF with dipolar coupling and field challenges, 2025–2026). Still no work using artificial
+spin ice or a dipolar-coupled nanomagnet array with field challenges as a PUF. New leads:
+- Phys. Rev. Applied, doi:10.1103/zk8l-5173: interacting Fe3O4 nanoparticle assemblies after
+  field conditioning as magnetic tags. Adjacent (collective magnetic state used as a tag), not
+  a lattice with CRPs. UNVERIFIED (search snippet).
+- Kehayias et al. 2020 (source 4): NV-diamond readout of up to 10^4 micromagnet states in a few
+  seconds. UNVERIFIED (search snippet). Relevant for the readout time of a SIMPL device.
+The IEEE Xplore and Google Scholar gap named above remains.

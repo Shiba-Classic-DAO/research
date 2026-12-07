@@ -4,6 +4,12 @@
 been built or measured in a lab, and nothing here has been reviewed by a third party. This is
 not investment advice. Tracking issue: [#1](https://github.com/Shiba-Classic-DAO/research/issues/1).
 
+**Publication (decided 7 December 2026):** the study is published in this repository only, not
+on arXiv or in a journal. The simulations, analyses and texts were produced with Claude
+(Anthropic, Opus 5.5) in Claude Code; question, protocol and direction came from the
+maintainer. arXiv does not accept an AI tool as an author, so this repository, with its
+commit history, is the record of who did what.
+
 ## The question
 
 A **SIMPL system** (Rührmair 2009, [IACR ePrint 2009/255](https://eprint.iacr.org/2009/255)),
