@@ -575,9 +575,9 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    protocol gives a fingerprint (intra about 3 %, inter about 22 % at 80–90 mT; the
    intra-distance is corrected to about 10 % by result 16) but no window
    between intra-distance and a 1 % model error. Later runs use the quasi-static protocol and
-   challenges chosen near the switching threshold. Proposal, not yet decided (both models are
-   kept side by side since 7 December): make the private model (strong PUF with a challenge
-   budget) the main line.
+   challenges chosen near the switching threshold. Main line: none (maintainer, 7 December
+   2026). Both models stay open. The study is published as groundwork that others can
+   reproduce and build on; items 4 and 6 to 9 are open to anyone.
 2. **Damping calibration** (result 9). Not needed in the quasi-static protocol, which does not
    depend on damping. Only relevant again if a fast (pulsed) readout is pursued.
 3. **Mesh convergence** (done, result 12): 2.5 nm is converged; result 11 holds there (its intra-distance corrected by result 16).
@@ -587,7 +587,7 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    when challenges are drawn with replacement; Review, C5).
    Next: more impostor samples (rates below 0.1 %), a model of the distance distributions,
    and a concrete code (repetition or BCH) for a key, written down with formulas and a script
-   that recomputes every number. Modal budget left in December: about 6.5 $.
+   that recomputes every number. Modal budget left in December: about 3.27 $ (26.73 $ of 30 $ spent).
 3b. **Cheap attacker model** (done for flatspin, results 13 and 15: 32 % off on informative challenges even with the measured astroid; SIMPL, question 2 and 3 above): the same samples and challenges in
    flatspin (point dipoles) against MuMax3. If flatspin stays within the intra-distance, the
    attacker has a fast model; measure its time per response against the device's.
@@ -608,6 +608,14 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    instead of a new study.
 8. Realistic pulse lengths with thermal effects: kinetic Monte Carlo (Hotspice) rather than
    micromagnetics.
+9. **Proofs instead of runs** (ideas, not started; no compute budget needed). (a) Is predicting
+   the response of a designed array in the point-dipole model P-complete? The open part is a
+   wire crossing in the plane, which the long-range dipolar coupling might allow; this would
+   say the avalanche cannot be parallelised well (unless NC = P), which is what the public
+   model needs, though only in the worst case and only asymptotically. Check the nanomagnetic
+   logic literature first. (b) Hoeffding-type bounds on FRR and FAR as a function of the
+   number of challenges, under stated independence assumptions (see the review, C5 and C7).
+   Both could be machine-checked in Lean.
 
 ## Reproduce
 
