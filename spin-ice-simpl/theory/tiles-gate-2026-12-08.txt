@@ -1,0 +1,73 @@
+tiles_gate.py, alpha 0.03, E 1.0, R 1.4; cell S = 5(1+sqrt3) = 13.660, tracks at 2L; spacer state and rule (R) of compose_sched
+runs: 'tiles exact' (NAND tile, late variant, inverter, tile controls), 'mut flat' (couplings, reader sides, mutations, flatspin),
+      'comp' (full NAND, float), 'compx' (full NAND, StrictExact), 'ctl' and 'ctlw' (composition controls); each run's own output below
+
+==== python tiles_gate.py tiles
+NAND (W early, S late -> N): one cell, 31 islands, gate class C at (7.3301, 5.9641), copy reader at g + d(60) next to the late slot
+  early port W: 7 hops to its slot, parity 0; late port S: 13 hops, parity 0, last hop strong copy A->B (J = +0.0525) from an island 1.414 from the reader; reader on the late slot J = -0.0375
+  output port N: gate -> port 10 hops, parity 1 (port value = g XOR 1); self clearance 1.732 (core pairs exempt)
+  paths: early [(1, 0), (0, 0), (0, 0), (1, 0)], late [(1, 0), (0, 0), (0, 0), (1, 0), (0, 0), (1, 0), (0, 180), (1, 0), (0, 180), (1, 180)], out [(0, 180), (1, 0), (1, 0), (0, 180), (0, 180), (0, 180)]
+
+NAND tile in the harness (W source 'a' with slot spacer 1, S source 'b' with slot spacer 0):
+  arrival P: early slot 23, late slot 29; gate t11_g P 30, spacer 1
+  NAND tile, harness: n 94, inputs ['a', 'b', 'spec'], cycles 22; float window +0.0221; strict ok True (min slack +0.0110, constant islands 0); wrong own 0/8; (R) violations 0; race (falls, other) (0, 0); L1 (>1 change, pre-arrival != spacer, late change) (0, 0, 0); one start state True; cross-tile clearance 1.732; tightest t11_r +0.0221, t11_g +0.0418, t11_o2 +0.0468  (59 s)
+    StrictExact [dyadic]: ok True, window +0.022096, min slack +0.010884, max eta 0.0094 (ok)  (24 s)
+NAND tile, late input 15 hops (5 cycles) later (one more S->N wire in front of S):
+  arrival P: early slot 23, late slot 44
+  NAND tile, late +15 hops: n 109, inputs ['a', 'b', 'spec'], cycles 27; float window +0.0219; strict ok True (min slack +0.0109, constant islands 0); wrong own 0/8; (R) violations 0; race (falls, other) (0, 0); L1 (>1 change, pre-arrival != spacer, late change) (0, 0, 0); one start state True; cross-tile clearance 1.732; tightest t11_r +0.0219, t11_g +0.0418, t11_o2 +0.0468  (88 s)
+    StrictExact [dyadic]: ok True, window +0.021856, min slack +0.010879, max eta 0.00939 (ok)  (36 s)
+control: the same harness with the spacers swapped (late slot spacer 1, early slot spacer 0; breaks (R)):
+  control spacer swap: n 94, inputs ['a', 'b', 'spec'], cycles 22; float window +0.0144; strict ok True (min slack +0.0072, constant islands 0); wrong own 0/8; (R) violations 1; race (falls, other) (2, 0); L1 (>1 change, pre-arrival != spacer, late change) (52, 104, 0); one start state True; cross-tile clearance 1.732; tightest t11_il9 +0.0144, t11_r +0.0173, t11_g +0.0447  (55 s)
+    (R) violations: [('t11_g', ('t11_ie3', 23, 0), ('t11_il9', 29, 1))]
+
+INVERTER = NAND tile + constant column under its S port (constant-source tile: S->N wire from a frozen island)
+  n_k = 1 (frozen 'zero'); arrival P: g' slot 23, k slot 29; inverter output = NOT a
+  read-out t12_w14 over ['a', 'spec']: {(0, 0): 1, (0, 1): 1, (1, 0): 0, (1, 1): 0}
+  inverter, n_k 1: n 94, inputs ['a', 'spec'], cycles 22; float window +0.0223; strict ok True (min slack +0.0111, constant islands 2); wrong own 0/4; (R) violations 0; race (falls, other) (0, 0); L1 (>1 change, pre-arrival != spacer, late change) (0, 0, 0); one start state True; cross-tile clearance 1.732; tightest t11_r +0.0223, t11_g +0.0418, t11_o2 +0.0468  (29 s)
+    StrictExact [dyadic]: ok True, window +0.022264, min slack +0.010884, max eta 0.0094 (ok)  (14 s)
+control: constant early (frozen 'one' directly at the S port, no column):
+  arrival P: g' slot 23, k slot 14
+  control const early: n 95, inputs ['a', 'spec'], cycles 20; float window +0.0227; strict ok True (min slack +0.0113, constant islands 2); wrong own 0/4; (R) violations 1; race (falls, other) (0, 0); L1 (>1 change, pre-arrival != spacer, late change) (52, 104, 0); one start state True; cross-tile clearance 1.732; tightest t11_r +0.0227, t11_g +0.0405, t11_o2 +0.0456  (25 s)
+    (R) violations: [('t11_g', ('t11_ie3', 23, 1), ('t11_il9', 14, 0))]
+control: constant column with slot spacer 1:
+  control const spacer 1: n 94, inputs ['a', 'spec'], cycles 22; float window +0.0274; strict ok True (min slack +0.0137, constant islands 28); wrong own 0/4; (R) violations 1; race (falls, other) (0, 0); L1 (>1 change, pre-arrival != spacer, late change) (0, 52, 0); one start state True; cross-tile clearance 1.732; tightest t11_r +0.0274, t11_g +0.0431, t11_o2 +0.0457  (27 s)
+    (R) violations: [('t11_g', ('t11_ie3', 23, 1), ('t11_il9', 29, 1))]
+
+==== python tiles_gate.py mut
+hop couplings (alpha 0.03, distance 1): C gate strong copy A->B at 30 deg +0.0525, weak NOT A->B at 300 deg -0.0375; B gate strong NOT C->A at 330 deg -0.0525, weak copy C->A at 60 deg +0.0375
+reader sides at the gate in the spacer-swap control: t11_il9/t11_r J -0.0375 push(s=0) [-1, 1] push(s=1) [-1, 1] hostile True
+mutation 1: the late slot's source moved from distance 1 to 1.1187 along the hop: J into the slot +0.0375, reader on the slot -0.0375, source to reader 1.500
+  mutation 1 under (R): n 94, inputs ['a', 'b', 'spec'], cycles 22; float window +0.0270; strict ok True (min slack +0.0135, constant islands 0); wrong own 0/8; (R) violations 0; race (falls, other) (0, 0); L1 (>1 change, pre-arrival != spacer, late change) (0, 0, 0); one start state True; cross-tile clearance 1.732; tightest t11_r +0.0270, t11_g +0.0418, t11_o2 +0.0469  (49 s)
+  mutation 1, spacers swapped: n 94, inputs ['a', 'b', 'spec'], cycles 22; float window -0.0156; strict ok False (min slack -0.0078, constant islands 0); wrong own 8/8; (R) violations 1; race (falls, other) (2, 0); L1 (>1 change, pre-arrival != spacer, late change) (52, 104, 0); one start state True; cross-tile clearance 1.732; tightest t11_il9 -0.0156, t11_r +0.0221, t11_g +0.0447  (52 s)
+    (R) violations: [('t11_g', ('t11_ie3', 23, 0), ('t11_il9', 29, 1))]
+mutation 2: the reader moved by (0.2, 0):
+  mutation 2 under (R): n 94, inputs ['a', 'b', 'spec'], cycles 22; float window -0.0221; strict ok False (min slack -0.0110, constant islands 0); wrong own 8/8; (R) violations 0; race (falls, other) (0, 0); L1 (>1 change, pre-arrival != spacer, late change) (0, 0, 0); one start state True; cross-tile clearance 1.732; tightest t11_r -0.0221, t11_o0 +0.0240, t11_il8 +0.0410  (50 s)
+NAND tile harness with flatspin:
+  NAND tile, harness (flatspin): n 94, inputs ['a', 'b', 'spec'], cycles 22; float window +0.0221; strict ok True (min slack +0.0110, constant islands 0); wrong own 0/8; (R) violations 0; race (falls, other) (0, 0); L1 (>1 change, pre-arrival != spacer, late change) (0, 0, 0); one start state True; cross-tile clearance 1.732; tightest t11_r +0.0221, t11_g +0.0418, t11_o2 +0.0468  (59 s)
+    flatspin (final state, strict hc): wrong 0/8  (1059 s)
+(run not finished when this file was assembled)
+
+==== python tiles_gate.py comp
+composition, constant ok: n_k 4; slot arrivals P {'u early': 8, 'u late': 14, 'v early': 8, 'v late': 14, 'inv early': 62, 'inv late': 74, 'x early': 77, 'x late': 98}
+  ideal read-out t34_w14 over ['a', 'b', 'c', 'd']: 0001000100011111 -> o = x, x = NAND(NAND(a,b), NAND(c,d))
+  full NAND by snapping (ok): n 279, inputs ['a', 'b', 'c', 'd'], cycles 45; float window +0.0218; strict ok True (min slack +0.0109, constant islands 2); wrong own 0/16; (R) violations 0; race (falls, other) (0, 0); L1 (>1 change, pre-arrival != spacer, late change) (0, 0, 0); one start state True; cross-tile clearance 1.732; tightest t32_r +0.0218, t33_r +0.0219, t11_r +0.0225  (1764 s)
+
+==== python tiles_gate.py compx
+composition StrictExact [dyadic]: n 279, ok True, window +0.021821, min slack +0.010700, max eta 0.00924 (ok)  (566 s)
+
+==== python tiles_gate.py ctl
+composition, constant early: n_k 1; slot arrivals P {'u early': 8, 'u late': 14, 'v early': 8, 'v late': 14, 'inv early': 62, 'inv late': 14, 'x early': 77, 'x late': 86}
+  ideal read-out t34_w14 over ['a', 'b', 'c', 'd']: 0001000100011111 -> o = x, x = NAND(NAND(a,b), NAND(c,d))
+  full NAND by snapping (early): n 219, inputs ['a', 'b', 'c', 'd'], cycles 41; float window +0.0143; strict ok True (min slack +0.0072, constant islands 2); wrong own 0/16; (R) violations 1; race (falls, other) (3, 0); L1 (>1 change, pre-arrival != spacer, late change) (278, 800, 0); one start state True; cross-tile clearance 1.732; tightest t33_il9 +0.0143, t33_r +0.0171, t11_r +0.0226  (1027 s)
+    (R) violations: [('t32_g', ('t32_ie3', 62, 1), ('t32_il9', 14, 0))]
+composition, constant spacer1: n_k 1; slot arrivals P {'u early': 8, 'u late': 14, 'v early': 8, 'v late': 14, 'inv early': 62, 'inv late': 29, 'x early': 77, 'x late': 86}
+  ideal read-out t34_w14 over ['a', 'b', 'c', 'd']: 0001000100011111 -> o = x, x = NAND(NAND(a,b), NAND(c,d))
+  full NAND by snapping (spacer1): n 234, inputs ['a', 'b', 'c', 'd'], cycles 41; float window +0.0143; strict ok True (min slack +0.0072, constant islands 28); wrong own 0/16; (R) violations 2; race (falls, other) (3, 0); L1 (>1 change, pre-arrival != spacer, late change) (0, 104, 0); one start state True; cross-tile clearance 1.732; tightest t33_il9 +0.0143, t33_r +0.0197, t11_r +0.0225  (1012 s)
+    (R) violations: [('t33_g', ('t33_ie3', 77, 1), ('t33_il9', 86, 1)), ('t32_g', ('t32_ie3', 62, 1), ('t32_il9', 29, 1))]
+
+==== python tiles_gate.py ctlw
+composition controls with the weakened tile (strong hop at |J| 0.0375 in every NAND tile):
+composition, constant early: n_k 1; slot arrivals P {'u early': 8, 'u late': 14, 'v early': 8, 'v late': 14, 'inv early': 62, 'inv late': 14, 'x early': 77, 'x late': 86}
+  ideal read-out t34_w14 over ['a', 'b', 'c', 'd']: 0001000100011111 -> o = x, x = NAND(NAND(a,b), NAND(c,d))
+  full NAND by snapping (early): n 219, inputs ['a', 'b', 'c', 'd'], cycles 41; float window -0.0157; strict ok False (min slack -0.0078, constant islands 2); wrong own 16/16; (R) violations 1; race (falls, other) (3, 0); L1 (>1 change, pre-arrival != spacer, late change) (278, 800, 0); one start state True; cross-tile clearance 1.732; tightest t33_il9 -0.0157, t33_r +0.0220, t11_r +0.0274  (961 s)
+    (R) violations: [('t32_g', ('t32_ie3', 62, 1), ('t32_il9', 14, 0))]

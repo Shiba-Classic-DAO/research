@@ -1,0 +1,37 @@
+layout.py: CVP (NAND circuits) -> tile grid; checker; 2026-12-08
+
+== hand-written circuits (default placeholder catalogue, every input assignment) ==
+default catalogue: NAND a_W 16, a_S 22, b_E 13, pi 0; CROSS 18/18; PAR_H 18. Potential H 44, V 18, D 0
+  XOR         n 2, m 4, outputs [5]: all 4 inputs x 3 catalogues ok: True; grid 20 x 67 (55 margin rows), 225 cells, {'FANOUT': 3, 'WIRE_SN': 171, 'CROSS': 12, 'TURN_SE': 4, 'WIRE_WE': 22, 'NAND': 8, 'TURN_WN': 5}; min inverter lateness 96 hops
+  half adder  n 2, m 5, outputs [5, 6]: all 4 inputs x 3 catalogues ok: True; grid 25 x 84 (70 margin rows), 337 cells, {'FANOUT': 5, 'WIRE_SN': 263, 'CROSS': 17, 'TURN_SE': 5, 'WIRE_WE': 32, 'NAND': 10, 'TURN_WN': 5}; min inverter lateness 96 hops
+  majority    n 3, m 6, outputs [8]: all 8 inputs x 3 catalogues ok: True; grid 30 x 104 (86 margin rows), 476 cells, {'FANOUT': 4, 'WIRE_SN': 380, 'CROSS': 24, 'TURN_SE': 6, 'WIRE_WE': 42, 'NAND': 12, 'TURN_WN': 8}; min inverter lateness 105 hops
+
+== random circuits: 2000 seeds, n 2..6, m 5..50, random admissible placeholder catalogue per seed ==
+  circuits run 2000 (requested 2000), all checks pass: 2000; NAND gates checked 54780 (total 54780); violations by kind none  (454 s)
+  min inverter lateness (P_k slot - P_g' slot) over all inverters: 33 hops (>= 0 required)
+  NANDs whose S slot arrives before W (tiles_gate assumes S late): 6767 of 54780 with the 'larger id on S' orientation; naive orientation on every 4th seed: 6948
+  largest grid: n 2, m 50: 250 x 1720 cells (1616 margin rows), 46314 non-empty, types {'FANOUT': 60, 'WIRE_SN': 43947, 'CROSS': 686, 'TURN_SE': 50, 'WIRE_WE': 1431, 'NAND': 100, 'TURN_WN': 40}, max P 25876 hops
+
+== mutations (each must be detected) ==
+  margin 0 at the last inverter   : detected 200 of 200
+  CROSS vertical parity flipped   : detected 200 of 200
+  bus fixer dropped               : detected 200 of 200
+  source spacer flipped           : detected 200 of 200
+
+== area and arrival growth (default catalogue, chains: gate j = NAND(s_{j-1}, s_{j-2})) ==
+  m   5: grid   25 x    84 =     2100 cells,    309 non-empty (256 WIRE_SN), margin    70, max P   1297 hops, ok True
+  m  10: grid   50 x   169 =     8450 cells,   1044 non-empty (936 WIRE_SN), margin   145, max P   2572 hops, ok True
+  m  20: grid  100 x   340 =    34000 cells,   3796 non-empty (3578 WIRE_SN), margin   296, max P   5137 hops, ok True
+  m  40: grid  200 x   681 =   136200 cells,  14418 non-empty (13980 WIRE_SN), margin   597, max P  10252 hops, ok True
+  m  80: grid  400 x  1364 =   545600 cells,  56144 non-empty (55266 WIRE_SN), margin  1200, max P  20497 hops, ok True
+
+== instantiation with the real tiles of tiles.py ==
+  tiles.catalogue() built in 4 s
+  abstract table REAL equals t.paths of tiles.catalogue() for all five real tile types: True
+  XOR layout: 225 cells, 205 real, 20 placeholders ({'CROSS': 12, 'NAND': 8})
+  snapped: 3152 islands, 32 frozen sources (layout sources and placeholder boundaries)  (0 s)
+  per real cell, island hops and NOT-parity port to port equal the abstract table: True (208 paths in 205 cells)
+  cross-cell clearance of the snapped XOR skeleton: 1.732 ('t13_-39_w0', 't13_-40_w13')  (1 s)
+  region columns 0..2, rows 0..5: cells [((0, 1), 'FANOUT'), ((0, 2), 'WIRE_SN'), ((0, 4), 'WIRE_SN'), ((0, 5), 'TURN_SE'), ((1, 1), 'WIRE_WE'), ((1, 3), 'WIRE_WE'), ((1, 5), 'WIRE_WE'), ((2, 1), 'WIRE_WE'), ((2, 3), 'FANOUT'), ((2, 4), 'WIRE_SN')]
+  173 islands, 3 frozen sources (inputs ['s0', 's1', 's2'])
+  float trace certificate (all-zero start, as in tiles.py; no gate in the region): n 173, inputs 3, window +0.0480, min slack +0.0480, wrong own 0/8; tightest t0_1_f6 +0.0480, t2_3_f6 +0.0480, t0_1_f8 +0.0536  (57 s)

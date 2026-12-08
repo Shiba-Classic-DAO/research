@@ -1,0 +1,334 @@
+certify_local2.py -- tile-relative local certificate LC(k, r), exact integer bounds (units 1e-30)
+alpha 0.03, E 1, R 1.4; far part: every island outside the patch +-max|J| (hull)
+D = common shift of all arrivals of computed islands (D = 3: one pre-roll cycle; the tile-relative
+certificate). Patches touching a frozen source keep absolute labels ('absolute patches').
+window = min over gates of (on_lo - off_hi) with the island's own far sum; Phi* = largest uniform far
+budget that every condition of every island still tolerates (near margin / 2)
+
+== inverter NAND(g, 1), g = NAND(a, b): 38 islands, inputs ['a', 'b'], 9 cycles, dmin 1.000, C islands at start 1: 2
+   exact trace window +0.039162; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (33 measured, 33 structural)
+   shift invariance (r 3): source-free patches 18/38; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.032766 (wgi_1), margin +0.032766 (wgi_1), Phi* 0.026459 (kin), max far 0.0191, max|B| 2, absolute patches 17, local L1 fails 0 [], pass True  [1 s]
+   r  2.0 D 3: window +0.032766 (wgi_1), margin +0.032766 (wgi_1), Phi* 0.026459 (kin), max far 0.0191, max|B| 2, absolute patches 17, local L1 fails 0 [], pass True  [1 s]
+   r  3.0 D 0: window +0.034319 (inv), margin +0.034319 (inv), Phi* 0.021880 (g), max far 0.0075, max|B| 2, absolute patches 20, local L1 fails 0 [], pass True  [1 s]
+   r  3.0 D 3: window +0.034319 (inv), margin +0.034319 (inv), Phi* 0.021880 (g), max far 0.0075, max|B| 2, absolute patches 20, local L1 fails 0 [], pass True  [1 s]
+   r  6.0 D 0: window +0.036955 (inv), margin +0.036955 (inv), Phi* 0.019469 (inv), max far 0.0018, max|B| 3, absolute patches 27, local L1 fails 0 [], pass True  [2 s]
+   r  6.0 D 3: window +0.036955 (inv), margin +0.036955 (inv), Phi* 0.019469 (inv), max far 0.0018, max|B| 3, absolute patches 27, local L1 fails 0 [], pass True  [2 s]
+   r inf D 0: window +0.039162, equals the exact trace window as integers: True; pass True
+
+==   control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1): 27 islands, inputs ['a', 'b'], 9 cycles, dmin 1.000, C islands at start 1: 2
+   exact trace window -0.006331; evaluate steps starting at +1: 0; L1 on global traces: ['inv', 'wout_0', 'wout_1', 'wout_2', 'wout_3', 'wout_4', 'wout_5']
+   structural sigma: inconsistent C starts ['inv']; disagreements with the measured spacer none (14 measured, 21 structural)
+   shift invariance (r 3): source-free patches 2/27; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.015675 (wgi_8), margin -0.015675 (wgi_8), Phi* -0.000938 (wgi_8), max far 0.0188, max|B| 2, absolute patches 20, local L1 fails 6 ['inv', 'wout_0', 'wout_1'], pass False  [1 s]
+   r  2.0 D 3: window -0.015675 (wgi_8), margin -0.015675 (wgi_8), Phi* -0.000938 (wgi_8), max far 0.0188, max|B| 2, absolute patches 20, local L1 fails 6 ['inv', 'wout_0', 'wout_1'], pass False  [1 s]
+   r  3.0 D 0: window -0.009217 (wgi_8), margin -0.009217 (wgi_8), Phi* -0.000938 (wgi_8), max far 0.0048, max|B| 2, absolute patches 25, local L1 fails 8 ['inv', 'wout_0', 'wout_1', 'wout_2'], pass False  [1 s]
+   r  3.0 D 3: window -0.009217 (wgi_8), margin -0.009217 (wgi_8), Phi* -0.000938 (wgi_8), max far 0.0048, max|B| 2, absolute patches 25, local L1 fails 8 ['inv', 'wout_0', 'wout_1', 'wout_2'], pass False  [1 s]
+   r  6.0 D 0: window -0.006978 (wgi_8), margin -0.006978 (wgi_8), Phi* -0.002658 (wgi_8), max far 0.0014, max|B| 3, absolute patches 27, local L1 fails 16 ['inv', 'wout_0', 'wout_1', 'wout_2'], pass False  [1 s]
+   r  6.0 D 3: window -0.006978 (wgi_8), margin -0.006978 (wgi_8), Phi* -0.002658 (wgi_8), max far 0.0014, max|B| 3, absolute patches 27, local L1 fails 16 ['inv', 'wout_0', 'wout_1', 'wout_2'], pass False  [1 s]
+   r inf D 0: window -0.006331, equals the exact trace window as integers: True; pass False
+
+==   control: constant chain with slot spacer 1 (same geometry): 38 islands, inputs ['a', 'b'], 9 cycles, dmin 1.000, C islands at start 1: 7
+   exact trace window +0.039162; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (33 measured, 33 structural)
+   shift invariance (r 3): source-free patches 18/38; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.016294 (wgi_8), margin -0.016294 (wgi_8), Phi* -0.000000 (wgi_8), max far 0.0191, max|B| 2, absolute patches 17, local L1 fails 0 [], pass False  [1 s]
+   r  2.0 D 3: window -0.016294 (wgi_8), margin -0.016294 (wgi_8), Phi* -0.000000 (wgi_8), max far 0.0191, max|B| 2, absolute patches 17, local L1 fails 0 [], pass False  [1 s]
+   r  3.0 D 0: window -0.009836 (wgi_8), margin -0.009836 (wgi_8), Phi* -0.000000 (wgi_8), max far 0.0075, max|B| 2, absolute patches 20, local L1 fails 0 [], pass False  [1 s]
+   r  3.0 D 3: window -0.009836 (wgi_8), margin -0.009836 (wgi_8), Phi* -0.000000 (wgi_8), max far 0.0075, max|B| 2, absolute patches 20, local L1 fails 0 [], pass False  [1 s]
+   r  6.0 D 0: window -0.006345 (wgi_8), margin -0.006345 (wgi_8), Phi* -0.001989 (wgi_8), max far 0.0018, max|B| 3, absolute patches 27, local L1 fails 0 [], pass False  [2 s]
+   r  6.0 D 3: window -0.006345 (wgi_8), margin -0.006345 (wgi_8), Phi* -0.001989 (wgi_8), max far 0.0018, max|B| 3, absolute patches 27, local L1 fails 0 [], pass False  [2 s]
+   r inf D 0: window +0.039162, equals the exact trace window as integers: True; pass True
+
+== full NAND (inverter on the late path): 69 islands, inputs ['a', 'b', 'c', 'd'], 13 cycles, dmin 1.000, C islands at start 1: 6
+   exact trace window +0.034829; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (60 measured, 60 structural)
+   shift invariance (r 3): source-free patches 29/69; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.021089 (wvi_1), margin +0.021089 (wvi_1), Phi* 0.026250 (wux_4), max far 0.0242, max|B| 3, absolute patches 30, local L1 fails 0 [], pass True  [13 s]
+   r  2.0 D 3: window +0.021089 (wvi_1), margin +0.021089 (wvi_1), Phi* 0.026250 (wux_4), max far 0.0242, max|B| 3, absolute patches 30, local L1 fails 0 [], pass True  [13 s]
+   r  3.0 D 0: window +0.024366 (v), margin +0.024366 (v), Phi* 0.020547 (x), max far 0.0125, max|B| 4, absolute patches 40, local L1 fails 0 [], pass True  [13 s]
+   r  3.0 D 3: window +0.024366 (v), margin +0.024366 (v), Phi* 0.020547 (x), max far 0.0125, max|B| 4, absolute patches 40, local L1 fails 0 [], pass True  [13 s]
+   r  6.0 D 0: window +0.031664 (v), margin +0.031664 (v), Phi* 0.018021 (v), max far 0.0027, max|B| 9, absolute patches 64, local L1 fails 0 [], pass True  [21 s]
+   r  6.0 D 3: window +0.031664 (v), margin +0.031664 (v), Phi* 0.018021 (v), max far 0.0027, max|B| 9, absolute patches 64, local L1 fails 0 [], pass True  [30 s]
+   r inf D 0: window +0.034829, equals the exact trace window as integers: True; pass True
+
+==   control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1): 61 islands, inputs ['a', 'b', 'c', 'd'], 13 cycles, dmin 1.000, C islands at start 1: 6
+   exact trace window -0.012056; evaluate steps starting at +1: 0; L1 on global traces: ['inv', 'wix_0', 'wix_1', 'wix_2', 'wix_3', 'wix_4', 'wix_5', 'wix_6', 'wix_7', 'wix_8', 'wix_9', 'wix_10', 'wix_11', 'wix_12', 'x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']
+   structural sigma: inconsistent C starts ['inv']; disagreements with the measured spacer none (30 measured, 51 structural)
+   shift invariance (r 3): source-free patches 17/61; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.020644 (wvi_5), margin -0.020644 (wvi_5), Phi* -0.000938 (wvi_5), max far 0.0242, max|B| 3, absolute patches 33, local L1 fails 6 ['inv', 'wix_0', 'wix_1'], pass False  [11 s]
+   r  2.0 D 3: window -0.020644 (wvi_5), margin -0.020644 (wvi_5), Phi* -0.000938 (wvi_5), max far 0.0242, max|B| 3, absolute patches 33, local L1 fails 6 ['inv', 'wix_0', 'wix_1'], pass False  [11 s]
+   r  3.0 D 0: window -0.014186 (wvi_5), margin -0.014186 (wvi_5), Phi* -0.000938 (wvi_5), max far 0.0122, max|B| 4, absolute patches 44, local L1 fails 8 ['inv', 'wix_0', 'wix_1', 'wix_2'], pass False  [11 s]
+   r  3.0 D 3: window -0.014186 (wvi_5), margin -0.014186 (wvi_5), Phi* -0.000938 (wvi_5), max far 0.0122, max|B| 4, absolute patches 44, local L1 fails 8 ['inv', 'wix_0', 'wix_1', 'wix_2'], pass False  [11 s]
+   r  6.0 D 0: window -0.007901 (wvi_5), margin -0.007901 (wvi_5), Phi* -0.002278 (wvi_5), max far 0.0025, max|B| 9, absolute patches 58, local L1 fails 76 ['inv', 'wix_0', 'wix_1', 'wix_2'], pass False  [18 s]
+   r  6.0 D 3: window -0.007901 (wvi_5), margin -0.007901 (wvi_5), Phi* -0.002278 (wvi_5), max far 0.0025, max|B| 9, absolute patches 58, local L1 fails 76 ['inv', 'wix_0', 'wix_1', 'wix_2'], pass False  [26 s]
+   r inf D 0: window -0.012056, equals the exact trace window as integers: True; pass False
+
+==   control: constant chain with slot spacer 1 (same geometry): 69 islands, inputs ['a', 'b', 'c', 'd'], 13 cycles, dmin 1.000, C islands at start 1: 10
+   exact trace window -0.006302; evaluate steps starting at +1: 0; L1 on global traces: ['x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']
+   structural sigma: inconsistent C starts ['wxo_0']; disagreements with the measured spacer none (53 measured, 59 structural)
+   shift invariance (r 3): source-free patches 22/69; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.029029 (wux_13), margin -0.029029 (wux_13), Phi* -0.000000 (wvi_5), max far 0.0242, max|B| 3, absolute patches 37, local L1 fails 10 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [12 s]
+   r  2.0 D 3: window -0.029029 (wux_13), margin -0.029029 (wux_13), Phi* -0.000000 (wvi_5), max far 0.0242, max|B| 3, absolute patches 37, local L1 fails 10 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [13 s]
+   r  3.0 D 0: window -0.022686 (wux_13), margin -0.022686 (wux_13), Phi* -0.003539 (wux_13), max far 0.0125, max|B| 4, absolute patches 47, local L1 fails 16 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [13 s]
+   r  3.0 D 3: window -0.022686 (wux_13), margin -0.022686 (wux_13), Phi* -0.003539 (wux_13), max far 0.0125, max|B| 4, absolute patches 47, local L1 fails 16 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [13 s]
+   r  6.0 D 0: window -0.014025 (wux_13), margin -0.014025 (wux_13), Phi* -0.004874 (wux_13), max far 0.0027, max|B| 9, absolute patches 67, local L1 fails 26 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [21 s]
+   r  6.0 D 3: window -0.014025 (wux_13), margin -0.014025 (wux_13), Phi* -0.004874 (wux_13), max far 0.0027, max|B| 9, absolute patches 67, local L1 fails 26 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [30 s]
+   r inf D 0: window -0.006302, equals the exact trace window as integers: True; pass False
+
+== 4-NAND XOR with shared n (inverter): 90 islands, inputs ['a', 'b'], 14 cycles, dmin 1.000, C islands at start 1: 10
+   exact trace window +0.017678; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (83 measured, 83 structural)
+   shift invariance (r 3): source-free patches 60/90; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.007303 (n), margin +0.007303 (n), Phi* 0.017293 (n), max far 0.0217, max|B| 2, absolute patches 25, local L1 fails 0 [], pass True  [9 s]
+   r  2.0 D 3: window +0.007303 (n), margin +0.007303 (n), Phi* 0.017293 (n), max far 0.0217, max|B| 2, absolute patches 25, local L1 fails 0 [], pass True  [10 s]
+   r  3.0 D 0: window +0.007303 (n), margin +0.007303 (n), Phi* 0.009937 (n), max far 0.0142, max|B| 3, absolute patches 30, local L1 fails 0 [], pass True  [10 s]
+   r  3.0 D 3: window +0.007303 (n), margin +0.007303 (n), Phi* 0.009937 (n), max far 0.0142, max|B| 3, absolute patches 30, local L1 fails 0 [], pass True  [10 s]
+   r  6.0 D 0: window +0.013044 (n), margin +0.013044 (n), Phi* 0.009091 (n), max far 0.0033, max|B| 7, absolute patches 71, local L1 fails 0 [], pass True  [14 s]
+   r  6.0 D 3: window +0.013044 (n), margin +0.013044 (n), Phi* 0.009091 (n), max far 0.0033, max|B| 7, absolute patches 71, local L1 fails 0 [], pass True  [19 s]
+   r inf D 0: window +0.017678, equals the exact trace window as integers: True; pass True
+
+==   control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1): 74 islands, inputs ['a', 'b'], 14 cycles, dmin 1.000, C islands at start 1: 8
+   exact trace window -0.010098; evaluate steps starting at +1: 0; L1 on global traces: ['wix_0', 'wix_1', 'wix_2', 'wix_3', 'wix_4', 'wix_5', 'wix_6', 'wix_7', 'wix_8', 'x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']
+   structural sigma: inconsistent C starts ['wix_0']; disagreements with the measured spacer ['inv'] (50 measured, 65 structural)
+   shift invariance (r 3): source-free patches 38/74; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.024078 (wqi_6), margin -0.024078 (wqi_6), Phi* -0.000937 (wqi_6), max far 0.0216, max|B| 2, absolute patches 30, local L1 fails 8 ['inv', 'wix_0', 'wix_1', 'wix_2'], pass False  [7 s]
+   r  2.0 D 3: window -0.024078 (wqi_6), margin -0.024078 (wqi_6), Phi* -0.000937 (wqi_6), max far 0.0216, max|B| 2, absolute patches 30, local L1 fails 8 ['inv', 'wix_0', 'wix_1', 'wix_2'], pass False  [7 s]
+   r  3.0 D 0: window -0.020562 (wqi_6), margin -0.020562 (wqi_6), Phi* -0.002776 (wqi_6), max far 0.0139, max|B| 3, absolute patches 36, local L1 fails 10 ['inv', 'wix_0', 'wix_1', 'wix_2'], pass False  [7 s]
+   r  3.0 D 3: window -0.020562 (wqi_6), margin -0.020562 (wqi_6), Phi* -0.002776 (wqi_6), max far 0.0139, max|B| 3, absolute patches 36, local L1 fails 10 ['inv', 'wix_0', 'wix_1', 'wix_2'], pass False  [7 s]
+   r  6.0 D 0: window -0.011010 (wqi_6), margin -0.011010 (wqi_6), Phi* -0.002907 (wqi_6), max far 0.0029, max|B| 6, absolute patches 63, local L1 fails 92 ['wnq_0', 'inv', 'wix_0', 'wix_1'], pass False  [10 s]
+   r  6.0 D 3: window -0.011010 (wqi_6), margin -0.011010 (wqi_6), Phi* -0.002907 (wqi_6), max far 0.0029, max|B| 6, absolute patches 63, local L1 fails 92 ['wnq_0', 'inv', 'wix_0', 'wix_1'], pass False  [13 s]
+   r inf D 0: window -0.010098, equals the exact trace window as integers: True; pass False
+
+==   control: constant chain with slot spacer 1 (same geometry): 90 islands, inputs ['a', 'b'], 14 cycles, dmin 1.000, C islands at start 1: 12
+   exact trace window -0.009712; evaluate steps starting at +1: 0; L1 on global traces: ['x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4', 'wxo_5']
+   structural sigma: inconsistent C starts ['x']; disagreements with the measured spacer none (76 measured, 83 structural)
+   shift invariance (r 3): source-free patches 60/90; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.025005 (wqi_6), margin -0.025005 (wqi_6), Phi* -0.000000 (wpx_4), max far 0.0217, max|B| 2, absolute patches 25, local L1 fails 6 ['x', 'wxo_0', 'wxo_1'], pass False  [9 s]
+   r  2.0 D 3: window -0.025005 (wqi_6), margin -0.025005 (wqi_6), Phi* -0.000000 (wpx_4), max far 0.0217, max|B| 2, absolute patches 25, local L1 fails 6 ['x', 'wxo_0', 'wxo_1'], pass False  [10 s]
+   r  3.0 D 0: window -0.021489 (wqi_6), margin -0.021489 (wqi_6), Phi* -0.001839 (wqi_6), max far 0.0142, max|B| 3, absolute patches 30, local L1 fails 8 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [10 s]
+   r  3.0 D 3: window -0.021489 (wqi_6), margin -0.021489 (wqi_6), Phi* -0.001839 (wqi_6), max far 0.0142, max|B| 3, absolute patches 30, local L1 fails 8 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [10 s]
+   r  6.0 D 0: window -0.012832 (wpx_4), margin -0.012832 (wpx_4), Phi* -0.004126 (wpx_4), max far 0.0033, max|B| 7, absolute patches 71, local L1 fails 16 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [14 s]
+   r  6.0 D 3: window -0.012832 (wpx_4), margin -0.012832 (wpx_4), Phi* -0.004126 (wpx_4), max far 0.0033, max|B| 7, absolute patches 71, local L1 fails 16 ['x', 'wxo_0', 'wxo_1', 'wxo_2'], pass False  [18 s]
+   r inf D 0: window -0.009712, equals the exact trace window as integers: True; pass False
+
+== fan-out + crossing (fanout2 fix 2, not an (R) layout), spacer-fixpoint start: 89 islands, inputs ['a', 'b'], 19 cycles, dmin 0.800, C islands at start 1: 12
+   exact trace window +0.014816; evaluate steps starting at +1: 0; L1 on global traces: ['p', 'q', 'wpu_0', 'wpu_1', 'wpu_2', 'wpu_3', 'wqv_0', 'wqv_1', 'wqv_2', 'wqv_3', 'wqv_4', 'wqv_5', 'wqv_6', 'wqv_7', 'wqv_8', 'wqv_9', 'wqv_10', 'wqv_11', 'wqv_12', 'wqv_13', 'wqv_14', 'wqv_15', 'Xuin0', 'Xuin1', 'Xu0', 'Xu1', 'Xu2', 'Xu3', 'Xu4', 'Xuout0', 'Xuout1', 'Xuout2', 'Xvin0', 'Xvin1', 'Xv0', 'Xv1', 'Xv2', 'Xv3', 'Xv4', 'Xvout0', 'Xvout1', 'Xvout2', 'wuo_0', 'wuo_1', 'wuo_2', 'wuo_3', 'wuo_4', 'wuo_5', 'wvo_0', 'wvo_1', 'wvo_2', 'wvo_3', 'wvo_4', 'wvo_5']
+   structural sigma: inconsistent C starts ['p', 'q']; disagreements with the measured spacer none (29 measured, 83 structural)
+   shift invariance (r 3): source-free patches 58/89; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.004141 (wpu_0), margin -0.004141 (wpu_0), Phi* 0.010918 (wpu_0), max far 0.0291, max|B| 2, absolute patches 23, local L1 fails 12 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [10 s]
+   r  2.0 D 3: window -0.004141 (wpu_0), margin -0.004141 (wpu_0), Phi* 0.010918 (wpu_0), max far 0.0291, max|B| 2, absolute patches 23, local L1 fails 12 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [11 s]
+   r  3.0 D 0: window +0.005699 (Xu3), margin +0.005699 (Xu3), Phi* 0.008967 (wpu_0), max far 0.0147, max|B| 3, absolute patches 31, local L1 fails 18 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [11 s]
+   r  3.0 D 3: window +0.005699 (Xu3), margin +0.005699 (Xu3), Phi* 0.008967 (wpu_0), max far 0.0147, max|B| 3, absolute patches 31, local L1 fails 18 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [11 s]
+   r  6.0 D 0: window +0.010861 (n), margin +0.010861 (n), Phi* 0.007728 (n), max far 0.0037, max|B| 6, absolute patches 62, local L1 fails 86 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [16 s]
+   r  6.0 D 3: window +0.010861 (n), margin +0.010861 (n), Phi* 0.007728 (n), max far 0.0037, max|B| 6, absolute patches 62, local L1 fails 86 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [21 s]
+   r inf D 0: window +0.014816, equals the exact trace window as integers: True; pass False
+
+==   control: crossing island Xv2 moved by 0.2: 89 islands, inputs ['a', 'b'], 19 cycles, dmin 0.706, C islands at start 1: 12
+   exact trace window -0.025784; evaluate steps starting at +1: 0; L1 on global traces: ['p', 'q', 'wpu_0', 'wpu_1', 'wpu_2', 'wpu_3', 'wqv_0', 'wqv_1', 'wqv_2', 'wqv_3', 'wqv_4', 'wqv_5', 'wqv_6', 'wqv_7', 'wqv_8', 'wqv_9', 'wqv_10', 'wqv_11', 'wqv_12', 'wqv_13', 'wqv_14', 'wqv_15', 'Xuin0', 'Xuin1', 'Xu0', 'Xu1', 'Xu2', 'Xu3', 'Xu4', 'Xuout0', 'Xuout1', 'Xuout2', 'Xvin0', 'Xvin1', 'Xv0', 'Xv1', 'Xv2', 'Xv3', 'Xv4', 'Xvout0', 'Xvout1', 'Xvout2', 'wuo_0', 'wuo_1', 'wuo_2', 'wuo_3', 'wuo_4', 'wuo_5', 'wvo_0', 'wvo_1', 'wvo_2', 'wvo_3', 'wvo_4', 'wvo_5']
+   structural sigma: inconsistent C starts ['p', 'q']; disagreements with the measured spacer none (29 measured, 83 structural)
+   shift invariance (r 3): source-free patches 58/89; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.142036 (Xv2), margin -0.142036 (Xv2), Phi* -0.056082 (Xv2), max far 0.0291, max|B| 2, absolute patches 23, local L1 fails 12 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [10 s]
+   r  2.0 D 3: window -0.142036 (Xv2), margin -0.142036 (Xv2), Phi* -0.056082 (Xv2), max far 0.0291, max|B| 2, absolute patches 23, local L1 fails 12 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [10 s]
+   r  3.0 D 0: window -0.126655 (Xv2), margin -0.126655 (Xv2), Phi* -0.056116 (Xv2), max far 0.0147, max|B| 3, absolute patches 31, local L1 fails 18 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [10 s]
+   r  3.0 D 3: window -0.126655 (Xv2), margin -0.126655 (Xv2), Phi* -0.056116 (Xv2), max far 0.0147, max|B| 3, absolute patches 31, local L1 fails 18 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [10 s]
+   r  6.0 D 0: window -0.121188 (Xv2), margin -0.121188 (Xv2), Phi* -0.057969 (Xv2), max far 0.0037, max|B| 6, absolute patches 62, local L1 fails 86 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [14 s]
+   r  6.0 D 3: window -0.121188 (Xv2), margin -0.121188 (Xv2), Phi* -0.057969 (Xv2), max far 0.0037, max|B| 6, absolute patches 62, local L1 fails 86 ['p', 'q', 'wpu_0', 'wpu_1'], pass False  [18 s]
+   r inf D 0: window -0.025784, equals the exact trace window as integers: True; pass False
+
+== tile wire W->E (harness), spacer start: 78 islands, inputs ['spec', 'src01W'], 18 cycles, dmin 1.000, C islands at start 1: 0
+   exact trace window +0.073791; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (72 measured, 72 structural)
+   shift invariance (r 3): source-free patches 60/78; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.066633 (t11_w7), margin +0.066633 (t11_w7), Phi* 0.037500 (t11_w1), max far 0.0100, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [7 s]
+   r  2.0 D 3: window +0.066633 (t11_w7), margin +0.066633 (t11_w7), Phi* 0.037500 (t11_w1), max far 0.0100, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [7 s]
+   r  3.0 D 0: window +0.067369 (t11_w7), margin +0.067369 (t11_w7), Phi* 0.037132 (t21_w1), max far 0.0041, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [7 s]
+   r  3.0 D 3: window +0.067369 (t11_w7), margin +0.067369 (t11_w7), Phi* 0.037132 (t21_w1), max far 0.0041, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [7 s]
+   r  6.0 D 0: window +0.071832 (t11_w7), margin +0.071832 (t11_w7), Phi* 0.037086 (t21_w1), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [7 s]
+   r  6.0 D 3: window +0.071832 (t11_w7), margin +0.071832 (t11_w7), Phi* 0.037086 (t21_w1), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [8 s]
+   r inf D 0: window +0.073791, equals the exact trace window as integers: True; pass True
+
+== tile wire S->N (harness), spacer start: 78 islands, inputs ['spec', 'src10S'], 18 cycles, dmin 1.000, C islands at start 1: 11
+   exact trace window +0.065816; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (72 measured, 72 structural)
+   shift invariance (r 3): source-free patches 60/78; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.059796 (t11_w6), margin +0.059796 (t11_w6), Phi* 0.037500 (t11_w8), max far 0.0076, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [8 s]
+   r  2.0 D 3: window +0.059796 (t11_w6), margin +0.059796 (t11_w6), Phi* 0.037500 (t11_w8), max far 0.0076, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [8 s]
+   r  3.0 D 0: window +0.059807 (t11_w9), margin +0.059807 (t11_w9), Phi* 0.033822 (t21_w6), max far 0.0039, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [8 s]
+   r  3.0 D 3: window +0.059807 (t11_w9), margin +0.059807 (t11_w9), Phi* 0.033822 (t21_w6), max far 0.0039, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [8 s]
+   r  6.0 D 0: window +0.063590 (t11_w9), margin +0.063590 (t11_w9), Phi* 0.033075 (t21_w6), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [8 s]
+   r  6.0 D 3: window +0.063590 (t11_w9), margin +0.063590 (t11_w9), Phi* 0.033075 (t21_w6), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [9 s]
+   r inf D 0: window +0.065816, equals the exact trace window as integers: True; pass True
+
+==   label control: tile wire S->N (harness), all-zero start (labels unsound, physics fine): 78 islands, inputs ['spec', 'src10S'], 18 cycles, dmin 1.000, C islands at start 1: 0
+   exact trace window +0.065752; evaluate steps starting at +1: 0; L1 on global traces: ['t11_w0', 't11_w1', 't11_w2', 't11_w3', 't11_w4', 't11_w5', 't11_w6', 't11_w7', 't11_w8', 't11_w9', 't11_w10', 't11_w11', 't11_w12', 't11_w13', 't11_w14', 't10_w4', 't10_w5', 't10_w6', 't10_w7', 't10_w8', 't10_w9', 't10_w10', 't10_w11', 't10_w12', 't10_w13', 't10_w14', 't12_w0', 't12_w1', 't12_w2', 't12_w3', 't12_w4', 't12_w5', 't12_w6', 't12_w7', 't12_w8', 't12_w9', 't12_w10', 't12_w11', 't12_w12', 't12_w13', 't12_w14', 't01_w4', 't01_w5', 't01_w6', 't01_w7', 't01_w8', 't01_w9', 't01_w10', 't01_w11', 't01_w12', 't01_w13', 't01_w14', 't21_w4', 't21_w5', 't21_w6', 't21_w7', 't21_w8', 't21_w9', 't21_w10', 't21_w11', 't21_w12', 't21_w13', 't21_w14']
+   structural sigma: inconsistent C starts ['t10_w4', 't01_w4', 't21_w4', 't10_w7', 't01_w7', 't21_w7', 't10_w10', 't01_w10', 't21_w10', 't10_w13', 't01_w13', 't21_w13', 't11_w1', 't11_w4', 't11_w7', 't11_w10', 't11_w13', 't12_w1', 't12_w4', 't12_w7', 't12_w10', 't12_w13']; disagreements with the measured spacer none (9 measured, 72 structural)
+   shift invariance (r 3): source-free patches 60/78; configs(D=0) subset of configs(D=3): False (strictly larger at D=3 for 9); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.057716 (t11_w6), margin +0.057716 (t11_w6), Phi* 0.036460 (t11_w14), max far 0.0076, max|B| 1, absolute patches 15, local L1 fails 126 ['t11_w0', 't11_w1', 't11_w2', 't11_w3'], pass False  [7 s]
+   r  2.0 D 3: window +0.057716 (t11_w6), margin +0.057716 (t11_w6), Phi* 0.036460 (t11_w14), max far 0.0076, max|B| 1, absolute patches 15, local L1 fails 126 ['t11_w0', 't11_w1', 't11_w2', 't11_w3'], pass False  [7 s]
+   r  3.0 D 0: window +0.059796 (t11_w6), margin +0.059796 (t11_w6), Phi* 0.033517 (t10_w5), max far 0.0039, max|B| 1, absolute patches 18, local L1 fails 126 ['t11_w0', 't11_w1', 't11_w2', 't11_w3'], pass False  [7 s]
+   r  3.0 D 3: window +0.059796 (t11_w6), margin +0.059796 (t11_w6), Phi* 0.033822 (t11_w6), max far 0.0039, max|B| 1, absolute patches 18, local L1 fails 126 ['t11_w0', 't11_w1', 't11_w2', 't11_w3'], pass False  [7 s]
+   r  6.0 D 0: window +0.063580 (t11_w6), margin +0.063580 (t11_w6), Phi* 0.033075 (t21_w6), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 126 ['t11_w0', 't11_w1', 't11_w2', 't11_w3'], pass False  [8 s]
+   r  6.0 D 3: window +0.063580 (t11_w6), margin +0.063580 (t11_w6), Phi* 0.033075 (t21_w6), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 126 ['t11_w0', 't11_w1', 't11_w2', 't11_w3'], pass False  [8 s]
+   r inf D 0: window +0.065752, equals the exact trace window as integers: True; pass False
+
+== tile wire E->W (harness), spacer start: 78 islands, inputs ['spec', 'src21E'], 18 cycles, dmin 1.000, C islands at start 1: 0
+   exact trace window +0.073774; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (72 measured, 72 structural)
+   shift invariance (r 3): source-free patches 60/78; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.066613 (t11_w7), margin +0.066613 (t11_w7), Phi* 0.037500 (t11_w1), max far 0.0100, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [7 s]
+   r  2.0 D 3: window +0.066613 (t11_w7), margin +0.066613 (t11_w7), Phi* 0.037500 (t11_w1), max far 0.0100, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [8 s]
+   r  3.0 D 0: window +0.067348 (t11_w7), margin +0.067348 (t11_w7), Phi* 0.037132 (t11_w4), max far 0.0041, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [8 s]
+   r  3.0 D 3: window +0.067348 (t11_w7), margin +0.067348 (t11_w7), Phi* 0.037132 (t11_w4), max far 0.0041, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [8 s]
+   r  6.0 D 0: window +0.071812 (t11_w7), margin +0.071812 (t11_w7), Phi* 0.037086 (t01_w1), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [8 s]
+   r  6.0 D 3: window +0.071812 (t11_w7), margin +0.071812 (t11_w7), Phi* 0.037086 (t01_w1), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [8 s]
+   r inf D 0: window +0.073774, equals the exact trace window as integers: True; pass True
+
+== tile wire N->S (harness), spacer start: 78 islands, inputs ['spec', 'src12N'], 18 cycles, dmin 1.000, C islands at start 1: 11
+   exact trace window +0.065816; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (72 measured, 72 structural)
+   shift invariance (r 3): source-free patches 60/78; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.059788 (t11_w6), margin +0.059788 (t11_w6), Phi* 0.037500 (t11_w5), max far 0.0076, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [8 s]
+   r  2.0 D 3: window +0.059788 (t11_w6), margin +0.059788 (t11_w6), Phi* 0.037500 (t11_w5), max far 0.0076, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [8 s]
+   r  3.0 D 0: window +0.059809 (t11_w9), margin +0.059809 (t11_w9), Phi* 0.033822 (t11_w9), max far 0.0039, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [8 s]
+   r  3.0 D 3: window +0.059809 (t11_w9), margin +0.059809 (t11_w9), Phi* 0.033822 (t11_w9), max far 0.0039, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [8 s]
+   r  6.0 D 0: window +0.063593 (t11_w9), margin +0.063593 (t11_w9), Phi* 0.033075 (t11_w9), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [9 s]
+   r  6.0 D 3: window +0.063593 (t11_w9), margin +0.063593 (t11_w9), Phi* 0.033075 (t11_w9), max far 0.0013, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [9 s]
+   r inf D 0: window +0.065816, equals the exact trace window as integers: True; pass True
+
+== tile turn W->N (harness), spacer start: 81 islands, inputs ['spec', 'src01W'], 19 cycles, dmin 1.000, C islands at start 1: 5
+   exact trace window +0.048182; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (75 measured, 75 structural)
+   shift invariance (r 3): source-free patches 63/81; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.041473 (t11_w14), margin +0.041473 (t11_w14), Phi* 0.027396 (t11_w14), max far 0.0105, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [8 s]
+   r  2.0 D 3: window +0.041473 (t11_w14), margin +0.041473 (t11_w14), Phi* 0.027396 (t11_w14), max far 0.0105, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [8 s]
+   r  3.0 D 0: window +0.042977 (t11_w7), margin +0.042977 (t11_w7), Phi* 0.025190 (t11_w7), max far 0.0049, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [8 s]
+   r  3.0 D 3: window +0.042977 (t11_w7), margin +0.042977 (t11_w7), Phi* 0.025190 (t11_w7), max far 0.0049, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [8 s]
+   r  6.0 D 0: window +0.045970 (t11_w14), margin +0.045970 (t11_w14), Phi* 0.024246 (t11_w14), max far 0.0016, max|B| 2, absolute patches 27, local L1 fails 0 [], pass True  [9 s]
+   r  6.0 D 3: window +0.045970 (t11_w14), margin +0.045970 (t11_w14), Phi* 0.024246 (t11_w14), max far 0.0016, max|B| 2, absolute patches 27, local L1 fails 0 [], pass True  [9 s]
+   r inf D 0: window +0.048182, equals the exact trace window as integers: True; pass True
+
+== tile turn W->S (harness), spacer start: 75 islands, inputs ['spec', 'src01W'], 17 cycles, dmin 1.000, C islands at start 1: 5
+   exact trace window +0.065933; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (69 measured, 69 structural)
+   shift invariance (r 3): source-free patches 57/75; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.059896 (t10_w0), margin +0.059896 (t10_w0), Phi* 0.037500 (t21_w8), max far 0.0104, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [6 s]
+   r  2.0 D 3: window +0.059896 (t10_w0), margin +0.059896 (t10_w0), Phi* 0.037500 (t21_w8), max far 0.0104, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [6 s]
+   r  3.0 D 0: window +0.059896 (t10_w0), margin +0.059896 (t10_w0), Phi* 0.033822 (t21_w6), max far 0.0045, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [6 s]
+   r  3.0 D 3: window +0.059896 (t10_w0), margin +0.059896 (t10_w0), Phi* 0.033822 (t21_w6), max far 0.0045, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [6 s]
+   r  6.0 D 0: window +0.063679 (t10_w0), margin +0.063679 (t10_w0), Phi* 0.033075 (t21_w6), max far 0.0015, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [7 s]
+   r  6.0 D 3: window +0.063679 (t10_w0), margin +0.063679 (t10_w0), Phi* 0.033075 (t21_w6), max far 0.0015, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [7 s]
+   r inf D 0: window +0.065933, equals the exact trace window as integers: True; pass True
+
+== tile turn S->E (harness), spacer start: 78 islands, inputs ['spec', 'src10S'], 18 cycles, dmin 1.000, C islands at start 1: 13
+   exact trace window +0.065972; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (72 measured, 72 structural)
+   shift invariance (r 3): source-free patches 60/78; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.056915 (t11_w3), margin +0.056915 (t11_w3), Phi* 0.037500 (t01_w8), max far 0.0104, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [8 s]
+   r  2.0 D 3: window +0.056915 (t11_w3), margin +0.056915 (t11_w3), Phi* 0.037500 (t01_w8), max far 0.0104, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [9 s]
+   r  3.0 D 0: window +0.059655 (t10_w12), margin +0.059655 (t10_w12), Phi* 0.033822 (t01_w6), max far 0.0045, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [9 s]
+   r  3.0 D 3: window +0.059655 (t10_w12), margin +0.059655 (t10_w12), Phi* 0.033822 (t01_w6), max far 0.0045, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [9 s]
+   r  6.0 D 0: window +0.063438 (t10_w12), margin +0.063438 (t10_w12), Phi* 0.033075 (t01_w6), max far 0.0016, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [9 s]
+   r  6.0 D 3: window +0.063438 (t10_w12), margin +0.063438 (t10_w12), Phi* 0.033075 (t01_w6), max far 0.0016, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [10 s]
+   r inf D 0: window +0.065972, equals the exact trace window as integers: True; pass True
+
+== tile delay W->E +1 macro (harness), spacer start: 81 islands, inputs ['spec', 'src01W'], 19 cycles, dmin 1.000, C islands at start 1: 1
+   exact trace window +0.064470; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (75 measured, 75 structural)
+   shift invariance (r 3): source-free patches 63/81; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.055773 (t11_w9), margin +0.055773 (t11_w9), Phi* 0.033750 (t11_w1), max far 0.0103, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [9 s]
+   r  2.0 D 3: window +0.055773 (t11_w9), margin +0.055773 (t11_w9), Phi* 0.033750 (t11_w1), max far 0.0103, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [9 s]
+   r  3.0 D 0: window +0.057369 (t11_w5), margin +0.057369 (t11_w5), Phi* 0.033099 (t11_w5), max far 0.0053, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [9 s]
+   r  3.0 D 3: window +0.057369 (t11_w5), margin +0.057369 (t11_w5), Phi* 0.033099 (t11_w5), max far 0.0053, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [9 s]
+   r  6.0 D 0: window +0.062534 (t11_w5), margin +0.062534 (t11_w5), Phi* 0.032630 (t11_w9), max far 0.0015, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [9 s]
+   r  6.0 D 3: window +0.062534 (t11_w5), margin +0.062534 (t11_w5), Phi* 0.032630 (t11_w9), max far 0.0015, max|B| 1, absolute patches 27, local L1 fails 0 [], pass True  [10 s]
+   r inf D 0: window +0.064470, equals the exact trace window as integers: True; pass True
+
+== tile fan-out W->E,N (harness), spacer start: 87 islands, inputs ['spec', 'src01W'], 19 cycles, dmin 1.000, C islands at start 1: 3
+   exact trace window +0.047757; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (83 measured, 83 structural)
+   shift invariance (r 3): source-free patches 75/87; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.040704 (t11_f6), margin +0.040704 (t11_f6), Phi* 0.027396 (t11_f6), max far 0.0148, max|B| 1, absolute patches 10, local L1 fails 0 [], pass True  [13 s]
+   r  2.0 D 3: window +0.040704 (t11_f6), margin +0.040704 (t11_f6), Phi* 0.027396 (t11_f6), max far 0.0148, max|B| 1, absolute patches 10, local L1 fails 0 [], pass True  [13 s]
+   r  3.0 D 0: window +0.043647 (t11_f6), margin +0.043647 (t11_f6), Phi* 0.025557 (t11_f6), max far 0.0071, max|B| 1, absolute patches 12, local L1 fails 0 [], pass True  [13 s]
+   r  3.0 D 3: window +0.043647 (t11_f6), margin +0.043647 (t11_f6), Phi* 0.025557 (t11_f6), max far 0.0071, max|B| 1, absolute patches 12, local L1 fails 0 [], pass True  [13 s]
+   r  6.0 D 0: window +0.045202 (t11_f6), margin +0.045202 (t11_f6), Phi* 0.024246 (t11_f6), max far 0.0019, max|B| 2, absolute patches 18, local L1 fails 0 [], pass True  [14 s]
+   r  6.0 D 3: window +0.045202 (t11_f6), margin +0.045202 (t11_f6), Phi* 0.024246 (t11_f6), max far 0.0019, max|B| 2, absolute patches 18, local L1 fails 0 [], pass True  [14 s]
+   r inf D 0: window +0.047757, equals the exact trace window as integers: True; pass True
+
+==   control: tile fan-out (harness), branch island f0 moved 0.62 towards w8: 87 islands, inputs ['spec', 'src01W'], 19 cycles, dmin 0.712, C islands at start 1: 3
+   exact trace window -0.003455; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (83 measured, 83 structural)
+   shift invariance (r 3): source-free patches 75/87; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.010509 (t11_f0), margin -0.010509 (t11_f0), Phi* 0.008821 (t11_f1), max far 0.0158, max|B| 1, absolute patches 10, local L1 fails 0 [], pass False  [8 s]
+   r  2.0 D 3: window -0.010509 (t11_f0), margin -0.010509 (t11_f0), Phi* 0.008821 (t11_f1), max far 0.0158, max|B| 1, absolute patches 10, local L1 fails 0 [], pass False  [9 s]
+   r  3.0 D 0: window -0.008703 (t11_f0), margin -0.008703 (t11_f0), Phi* 0.002769 (t11_f0), max far 0.0071, max|B| 1, absolute patches 12, local L1 fails 0 [], pass False  [9 s]
+   r  3.0 D 3: window -0.008703 (t11_f0), margin -0.008703 (t11_f0), Phi* 0.002769 (t11_f0), max far 0.0071, max|B| 1, absolute patches 12, local L1 fails 0 [], pass False  [9 s]
+   r  6.0 D 0: window -0.004607 (t11_f0), margin -0.004607 (t11_f0), Phi* -0.000744 (t11_f0), max far 0.0019, max|B| 2, absolute patches 18, local L1 fails 0 [], pass False  [9 s]
+   r  6.0 D 3: window -0.004607 (t11_f0), margin -0.004607 (t11_f0), Phi* -0.000744 (t11_f0), max far 0.0019, max|B| 2, absolute patches 18, local L1 fails 0 [], pass False  [9 s]
+   r inf D 0: window -0.003455, equals the exact trace window as integers: True; pass False
+
+== control: correlated example of certify_local (y = copy-chain of x next to g9): 25 islands, inputs ['x'], 8 cycles, dmin 0.950, C islands at start 1: 3
+   exact trace window +0.044377; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (21 measured, 21 structural)
+   shift invariance (r 3): source-free patches 13/25; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window -0.026919 (g9), margin -0.026919 (g9), Phi* -0.005441 (g9), max far 0.0122, max|B| 2, absolute patches 10, local L1 fails 0 [], pass False  [0 s]
+   r  2.0 D 3: window -0.026919 (g9), margin -0.026919 (g9), Phi* -0.005441 (g9), max far 0.0122, max|B| 2, absolute patches 10, local L1 fails 0 [], pass False  [1 s]
+   r  3.0 D 0: window -0.023977 (g9), margin -0.023977 (g9), Phi* -0.008893 (g9), max far 0.0056, max|B| 2, absolute patches 12, local L1 fails 0 [], pass False  [1 s]
+   r  3.0 D 3: window -0.023977 (g9), margin -0.023977 (g9), Phi* -0.008893 (g9), max far 0.0056, max|B| 2, absolute patches 12, local L1 fails 0 [], pass False  [1 s]
+   r  6.0 D 0: window -0.020185 (g9), margin -0.020185 (g9), Phi* -0.009594 (g9), max far 0.0009, max|B| 2, absolute patches 18, local L1 fails 0 [], pass False  [1 s]
+   r  6.0 D 3: window -0.020185 (g9), margin -0.020185 (g9), Phi* -0.009594 (g9), max far 0.0009, max|B| 2, absolute patches 18, local L1 fails 0 [], pass False  [1 s]
+   r inf D 0: window +0.044377, equals the exact trace window as integers: True; pass True
+
+== 3 x 3 tile composition (snapped), spacer start: 151 islands, inputs ['a', 'b', 'c'], 24 cycles, dmin 1.000, C islands at start 1: 3
+   exact trace window +0.047119; evaluate steps starting at +1: 0; L1 on global traces: none
+   structural sigma: inconsistent C starts none; disagreements with the measured spacer none (145 measured, 145 structural)
+   shift invariance (r 3): source-free patches 133/151; configs(D=0) subset of configs(D=3): True (strictly larger at D=3 for 0); configs(D=3) == configs(D=6): True
+   r  2.0 D 0: window +0.039201 (t11_f6), margin +0.039201 (t11_f6), Phi* 0.027396 (t11_f6), max far 0.0151, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [43 s]
+   r  2.0 D 3: window +0.039201 (t11_f6), margin +0.039201 (t11_f6), Phi* 0.027396 (t11_f6), max far 0.0151, max|B| 1, absolute patches 15, local L1 fails 0 [], pass True  [44 s]
+   r  3.0 D 0: window +0.042143 (t11_f6), margin +0.042143 (t11_f6), Phi* 0.025557 (t11_f6), max far 0.0075, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [44 s]
+   r  3.0 D 3: window +0.042143 (t11_f6), margin +0.042143 (t11_f6), Phi* 0.025557 (t11_f6), max far 0.0075, max|B| 1, absolute patches 18, local L1 fails 0 [], pass True  [44 s]
+   r  6.0 D 0: window +0.043698 (t11_f6), margin +0.043698 (t11_f6), Phi* 0.024246 (t11_f6), max far 0.0028, max|B| 2, absolute patches 27, local L1 fails 0 [], pass True  [45 s]
+   r  6.0 D 3: window +0.043698 (t11_f6), margin +0.043698 (t11_f6), Phi* 0.024246 (t11_f6), max far 0.0028, max|B| 2, absolute patches 27, local L1 fails 0 [], pass True  [46 s]
+
+== placement invariance
+   tile fan-out W->E,N (harness), spacer start translated by (3 S, -2 S): max |near bound difference| 2.00e-15, max |far sum difference| 1.19e-17 (rounding of the translated binary64 coordinates)
+   tile fan-out W->E,N (harness), spacer start translated by (-5 S, 7 S): max |near bound difference| 3.55e-15, max |far sum difference| 1.72e-17 (rounding of the translated binary64 coordinates)
+   3 x 3 composition vs harnesses (r 3, D 3): {'congruent': 106, 'equal': 106, 'unequal': 0, 'other': 27, 'absolute': 15}
+   islands whose patch differs from the harness (junctions, other neighbours) are certified directly; smallest near window among them +0.065438 (t12_w3)
+
+summary (exact, shown as floats; local windows with each island's own far sum; D 3 = tile-relative)
+
+| design | islands | trace window | local r=2 | local r=3 | local r=6 | Phi* (r=3) | max far (r=3) | shift inv. | pass (r=3) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| inverter NAND(g, 1), g = NAND(a, b) | 38 | +0.039162 | +0.032766 | +0.034319 | +0.036955 | 0.021880 | 0.0075 | yes | yes (inv) |
+| control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1) | 27 | -0.006331 | -0.015675 | -0.009217 | -0.006978 | -0.000938 | 0.0048 | yes | no (wgi_8) |
+| control: constant chain with slot spacer 1 (same geometry) | 38 | +0.039162 | -0.016294 | -0.009836 | -0.006345 | -0.000000 | 0.0075 | yes | no (wgi_8) |
+| full NAND (inverter on the late path) | 69 | +0.034829 | +0.021089 | +0.024366 | +0.031664 | 0.020547 | 0.0125 | yes | yes (v) |
+| control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1) | 61 | -0.012056 | -0.020644 | -0.014186 | -0.007901 | -0.000938 | 0.0122 | yes | no (wvi_5) |
+| control: constant chain with slot spacer 1 (same geometry) | 69 | -0.006302 | -0.029029 | -0.022686 | -0.014025 | -0.003539 | 0.0125 | yes | no (wux_13) |
+| 4-NAND XOR with shared n (inverter) | 90 | +0.017678 | +0.007303 | +0.007303 | +0.013044 | 0.009937 | 0.0142 | yes | yes (n) |
+| control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1) | 74 | -0.010098 | -0.024078 | -0.020562 | -0.011010 | -0.002776 | 0.0139 | yes | no (wqi_6) |
+| control: constant chain with slot spacer 1 (same geometry) | 90 | -0.009712 | -0.025005 | -0.021489 | -0.012832 | -0.001839 | 0.0142 | yes | no (wqi_6) |
+| fan-out + crossing (fanout2 fix 2, not an (R) layout), spacer-fixpoint start | 89 | +0.014816 | -0.004141 | +0.005699 | +0.010861 | 0.008967 | 0.0147 | yes | no (Xu3) |
+| control: crossing island Xv2 moved by 0.2 | 89 | -0.025784 | -0.142036 | -0.126655 | -0.121188 | -0.056116 | 0.0147 | yes | no (Xv2) |
+| tile wire W->E (harness), spacer start | 78 | +0.073791 | +0.066633 | +0.067369 | +0.071832 | 0.037132 | 0.0041 | yes | yes (t11_w7) |
+| tile wire S->N (harness), spacer start | 78 | +0.065816 | +0.059796 | +0.059807 | +0.063590 | 0.033822 | 0.0039 | yes | yes (t11_w9) |
+| label control: tile wire S->N (harness), all-zero start (labels unsound, physics fine) | 78 | +0.065752 | +0.057716 | +0.059796 | +0.063580 | 0.033822 | 0.0039 | NO | no (t11_w6) |
+| tile wire E->W (harness), spacer start | 78 | +0.073774 | +0.066613 | +0.067348 | +0.071812 | 0.037132 | 0.0041 | yes | yes (t11_w7) |
+| tile wire N->S (harness), spacer start | 78 | +0.065816 | +0.059788 | +0.059809 | +0.063593 | 0.033822 | 0.0039 | yes | yes (t11_w9) |
+| tile turn W->N (harness), spacer start | 81 | +0.048182 | +0.041473 | +0.042977 | +0.045970 | 0.025190 | 0.0049 | yes | yes (t11_w7) |
+| tile turn W->S (harness), spacer start | 75 | +0.065933 | +0.059896 | +0.059896 | +0.063679 | 0.033822 | 0.0045 | yes | yes (t10_w0) |
+| tile turn S->E (harness), spacer start | 78 | +0.065972 | +0.056915 | +0.059655 | +0.063438 | 0.033822 | 0.0045 | yes | yes (t10_w12) |
+| tile delay W->E +1 macro (harness), spacer start | 81 | +0.064470 | +0.055773 | +0.057369 | +0.062534 | 0.033099 | 0.0053 | yes | yes (t11_w5) |
+| tile fan-out W->E,N (harness), spacer start | 87 | +0.047757 | +0.040704 | +0.043647 | +0.045202 | 0.025557 | 0.0071 | yes | yes (t11_f6) |
+| control: tile fan-out (harness), branch island f0 moved 0.62 towards w8 | 87 | -0.003455 | -0.010509 | -0.008703 | -0.004607 | 0.002769 | 0.0071 | yes | no (t11_f0) |
+| control: correlated example of certify_local (y = copy-chain of x next to g9) | 25 | +0.044377 | -0.026919 | -0.023977 | -0.020185 | -0.008893 | 0.0056 | yes | no (g9) |
+| 3 x 3 tile composition (snapped), spacer start | 151 | +0.047119 | +0.039201 | +0.042143 | +0.043698 | 0.025557 | 0.0075 | yes | yes (t11_f6) |
+
+label controls (unsound labels on a physically working layout; should fail check 1): [('label control: tile wire S->N (harness), all-zero start (labels unsound, physics fine)', 'fail')]
+layouts not built under (R): [('fan-out + crossing (fanout2 fix 2, not an (R) layout), spacer-fixpoint start', 'fail')]
+controls that pass at r 3 (should be none): none
+rule designs that fail at r 3: none
+[total 688 s]
