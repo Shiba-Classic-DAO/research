@@ -6,7 +6,8 @@ and re-checked in exact rational arithmetic (NOT chain, NAND, NOR, NAND with com
 native wire crossing, a readable XOR and a readable two-level NAND tree, a delay schedule with a
 proof sketch that keeps the timing rule at any depth (tested to depth 4), a strict certifier that
 closes three logic gaps of the first one, and a proved far-field bound for wires at a pitch of
-about 8 to 12 lattice units (assumptions on window depth and routing not yet met by a layout).
+about 8 to 12 lattice units (assumptions on window depth and routing not yet met by a layout),
+and a circuit with internal fan-out whose two wires cross in the native crossing (+0.0105).
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -279,9 +280,9 @@ demanded even parity; `compose_buffer.chain_in` fixes it.
 The window does not shrink with the length of the chain. The certificate can fail: at α = 0.05
 it reports negative slack for the NOR design and the simulation then gives wrong outputs.
 
-### Fourth round (8 December 2026): strict certifier, wire-pitch lemma, delay schedule
+### Fourth round (8 December 2026): strict certifier, wire-pitch lemma, delay schedule, fan-out
 
-Three parallel strands, each re-run by the main loop with identical output (apart from timings).
+Four parallel strands, each re-run by the main loop with identical output (apart from timings).
 
 **Strict certifier** (`certify_strict.md`, `certify_strict.py`, output `certify-strict-2026-12-08.txt`).
 It closes the three logic gaps of `certify()`. (1) Every bound of a constant island is now
@@ -327,6 +328,30 @@ input, argued but not built; fan-out, reconvergence and the crossing are not yet
 layout; the start state is part of the design (an arbitrary start is not covered); the flatspin
 column checks only the final state.
 
+**Fan-out and the crossing inside a circuit** (`compose_fanout.md`/`.py`, `compose_fanout2.md`/`.py`,
+outputs `compose-fanout-2026-12-08.txt`, `compose-fanout2-2026-12-08.txt`, pictures `fanout-xor.png`,
+`fanout2-xor.png`). n = NAND(a,b) in class B fans out through two readers to p = NAND(a',n) and
+q = NAND(b',n) in class C; the wires of p and q cross once in `crossover.BEST` and both outputs are
+read out. The crossing's ports are off-lattice and are joined to lattice wires by one free adapter
+island each. With the clearance rule of 1.7, no variant certifies: the literal input next to a
+gate's reader ties with it (0.0375 against 0.0375) and the far field makes the window negative
+(−0.011). The crossing islands stay positive in every layout. Waiving the clearance for exactly
+two pairs (the strong 0.0525 hop into the literal, its source 1.414 from the reader) certifies:
+
+| design | islands | float window | wrong own / flatspin | exact window | max η | race falls |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| fan-out + crossing, read out (strong literal hop at 1.414) | 89 | +0.0105 | 0/4, 0/4 | +0.010495 | 0.00433 | 0 |
+| control: one crossing island moved by 0.2 | 89 | −0.1247 | 4/4, 3/4 | | | 0 |
+| reader at the n input instead of the literal | no layout | | | | | |
+| 4-NAND XOR (x = NAND(p,q) after the crossing) | no layout passes (E) | | | | | |
+
+The 4-NAND XOR with a shared n cannot be scheduled by rule (R) as it stands: of all 256 choices
+of literal signs and wire parities only the all-even one computes XOR, and (R) forces an odd late
+input at x. It needs the inverter NAND(g, 1) with a delayed constant input, which is not built.
+Limits: two free adapter islands with non-standard couplings, the clearance waived for two
+pairs, four inputs from one start state, searches capped in time (their candidate counts vary
+between runs; the certified layout and its numbers were reproduced exactly).
+
 ## Open steps
 
 1. **Rigorous local certificate** in the memoryless form above (enumerate predecessor-class
@@ -338,9 +363,11 @@ column checks only the final state.
    overlapping certified windows in which every island sits deep enough (n0 ≈ 8 to 12), and a
    router that keeps the pitch and the measured κ, κ₀ and b.
 3. **Composition**: rule (R) (fourth round) keeps the race rule (E) at any depth, with a proof
-   sketch and tests to depth 4. Missing: a full NAND under (R) (inverter with a late constant-1
-   input), fan-out and the crossing inside a scheduled layout, a start from an arbitrary state,
-   and (E) in the memoryless tile certificate of step 1.
+   sketch and tests to depth 4; fan-out and the crossing work together in one circuit (fourth
+   round). Missing: the inverter NAND(g, 1) with a late constant-1 input (needed for a full NAND
+   under (R) and for the 4-NAND XOR with shared n), a standard adapter onto the crossing's
+   off-lattice ports, a start from an arbitrary state, and (E) in the memoryless tile
+   certificate of step 1.
 4. **Write-up** of the reduction (layout, class alignment by wire length mod 3, induction).
 5. **Lean**: the certificate is finite rational interval arithmetic. Lean can check it, and the
    induction can be formalised; then nobody has to trust the Python.

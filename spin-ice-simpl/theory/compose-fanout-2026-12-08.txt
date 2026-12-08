@@ -1,0 +1,222 @@
+compose_fanout.py: fan-out and the native crossing (crossover.py BEST, 20 islands without its
+sources) in one composed circuit; alpha 0.03, E 1.0, R 1.4
+search parameters: {'side_p': -1, 'p_target': (-5.0, 0.0), 'q_target': (5.0, 0.0), 'L_n': 3, 'kmax_w': 5, 'max_pairs': 12, 'max_cert': 4, 'max_seconds': 1500}
+
+######## design 1: n = NAND(a,b) fans out to p = NAND(a',n) and q = NAND(b',n) (p, q in class C); the
+######## wires of p and q cross in the native crossing; both crossing outputs are read out
+== design 1, strict: literal hop into the slot next to the reader must be strong (rule_ok strong)
+  search statistics: {'pq': 12, 'chains': 0, 't_ok': 0, 'pmeet': 0, 'p_ok': 0, 'qmeet': 0, 'q_ok': 0, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 0, 'why_end_gadget': 0, 'why_adapter': 0}
+== design 1, strict: no layout (no p/q pair admits a strong literal chain: 'chains' = 0 above)
+== geometry of a strong literal hop (gate at the origin; slot = input site, reader = (G) reader)
+   gate C: slot next to the copy reader at [0.5, 0.866]; strong hop into it = copy +1.75 alpha; its source lies 1.414 / 1.414 from the reader and 0.518 / 1.932 from the gate (two flips; clearance 1.7)
+   gate C: slot next to the copy reader at [-0.5, -0.866]; strong hop into it = copy +1.75 alpha; its source lies 1.414 / 1.414 from the reader and 1.932 / 0.518 from the gate (two flips; clearance 1.7)
+   gate B: slot next to the NOT reader at [1.0, 0.0]; strong hop into it = NOT -1.75 alpha; its source lies 1.414 / 1.414 from the reader and 0.518 / 1.932 from the gate (two flips; clearance 1.7)
+   gate B: slot next to the NOT reader at [-1.0, 0.0]; strong hop into it = NOT -1.75 alpha; its source lies 1.414 / 1.414 from the reader and 1.932 / 0.518 from the gate (two flips; clearance 1.7)
+
+== design 1, relaxed: literal chains as compose_buffer.chain_in finds them, filter rule (E) only
+   t [5.36, -9.23]: wires with adapter p 3, q 1; {'pq': 11, 'chains': 9, 't_ok': 9, 'pmeet': 275, 'p_ok': 6, 'qmeet': 10, 'q_ok': 3, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 228, 'why_end_gadget': 5, 'why_adapter': 43}
+  candidate 1: 104 islands, float window -0.0116, idle +0.0491; tightest [('qin', -0.0116), ('pin', -0.0013), ('Xu3', 0.0106)]
+  candidate 2: 104 islands, float window -0.0114, idle +0.0493; tightest [('qin', -0.0114), ('pin', -0.0013), ('Xu3', 0.0114)]
+  candidate 3: 104 islands, float window -0.0121, idle +0.0480; tightest [('qin', -0.0121), ('pin', -0.0038), ('Xu3', 0.0089)]
+  search statistics: {'pq': 12, 'chains': 10, 't_ok': 10, 'pmeet': 278, 'p_ok': 6, 'qmeet': 11, 'q_ok': 3, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 231, 'why_end_gadget': 5, 'why_adapter': 44}
+== design 1, relaxed (time so far 80 s)
+  islands 104, inputs ['a', 'b'], cycles 19, longest path 49 hops, steady in the last cycle: True; dmin 0.800
+  translation of the crossing t = [5.359, -9.232]; wires after the crossing: u 6, v 6, x->o 0; audit: min foreign distance 1.732 ('p', 'wnp_4'), min self 1.732
+  fan-out: islands reading n: ['wnp_0', 'wnq_0']; readers per gate: {'n': ['wnp_0', 'wnq_0'], 'p': ['wpu_0'], 'q': ['wqv_0']}
+  crossings between the polylines p->wuo_5 (through u) and q->wvo_5 (through v): 1
+  adapter p wire -> u port: lattice end [3.83, -4.098] -> free island [4.882, -4.085] -> [5.974, -4.392]; hops 1.052 and 1.134, couplings -1.073 and -1.074 alpha (standard hops: copy +1.25 / +1.75, NOT -1.25 / -1.75)
+  adapter q wire -> v port: lattice end [10.83, -7.098] -> free island [10.968, -8.244] -> [10.707, -9.19]; hops 1.154 and 0.982, couplings +1.110 and +1.120 alpha (standard hops: copy +1.25 / +1.75, NOT -1.25 / -1.75)
+  rule (G): gate classes n B, p C, q C; hostile reader pairs (allowed only next to a strong true input, compose_buffer.rule_ok strong): [('pin', 'wpu_0'), ('qin', 'wqv_0')] (of 4); rule_ok strong: False
+    gate n (B): reader wnp_0 next to ni0 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+    gate n (B): reader wnq_0 next to ni1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+    gate p (C): reader wpu_0 next to pin (true input J -0.0375), J -0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]
+    gate q (C): reader wqv_0 next to qin (true input J -0.0375), J -0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]
+  race events (E) (falls against the reader, other evaluations against it): {('n', 'ni0', 'wnp_0'): (0, 0), ('n', 'ni1', 'wnq_0'): (0, 0), ('p', 'pin', 'wpu_0'): (0, 4), ('q', 'qin', 'wqv_0'): (0, 4)}
+    n       (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111111 | 0111111111111 | 0111111111111 | 0100000000000
+    p       (C) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111111 | 0111111111111 | 0100000000000 | 0100111111111
+    q       (C) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111111 | 0110000000000 | 0111111111111 | 0110011111111
+    Xuout2  (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0000001001011 | 0000001001011 | 0000001001010 | 0000001001010
+    Xvout2  (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111001110100 | 0111001110100 | 0111001110100 | 0111001110100
+    wuo_5   (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0100000010010 | 0100000010010 | 0100000010010 | 0100000010010
+    wvo_5   (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0001110011101 | 0001110011101 | 0001110011101 | 0001110011101
+  ideal output wuo_5 over (a,b) = 00, 01, 10, 11: [1, 1, 0, 1] -> wuo_5 = p = NAND(a, n)
+  ideal output wvo_5 over (a,b) = 00, 01, 10, 11: [0, 1, 0, 0] -> wvo_5 = NOT(q = NAND(b, n))
+  design 1 relaxed (weak literals): float window -0.0114, idle +0.0493, reset +0.2302, frozen +48.550, hold +1.8393 | wrong own 4/4, flatspin 1/4
+  tightest islands: [('qin', -0.0114), ('pin', -0.0013), ('Xu3', 0.0114), ('Xv3', 0.0133), ('n', 0.0141), ('Xu4', 0.0207)]
+  per crossing core / lead island: own J | harmful |J| inside gadget | outside (top 3: name class dist J) | window | idle slack | standalone window, idle
+    Xuin0    B own -0.0375 | in 0.0063 | out 0.0103 (qin_1 A 2.94 +0.0019, qin B 3.32 +0.0016, wpu_16 B 2.89 -0.0012) | +0.0540 | +0.2143 | +0.0722, +0.2201
+    Xuin1    C own +0.0525 | in 0.0068 | out 0.0093 (wpu_17 C 2.69 +0.0030, wnq_8 B 3.91 +0.0009, qin B 4.22 +0.0005) | +0.0858 | +0.1588 | +0.1048, +0.1624
+    Xu0      A own +0.0375 | in 0.0123 | out 0.0067 (wpu_18 A 2.73 -0.0015, wpu_17 C 3.23 -0.0004, wpu_14 C 4.92 -0.0004) | +0.0475 | +0.3247 | +0.0704, +0.3352
+    Xu1      B own +0.0462 | in 0.0298 | out 0.0045 (wpu_15 A 3.99 -0.0006, Sqin B 5.21 +0.0003, wnq_8 B 5.54 +0.0003) | +0.0367 | +0.0493 | +0.0432, +0.0661
+    Xu2      C own +0.0781 | in 0.0661 | out 0.0039 (wpu_17 C 4.64 +0.0005, wpu_16 B 4.86 +0.0004, wpu_14 C 5.67 +0.0003) | +0.0309 | +0.1140 | +0.0368, +0.1101
+    Xu3      A own +0.0171 | in 0.0131 | out 0.0035 (wvo_1 A 4.94 +0.0004, wqv_18 A 5.46 +0.0004, wuo_0 C 4.82 +0.0003) | +0.0114 | +0.3071 | +0.0226, +0.3126
+    Xu4      B own +0.0219 | in 0.0126 | out 0.0035 (wvo_1 A 4.02 +0.0006, wuo_2 B 5.28 +0.0004, wvo_4 A 6.02 +0.0002) | +0.0207 | +0.1526 | +0.0330, +0.1585
+    Xuout0   C own +0.0525 | in 0.0083 | out 0.0036 (wuo_2 B 4.32 +0.0005, wvo_0 C 3.81 +0.0005, wuo_0 C 2.73 -0.0004) | +0.0916 | +0.1532 | +0.0972, +0.1554
+    Xuout1   A own +0.0375 | in 0.0031 | out 0.0115 (wuo_0 C 1.73 +0.0072, wvo_0 C 3.82 -0.0009, wvo_1 A 3.81 +0.0008) | +0.0524 | +0.3277 | +0.0711, +0.3368
+    Xuout2   B own +0.0525 | in 0.0060 | out 0.0060 (wuo_2 B 2.73 +0.0018, wuo_1 A 1.93 +0.0010, wvo_1 A 3.31 -0.0007) | +0.0867 | +0.1277 | +0.0955, +0.2448
+    Xvin0    B own +0.0525 | in 0.0030 | out 0.0053 (wqv_16 B 2.77 +0.0027, wqv_15 A 3.61 +0.0007, wqv_13 B 5.49 +0.0004) | +0.0933 | +0.3112 | +0.1028, +0.4278
+    Xvin1    C own -0.0375 | in 0.0076 | out 0.0047 (wqv_17 C 2.57 -0.0017, wqv_16 B 3.27 +0.0005, Sqin B 5.00 +0.0004) | +0.0577 | +0.2560 | +0.0745, +0.2526
+    Xv0      A own -0.0525 | in 0.0111 | out 0.0056 (wqv_18 A 2.73 +0.0029, wqv_15 A 4.54 +0.0003, qin_0 C 5.66 +0.0002) | +0.0839 | +0.2323 | +0.1009, +0.2418
+    Xv1      B own +0.0315 | in 0.0193 | out 0.0041 (wqv_18 A 3.84 +0.0006, wqv_16 B 4.62 +0.0004, Sqin B 5.41 +0.0004) | +0.0274 | +0.4069 | +0.0339, +0.4093
+    Xv2      C own -0.0729 | in 0.0625 | out 0.0031 (wpu_17 C 5.56 +0.0003, wpu_16 B 5.87 +0.0002, wpu_14 C 6.72 +0.0002) | +0.0227 | +0.2641 | +0.0329, +0.2616
+    Xv3      A own -0.0149 | in 0.0098 | out 0.0038 (wvo_1 A 4.70 +0.0004, wqv_18 A 6.03 +0.0003, wpu_11 C 6.06 -0.0002) | +0.0133 | +0.2766 | +0.0214, +0.2798
+    Xv4      B own +0.0518 | in 0.0123 | out 0.0048 (wvo_1 A 3.73 +0.0010, wvo_2 B 4.73 +0.0004, wpu_16 B 5.17 +0.0003) | +0.0803 | +0.3209 | +0.0869, +0.3258
+    Xvout0   C own -0.0375 | in 0.0128 | out 0.0079 (wvo_0 C 2.00 -0.0037, wpu_11 C 4.86 +0.0005, wuo_0 C 4.88 +0.0004) | +0.0428 | +0.2459 | +0.0678, +0.2465
+    Xvout1   A own -0.0525 | in 0.0069 | out 0.0124 (wvo_0 C 1.73 +0.0072, wpu_9 A 3.52 +0.0008, wpu_8 C 4.52 -0.0006) | +0.0793 | +0.2338 | +0.1028, +0.2427
+    Xvout2   B own +0.0525 | in 0.0032 | out 0.0087 (wvo_2 B 2.73 +0.0029, wpu_9 A 3.15 -0.0011, wvo_1 A 1.93 +0.0010) | +0.0899 | +0.1456 | +0.1039, +0.2613
+  ExactCert [dyadic]: J max |exact - float| 4.2e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) -0.011367 at qin; all conditions > 0 at eta = 0: False; max eta None, re-verified exactly: False, fails at eta + 2 units: None
+  exact slacks per kind: frozen +48.5502 (Sqin), hc>0 +0.9100 (-), hold +1.8388 (Xu1), idle +0.0488 (Xu1), off -0.0057 (qin), on -0.0057 (qin), reset +0.2306 (qin_0)
+
+== design 1, literals frozen at the gate: pin, qin are frozen copies of a, b placed at the slot (no chain)
+   t [-0.37, 8.7]: wires with adapter p 1, q 3; {'pq': 2, 'chains': 2, 't_ok': 47, 'pmeet': 7093, 'p_ok': 2, 'qmeet': 914, 'q_ok': 101, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 7477, 'why_end_gadget': 121, 'why_adapter': 306}
+   t [-0.37, 9.2]: wires with adapter p 1, q 3; {'pq': 2, 'chains': 2, 't_ok': 48, 'pmeet': 7227, 'p_ok': 3, 'qmeet': 953, 'q_ok': 104, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 7640, 'why_end_gadget': 122, 'why_adapter': 311}
+   t [0.13, 9.2]: wires with adapter p 1, q 2; {'pq': 2, 'chains': 2, 't_ok': 50, 'pmeet': 7587, 'p_ok': 4, 'qmeet': 1079, 'q_ok': 109, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 8072, 'why_end_gadget': 133, 'why_adapter': 348}
+   t [-0.37, 9.7]: wires with adapter p 2, q 3; {'pq': 2, 'chains': 2, 't_ok': 125, 'pmeet': 23705, 'p_ok': 6, 'qmeet': 3316, 'q_ok': 329, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 25115, 'why_end_gadget': 422, 'why_adapter': 1149}
+   t [1.13, 10.2]: wires with adapter p 1, q 3; {'pq': 2, 'chains': 2, 't_ok': 135, 'pmeet': 24753, 'p_ok': 7, 'qmeet': 3772, 'q_ok': 359, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 26460, 'why_end_gadget': 477, 'why_adapter': 1222}
+   t [1.63, 9.7]: wires with adapter p 1, q 3; {'pq': 2, 'chains': 2, 't_ok': 136, 'pmeet': 24793, 'p_ok': 8, 'qmeet': 3798, 'q_ok': 362, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 26517, 'why_end_gadget': 478, 'why_adapter': 1226}
+   t [-13.37, 5.2]: wires with adapter p 3, q 1; {'pq': 2, 'chains': 2, 't_ok': 140, 'pmeet': 25166, 'p_ok': 17, 'qmeet': 3810, 'q_ok': 366, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 26841, 'why_end_gadget': 496, 'why_adapter': 1256}
+   t [-13.37, 5.7]: wires with adapter p 3, q 1; {'pq': 2, 'chains': 2, 't_ok': 141, 'pmeet': 25520, 'p_ok': 20, 'qmeet': 3811, 'q_ok': 367, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 27144, 'why_end_gadget': 519, 'why_adapter': 1281}
+   t [-12.87, 5.2]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 142, 'pmeet': 25806, 'p_ok': 23, 'qmeet': 3814, 'q_ok': 370, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 27377, 'why_end_gadget': 546, 'why_adapter': 1304}
+   t [-12.87, 5.7]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 143, 'pmeet': 26099, 'p_ok': 26, 'qmeet': 3821, 'q_ok': 373, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 27640, 'why_end_gadget': 560, 'why_adapter': 1321}
+   t [-12.87, 6.2]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 144, 'pmeet': 26331, 'p_ok': 29, 'qmeet': 3826, 'q_ok': 376, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 27850, 'why_end_gadget': 570, 'why_adapter': 1332}
+   t [-12.37, 5.2]: wires with adapter p 3, q 2; {'pq': 2, 'chains': 2, 't_ok': 145, 'pmeet': 26570, 'p_ok': 32, 'qmeet': 3840, 'q_ok': 378, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 28060, 'why_end_gadget': 584, 'why_adapter': 1356}
+   t [-12.37, 6.2]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 147, 'pmeet': 26929, 'p_ok': 38, 'qmeet': 3859, 'q_ok': 381, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 28400, 'why_end_gadget': 592, 'why_adapter': 1377}
+   t [-12.37, 6.7]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 148, 'pmeet': 27275, 'p_ok': 41, 'qmeet': 3864, 'q_ok': 384, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 28734, 'why_end_gadget': 595, 'why_adapter': 1385}
+   t [-11.87, 5.7]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 149, 'pmeet': 27478, 'p_ok': 44, 'qmeet': 3870, 'q_ok': 387, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 28928, 'why_end_gadget': 598, 'why_adapter': 1391}
+   t [-11.87, 6.2]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 150, 'pmeet': 27713, 'p_ok': 47, 'qmeet': 3875, 'q_ok': 390, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 29149, 'why_end_gadget': 601, 'why_adapter': 1401}
+   t [-11.87, 6.7]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 151, 'pmeet': 28000, 'p_ok': 50, 'qmeet': 3884, 'q_ok': 393, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 29427, 'why_end_gadget': 602, 'why_adapter': 1412}
+   t [-11.87, 7.2]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 152, 'pmeet': 28291, 'p_ok': 53, 'qmeet': 3891, 'q_ok': 396, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 29681, 'why_end_gadget': 609, 'why_adapter': 1443}
+   t [-11.37, 6.2]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 154, 'pmeet': 28665, 'p_ok': 56, 'qmeet': 3907, 'q_ok': 402, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 30047, 'why_end_gadget': 615, 'why_adapter': 1452}
+   t [-11.37, 6.7]: wires with adapter p 3, q 2; {'pq': 2, 'chains': 2, 't_ok': 155, 'pmeet': 28833, 'p_ok': 59, 'qmeet': 3928, 'q_ok': 404, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 30207, 'why_end_gadget': 619, 'why_adapter': 1472}
+   t [-11.37, 7.7]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 157, 'pmeet': 29403, 'p_ok': 62, 'qmeet': 3952, 'q_ok': 410, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 30762, 'why_end_gadget': 620, 'why_adapter': 1501}
+   t [-10.87, 7.2]: wires with adapter p 2, q 3; {'pq': 2, 'chains': 2, 't_ok': 159, 'pmeet': 29997, 'p_ok': 64, 'qmeet': 3976, 'q_ok': 416, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 31335, 'why_end_gadget': 628, 'why_adapter': 1530}
+   t [2.13, 10.2]: wires with adapter p 1, q 3; {'pq': 2, 'chains': 2, 't_ok': 233, 'pmeet': 42250, 'p_ok': 65, 'qmeet': 6077, 'q_ok': 634, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 44282, 'why_end_gadget': 987, 'why_adapter': 2359}
+  candidate 1: 92 islands, float window -0.0246, idle +0.0559; tightest [('wqv_0', -0.0246), ('wpu_0', -0.0133), ('Xv3', 0.0144)]
+  candidate 2: 92 islands, float window -0.0231, idle +0.0563; tightest [('wqv_0', -0.0231), ('wpu_0', -0.0133), ('n', 0.0143)]
+  candidate 3: 95 islands, float window -0.0232, idle +0.0497; tightest [('wqv_0', -0.0232), ('wpu_0', -0.0144), ('Xu3', 0.0137)]
+   t [5.13, 9.2]: wires with adapter p 1, q 3; {'pq': 2, 'chains': 2, 't_ok': 253, 'pmeet': 42899, 'p_ok': 66, 'qmeet': 7254, 'q_ok': 690, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 45781, 'why_end_gadget': 1097, 'why_adapter': 2519}
+   t [6.13, 8.2]: wires with adapter p 2, q 3; {'pq': 2, 'chains': 2, 't_ok': 259, 'pmeet': 42969, 'p_ok': 68, 'qmeet': 7714, 'q_ok': 705, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 46225, 'why_end_gadget': 1128, 'why_adapter': 2557}
+   t [-13.37, 6.2]: wires with adapter p 3, q 1; {'pq': 2, 'chains': 2, 't_ok': 267, 'pmeet': 43487, 'p_ok': 74, 'qmeet': 8142, 'q_ok': 715, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 47096, 'why_end_gadget': 1143, 'why_adapter': 2601}
+   t [-12.87, 7.2]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 272, 'pmeet': 44684, 'p_ok': 84, 'qmeet': 8162, 'q_ok': 718, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 48172, 'why_end_gadget': 1173, 'why_adapter': 2699}
+   t [-12.87, 8.7]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 275, 'pmeet': 45548, 'p_ok': 87, 'qmeet': 8174, 'q_ok': 727, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 48947, 'why_end_gadget': 1201, 'why_adapter': 2760}
+   t [-12.37, 7.2]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 277, 'pmeet': 46019, 'p_ok': 90, 'qmeet': 8183, 'q_ok': 730, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 49381, 'why_end_gadget': 1229, 'why_adapter': 2772}
+   t [-12.37, 8.2]: wires with adapter p 3, q 1; {'pq': 2, 'chains': 2, 't_ok': 279, 'pmeet': 46509, 'p_ok': 95, 'qmeet': 8214, 'q_ok': 731, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 49839, 'why_end_gadget': 1240, 'why_adapter': 2818}
+   t [-11.87, 7.7]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 285, 'pmeet': 47687, 'p_ok': 98, 'qmeet': 8247, 'q_ok': 738, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 50966, 'why_end_gadget': 1270, 'why_adapter': 2862}
+   t [-11.87, 9.7]: wires with adapter p 1, q 3; {'pq': 2, 'chains': 2, 't_ok': 289, 'pmeet': 48664, 'p_ok': 99, 'qmeet': 8277, 'q_ok': 750, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 51879, 'why_end_gadget': 1295, 'why_adapter': 2918}
+   t [-11.37, 8.2]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 292, 'pmeet': 49274, 'p_ok': 102, 'qmeet': 8305, 'q_ok': 754, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 52465, 'why_end_gadget': 1313, 'why_adapter': 2945}
+   t [-11.37, 8.7]: wires with adapter p 3, q 3; {'pq': 2, 'chains': 2, 't_ok': 293, 'pmeet': 49562, 'p_ok': 105, 'qmeet': 8317, 'q_ok': 757, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 52736, 'why_end_gadget': 1327, 'why_adapter': 2954}
+   t [-11.37, 9.2]: wires with adapter p 1, q 3; {'pq': 2, 'chains': 2, 't_ok': 294, 'pmeet': 49783, 'p_ok': 106, 'qmeet': 8327, 'q_ok': 760, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 52945, 'why_end_gadget': 1334, 'why_adapter': 2965}
+   t [-10.37, 9.2]: wires with adapter p 1, q 3; {'pq': 2, 'chains': 2, 't_ok': 304, 'pmeet': 51972, 'p_ok': 107, 'qmeet': 8488, 'q_ok': 785, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 55073, 'why_end_gadget': 1369, 'why_adapter': 3126}
+   t [-5.64, -8.23]: wires with adapter p 1, q 1; {'pq': 3, 'chains': 3, 't_ok': 422, 'pmeet': 60592, 'p_ok': 108, 'qmeet': 12890, 'q_ok': 1100, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 3, 'why_wire_gadget': 65206, 'why_end_gadget': 2042, 'why_adapter': 5026}
+  candidate 4: 86 islands, float window -0.0228, idle +0.0555; tightest [('wpu_0', -0.0228), ('wqv_0', -0.0058), ('Xv3', 0.0126)]
+  search statistics: {'pq': 3, 'chains': 3, 't_ok': 422, 'pmeet': 60592, 'p_ok': 108, 'qmeet': 12890, 'q_ok': 1100, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 4, 'why_wire_gadget': 65206, 'why_end_gadget': 2042, 'why_adapter': 5026}
+  islands 86, inputs ['a', 'b'], cycles 20, longest path 52 hops, steady in the last cycle: True; dmin 0.800
+  translation of the crossing t = [-5.641, -8.232]; wires after the crossing: u 6, v 6, x->o 0; audit: min foreign distance 1.732 ('p', 'wnp_4'), min self 1.715
+  fan-out: islands reading n: ['wnp_0', 'wnq_0']; readers per gate: {'n': ['wnp_0', 'wnq_0'], 'p': ['wpu_0'], 'q': ['wqv_0']}
+  crossings between the polylines p->wuo_5 (through u) and q->wvo_5 (through v): 1
+  adapter p wire -> u port: lattice end [-5.732, -1.732] -> free island [-5.639, -2.702] -> [-5.026, -3.392]; hops 0.974 and 0.923, couplings +1.862 and -1.845 alpha (standard hops: copy +1.25 / +1.75, NOT -1.25 / -1.75)
+  adapter q wire -> v port: lattice end [1.732, -8.464] -> free island [0.739, -8.487] -> [-0.293, -8.19]; hops 0.993 and 1.074, couplings -1.274 and -1.272 alpha (standard hops: copy +1.25 / +1.75, NOT -1.25 / -1.75)
+  rule (G): gate classes n B, p C, q C; hostile reader pairs (allowed only next to a strong true input, compose_buffer.rule_ok strong): [('pin', 'wpu_0'), ('qin', 'wqv_0')] (of 4); rule_ok strong: True
+    gate n (B): reader wnp_0 next to ni0 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+    gate n (B): reader wnq_0 next to ni1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+    gate p (C): reader wpu_0 next to pin (true input J frozen), J -0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]
+    gate q (C): reader wqv_0 next to qin (true input J frozen), J -0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]
+  race events (E) (falls against the reader, other evaluations against it): {('n', 'ni0', 'wnp_0'): (0, 0), ('n', 'ni1', 'wnq_0'): (0, 0), ('p', 'pin', 'wpu_0'): (0, 2), ('q', 'qin', 'wqv_0'): (0, 2)}
+    n       (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111111 | 0111111111111 | 0111111111111 | 0100000000000
+    p       (C) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111111 | 0111111111111 | 0100000000000 | 0100111111111
+    q       (C) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111111 | 0111000000000 | 0111111111111 | 0111001111111
+    Xuout2  (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0000010000000 | 0000010000000 | 0000010111111 | 0000010110000
+    Xvout2  (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111101000100 | 0111101000100 | 0111101000100 | 0111101000100
+    wuo_5   (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0010000100000 | 0010000100000 | 0010000101111 | 0010000101100
+    wvo_5   (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0011111010001 | 0011111010001 | 0011111010001 | 0011111010001
+  ideal output wuo_5 over (a,b) = 00, 01, 10, 11: [0, 0, 1, 0] -> wuo_5 = NOT(p = NAND(a, n))
+  ideal output wvo_5 over (a,b) = 00, 01, 10, 11: [0, 1, 0, 0] -> wvo_5 = NOT(q = NAND(b, n))
+  design 1 frozen literals: float window -0.0228, idle +0.0555, reset +0.2300, frozen +48.596, hold +1.8386 | wrong own 4/4, flatspin 1/4
+  tightest islands: [('wpu_0', -0.0228), ('wqv_0', -0.0058), ('Xv3', 0.0126), ('n', 0.0153), ('Xu3', 0.0213), ('Xv2', 0.0238)]
+  per crossing core / lead island: own J | harmful |J| inside gadget | outside (top 3: name class dist J) | window | idle slack | standalone window, idle
+    Xuin0    B own -0.0375 | in 0.0063 | out 0.0060 (wnp_2 B 3.61 +0.0012, Sni1 A 3.80 +0.0009, wpu_0 A 3.80 -0.0007) | +0.0564 | +0.2109 | +0.0722, +0.2201
+    Xuin1    C own +0.0525 | in 0.0068 | out 0.0063 (wpu_2 C 2.79 +0.0027, wpu_1 B 3.73 +0.0008, wnp_5 B 5.26 +0.0004) | +0.0915 | +0.1619 | +0.1048, +0.1624
+    Xu0      A own +0.0375 | in 0.0123 | out 0.0041 (wpu_3 A 2.73 -0.0015, wqv_18 A 5.16 +0.0003, wnp_3 C 5.04 +0.0003) | +0.0499 | +0.3275 | +0.0704, +0.3352
+    Xu1      B own +0.0462 | in 0.0298 | out 0.0027 (wpu_1 B 5.11 +0.0003, Sni1 A 6.05 +0.0002, wnp_2 B 6.42 +0.0002) | +0.0374 | +0.0555 | +0.0432, +0.0661
+    Xu2      C own +0.0781 | in 0.0661 | out 0.0019 (wpu_2 C 4.99 +0.0003, wpu_1 B 5.96 +0.0002, wnp_5 B 7.73 +0.0001) | +0.0360 | +0.1263 | +0.0368, +0.1101
+    Xu3      A own +0.0171 | in 0.0131 | out 0.0027 (wqv_18 A 5.46 +0.0004, wuo_0 C 4.57 +0.0003, wvo_1 A 5.77 +0.0003) | +0.0213 | +0.3073 | +0.0226, +0.3126
+    Xu4      B own +0.0219 | in 0.0126 | out 0.0025 (wuo_1 A 4.32 +0.0005, wuo_2 B 5.28 +0.0004, wqv_18 A 6.39 +0.0002) | +0.0275 | +0.1596 | +0.0330, +0.1585
+    Xuout0   C own +0.0525 | in 0.0083 | out 0.0029 (wuo_0 C 2.73 -0.0015, wvo_0 C 5.15 +0.0003, wuo_3 C 5.46 -0.0002) | +0.0902 | +0.1558 | +0.0972, +0.1554
+    Xuout1   A own +0.0375 | in 0.0031 | out 0.0047 (wuo_1 A 2.73 +0.0018, wuo_0 C 1.93 -0.0010, wvo_0 C 5.23 -0.0003) | +0.0663 | +0.3312 | +0.0711, +0.3368
+    Xuout2   B own +0.0525 | in 0.0060 | out 0.0139 (wuo_1 A 1.73 +0.0101, wuo_2 B 2.73 +0.0018, wuo_4 A 4.46 +0.0006) | +0.0725 | +0.2986 | +0.0955, +0.2448
+    Xvin0    B own +0.0525 | in 0.0030 | out 0.0023 (wqv_15 A 3.45 +0.0003, ni1_0 B 6.07 +0.0002, wqv_13 B 5.38 -0.0001) | +0.0994 | +0.3332 | +0.1028, +0.4278
+    Xvin1    C own -0.0375 | in 0.0076 | out 0.0029 (wqv_16 B 3.90 -0.0006, wqv_17 C 2.91 -0.0005, wpu_2 C 6.93 +0.0002) | +0.0601 | +0.2561 | +0.0745, +0.2526
+    Xv0      A own -0.0525 | in 0.0111 | out 0.0059 (wqv_18 A 2.73 +0.0029, wqv_17 C 3.78 -0.0007, wqv_15 A 5.38 +0.0004) | +0.0818 | +0.2321 | +0.1009, +0.2418
+    Xv1      B own +0.0315 | in 0.0193 | out 0.0027 (wqv_18 A 3.84 +0.0006, wpu_3 A 5.17 -0.0002, ni1_0 B 7.08 +0.0002) | +0.0345 | +0.4190 | +0.0339, +0.4093
+    Xv2      C own -0.0729 | in 0.0625 | out 0.0017 (wpu_2 C 5.86 +0.0002, wuo_0 C 5.33 -0.0002, wpu_1 B 6.84 +0.0002) | +0.0238 | +0.2651 | +0.0329, +0.2616
+    Xv3      A own -0.0149 | in 0.0098 | out 0.0028 (wvo_1 A 5.29 +0.0004, wuo_0 C 4.88 +0.0003, wqv_18 A 6.03 +0.0003) | +0.0126 | +0.2763 | +0.0214, +0.2798
+    Xv4      B own +0.0518 | in 0.0123 | out 0.0028 (wvo_1 A 4.32 +0.0005, wuo_2 B 6.01 +0.0003, wpu_1 B 6.71 +0.0002) | +0.0822 | +0.3219 | +0.0869, +0.3258
+    Xvout0   C own -0.0375 | in 0.0128 | out 0.0023 (wuo_0 C 3.91 +0.0004, wvo_0 C 2.73 -0.0004, wvo_2 B 4.32 -0.0004) | +0.0515 | +0.2515 | +0.0678, +0.2465
+    Xvout1   A own -0.0525 | in 0.0069 | out 0.0046 (wvo_1 A 2.73 +0.0018, wvo_0 C 1.93 -0.0010, wvo_4 A 5.46 +0.0002) | +0.0909 | +0.2357 | +0.1028, +0.2427
+    Xvout2   B own +0.0525 | in 0.0032 | out 0.0144 (wvo_1 A 1.73 +0.0101, wvo_2 B 2.73 +0.0018, wvo_4 A 4.46 +0.0006) | +0.0777 | +0.3229 | +0.1039, +0.2613
+  ExactCert [dyadic]: J max |exact - float| 4.2e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) -0.022837 at wpu_0; all conditions > 0 at eta = 0: False; max eta None, re-verified exactly: False, fails at eta + 2 units: None
+  exact slacks per kind: frozen +48.5960 (qin), hc>0 +0.9100 (-), hold +1.8386 (Xu1), idle +0.0556 (Xu1), off -0.0114 (wpu_0), on -0.0114 (wpu_0), reset +0.2297 (wqv_14)
+
+######## design 2: the same, closed by x = NAND(p, q) behind the crossing (4-NAND XOR, read out)
+  search statistics: {'pq': 12, 'chains': 0, 't_ok': 0, 'pmeet': 0, 'p_ok': 0, 'qmeet': 0, 'q_ok': 0, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 0, 'why_end_gadget': 0, 'why_adapter': 0}
+== design 2, strict: no layout (same literal chains as design 1 strict)
+== design 2, relaxed: literal chains as found, filter rule (E) only (search capped at 600 s)
+   t [5.36, -9.23]: wires with adapter p 3, q 1; {'pq': 11, 'chains': 9, 't_ok': 9, 'pmeet': 275, 'p_ok': 6, 'qmeet': 10, 'q_ok': 3, 'xmeet': 0, 'x_ok': 0, 'audit': 0, 'race': 0, 'cert': 0, 'why_wire_gadget': 228, 'why_end_gadget': 5, 'why_adapter': 43}
+  search statistics: {'pq': 12, 'chains': 10, 't_ok': 10, 'pmeet': 278, 'p_ok': 6, 'qmeet': 11, 'q_ok': 3, 'xmeet': 1108869, 'x_ok': 7798, 'audit': 2291, 'race': 620, 'cert': 0, 'why_wire_gadget': 231, 'why_end_gadget': 5, 'why_adapter': 44}
+== design 2, relaxed: no layout passed the audit, rule (G) and rule (E) (search statistics above)
+== control: the first XOR layout that rule (E) rejected (race event at a reader)
+  islands 118, inputs ['a', 'b'], cycles 25, longest path 67 hops, steady in the last cycle: True; dmin 0.800
+  translation of the crossing t = [5.359, -9.232]; wires after the crossing: u 2, v 17, x->o 6; audit: min foreign distance 1.712 ('x', 'wvx_15'), min self 1.732
+  fan-out: islands reading n: ['wnp_0', 'wnq_0']; readers per gate: {'n': ['wnp_0', 'wnq_0'], 'p': ['wpu_0'], 'q': ['wqv_0'], 'x': ['wxo_0']}
+  crossings between the polylines p->x (through u) and q->x (through v): 1
+  adapter p wire -> u port: lattice end [3.83, -4.098] -> free island [4.882, -4.085] -> [5.974, -4.392]; hops 1.052 and 1.134, couplings -1.073 and -1.074 alpha (standard hops: copy +1.25 / +1.75, NOT -1.25 / -1.75)
+  adapter q wire -> v port: lattice end [10.83, -7.098] -> free island [10.968, -8.244] -> [10.707, -9.19]; hops 1.154 and 0.982, couplings +1.110 and +1.120 alpha (standard hops: copy +1.25 / +1.75, NOT -1.25 / -1.75)
+  adapter v wire -> slot of x: lattice end [2.75, -18.465] -> free island [3.162, -17.578] -> [3.654, -16.732]; hops 0.978 and 0.978, couplings +1.302 and +1.336 alpha (standard hops: copy +1.25 / +1.75, NOT -1.25 / -1.75)
+  rule (G): gate classes n B, p C, q C, x B; hostile reader pairs (allowed only next to a strong true input, compose_buffer.rule_ok strong): [('pin', 'wpu_0'), ('qin', 'wqv_0'), ('wvx_16', 'wxo_0')] (of 5); rule_ok strong: False
+    gate n (B): reader wnp_0 next to ni0 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+    gate n (B): reader wnq_0 next to ni1 (true input J +0.0375), J +0.0375, push while s=0 [-1], while s=1 [-1, 1]
+    gate p (C): reader wpu_0 next to pin (true input J -0.0375), J -0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]
+    gate q (C): reader wqv_0 next to qin (true input J -0.0375), J -0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]
+    gate x (B): reader wxo_0 next to wvx_16 (true input J +0.0401), J +0.0375, push while s=0 [-1, 1], while s=1 [-1, 1]
+  race events (E) (falls against the reader, other evaluations against it): {('n', 'ni0', 'wnp_0'): (0, 0), ('n', 'ni1', 'wnq_0'): (0, 0), ('p', 'pin', 'wpu_0'): (0, 4), ('q', 'qin', 'wqv_0'): (0, 4), ('x', 'wvx_16', 'wxo_0'): (5, 0)}
+    n       (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111111 | 0111111111111 | 0111111111111 | 0100000000000
+    p       (C) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111111 | 0111111111111 | 0100000000000 | 0100111111111
+    q       (C) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111111 | 0110000000000 | 0111111111111 | 0110011111111
+    Xuout2  (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0000001011011 | 0000001011011 | 0000001011010 | 0000001011010
+    Xvout2  (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111001110100 | 0111001110100 | 0111001110100 | 0111001110100
+    x       (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0111111111011 | 0111111111011 | 0111111111011 | 0111111111011
+    wxo_5   (B) initial + evaluations 1..12 per input (a,b)=00|01|10|11: 0011111111110 | 0011111111110 | 0011111111110 | 0011111111110
+  ideal output wxo_5 over (a,b) = 00, 01, 10, 11: [0, 1, 1, 0] -> wxo_5 = a XOR b
+  control: XOR rejected by (E): float window -0.0117, idle +0.0485, reset +0.2220, frozen +48.550, hold +1.8374 | wrong own 4/4, flatspin 1/4
+  tightest islands: [('qin', -0.0117), ('wvx_16', -0.0026), ('pin', -0.0012), ('Xu3', 0.0097), ('Xv3', 0.0129), ('n', 0.0141)]
+  per crossing core / lead island: own J | harmful |J| inside gadget | outside (top 3: name class dist J) | window | idle slack | standalone window, idle
+    Xuin0    B own -0.0375 | in 0.0063 | out 0.0105 (qin_1 A 2.94 +0.0019, qin B 3.32 +0.0016, wpu_16 B 2.89 -0.0012) | +0.0533 | +0.2144 | +0.0722, +0.2201
+    Xuin1    C own +0.0525 | in 0.0068 | out 0.0096 (wpu_17 C 2.69 +0.0030, wnq_8 B 3.91 +0.0009, qin B 4.22 +0.0005) | +0.0851 | +0.1601 | +0.1048, +0.1624
+    Xu0      A own +0.0375 | in 0.0123 | out 0.0069 (wpu_18 A 2.73 -0.0015, wpu_17 C 3.23 -0.0004, wpu_14 C 4.92 -0.0004) | +0.0494 | +0.3260 | +0.0704, +0.3352
+    Xu1      B own +0.0462 | in 0.0298 | out 0.0047 (wpu_15 A 3.99 -0.0006, Sqin B 5.21 +0.0003, wnq_8 B 5.54 +0.0003) | +0.0385 | +0.0485 | +0.0432, +0.0661
+    Xu2      C own +0.0781 | in 0.0661 | out 0.0045 (wpu_17 C 4.64 +0.0005, wpu_16 B 4.86 +0.0004, wpu_14 C 5.67 +0.0003) | +0.0299 | +0.1133 | +0.0368, +0.1101
+    Xu3      A own +0.0171 | in 0.0131 | out 0.0041 (wqv_18 A 5.46 +0.0004, wux_0 C 4.82 +0.0003, wvx_1 A 5.77 +0.0003) | +0.0097 | +0.3077 | +0.0226, +0.3126
+    Xu4      B own +0.0219 | in 0.0126 | out 0.0042 (x B 5.28 +0.0004, wxo_4 A 5.11 -0.0003, wxo_2 B 3.86 +0.0003) | +0.0210 | +0.1514 | +0.0330, +0.1585
+    Xuout0   C own +0.0525 | in 0.0083 | out 0.0071 (wxo_2 B 2.91 +0.0017, wxo_3 C 3.39 +0.0015, x B 4.32 +0.0005) | +0.0867 | +0.1472 | +0.0972, +0.1554
+    Xuout1   A own +0.0375 | in 0.0031 | out 0.0149 (wux_0 C 1.73 +0.0072, wxo_3 C 3.12 -0.0017, wxo_1 A 2.45 -0.0016) | +0.0525 | +0.3256 | +0.0711, +0.3368
+    Xuout2   B own +0.0525 | in 0.0060 | out 0.0107 (wxo_1 A 2.39 -0.0026, x B 2.73 +0.0018, wxo_2 B 2.73 -0.0015) | +0.0798 | +0.1229 | +0.0955, +0.2448
+    Xvin0    B own +0.0525 | in 0.0030 | out 0.0060 (wqv_16 B 2.77 +0.0027, wqv_15 A 3.61 +0.0007, wqv_13 B 5.49 +0.0004) | +0.0937 | +0.3105 | +0.1028, +0.4278
+    Xvin1    C own -0.0375 | in 0.0076 | out 0.0051 (wqv_17 C 2.57 -0.0017, wqv_16 B 3.27 +0.0005, Sqin B 5.00 +0.0004) | +0.0569 | +0.2555 | +0.0745, +0.2526
+    Xv0      A own -0.0525 | in 0.0111 | out 0.0061 (wqv_18 A 2.73 +0.0029, wqv_15 A 4.54 +0.0003, wxo_3 C 5.51 +0.0002) | +0.0840 | +0.2303 | +0.1009, +0.2418
+    Xv1      B own +0.0315 | in 0.0193 | out 0.0048 (wqv_18 A 3.84 +0.0006, wqv_16 B 4.62 +0.0004, wxo_2 B 5.20 +0.0004) | +0.0270 | +0.4056 | +0.0339, +0.4093
+    Xv2      C own -0.0729 | in 0.0625 | out 0.0040 (wxo_2 B 5.01 +0.0004, wxo_3 C 5.00 +0.0004, wpu_17 C 5.56 +0.0003) | +0.0225 | +0.2635 | +0.0329, +0.2616
+    Xv3      A own -0.0149 | in 0.0098 | out 0.0045 (wvx_1 A 5.29 +0.0004, wqv_18 A 6.03 +0.0003, wvx_0 C 4.67 -0.0002) | +0.0129 | +0.2769 | +0.0214, +0.2798
+    Xv4      B own +0.0518 | in 0.0123 | out 0.0047 (wvx_1 A 4.32 +0.0005, wpu_16 B 5.17 +0.0003, wpu_15 A 4.74 -0.0002) | +0.0814 | +0.3216 | +0.0869, +0.3258
+    Xvout0   C own -0.0375 | in 0.0128 | out 0.0056 (wpu_11 C 4.86 +0.0005, wux_0 C 4.88 +0.0004, wvx_0 C 2.73 -0.0004) | +0.0490 | +0.2505 | +0.0678, +0.2465
+    Xvout1   A own -0.0525 | in 0.0069 | out 0.0082 (wvx_1 A 2.73 +0.0018, wvx_0 C 1.93 -0.0010, wpu_9 A 3.52 +0.0008) | +0.0884 | +0.2338 | +0.1028, +0.2427
+    Xvout2   B own +0.0525 | in 0.0032 | out 0.0178 (wvx_1 A 1.73 +0.0101, wvx_2 B 2.73 +0.0018, wpu_9 A 3.15 -0.0011) | +0.0723 | +0.3163 | +0.1039, +0.2613
+
+standalone crossing (crossover.BEST with its sources): smallest island window +0.0214 (Xv3), smallest idle slack +0.0661 (Xu1)
+summary
+design                             islands  float window     idle  wrong own  flatspin  exact window  max eta race falls
+design 1 relaxed (weak literals)       104       -0.0114  +0.0493      4/4       1/4       -0.011367        -          0
+design 1 frozen literals                86       -0.0228  +0.0555      4/4       1/4       -0.022837        -          0
+control: XOR rejected by (E)           118       -0.0117  +0.0485      4/4       1/4               -        -          5
+total time 2011 s
