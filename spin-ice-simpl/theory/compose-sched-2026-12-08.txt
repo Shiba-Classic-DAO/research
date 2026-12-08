@@ -1,0 +1,181 @@
+== tree x = NAND(u, NOT v), u = NAND(a, b), v = NAND(c, d); u, v in B, x in B; wire u->x even (spacer 1) next to x's reader, wire v->x odd (spacer 0)
+  rule (R) search: 1 audited layouts, 1 certified, 8 s
+  u (0,0), v [ 2.366 -4.098], x [-6.098 -7.83 ]; wires u->x 11, v->x 14, x->o 6; audit min foreign 1.732, min self 1.732
+  start state: 4 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); reader ['wux_0'] next to ['ui0']
+    gate v (B, spacer 1, P 5): inputs vi0 (P 4, spacer 0), vi1 (P 4, spacer 0); reader ['wvx_0'] next to ['vi0']
+    gate x (B, spacer 1, P 20): inputs wux_10 (P 16, spacer 1), wvx_13 (P 19, spacer 0); reader ['wxo_0'] next to ['wux_10']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 0, change after predicted arrival 0
+  race events (falls, other) total (0, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi0', 'wvx_0'): (0, 0), ('x', 'wux_10', 'wxo_0'): (0, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 1110111011101111 -> o = f
+tree BB (R) (50 isl, dmin 1.000, 11 cycles) window +0.036, other_sublattice +0.110, reset +0.233, frozen +48.627, hold +1.875 | wrong own 0/16, flatspin 0/16
+   tightest: [('u', 0.0357), ('v', 0.0365), ('wvx_5', 0.0372), ('ui1', 0.0412), ('wvx_3', 0.0447), ('x', 0.0467)]
+  ExactCert [dyadic]: J max |exact - float| 4.2e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) +0.035742 at u; all conditions > 0 at eta = 0: True; max eta 0.0153, re-verified exactly: True
+  exact slacks per kind: frozen +48.6274, hc>0 +0.9260, hold +1.8750, idle +0.1096, off +0.0177, on +0.0181, reset +0.2332
+-- control (spacer): same layout, v's chains with spacer 1 (v spacer 0, x sees two spacer-1 inputs)
+  start state: 7 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); reader ['wux_0'] next to ['ui0']
+    gate v (B, spacer 0, P 5): inputs vi0 (P 4, spacer 1), vi1 (P 4, spacer 1); reader ['wvx_0'] next to ['vi0']
+    gate x (B, spacer 0, P 20): inputs wux_10 (P 16, spacer 1), wvx_13 (P 19, spacer 1); reader ['wxo_0'] next to ['wux_10']
+  rule (R) violations: [('v', ('vi0', 4, 1), ('vi1', 4, 1)), ('x', ('wux_10', 16, 1), ('wvx_13', 19, 1))]
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 28, change after predicted arrival 0
+  race events (falls, other) total (12, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi0', 'wvx_0'): (8, 0), ('x', 'wux_10', 'wxo_0'): (4, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 1110111011101111 -> o = f
+tree BB spacer control (50 isl, dmin 1.000, 11 cycles) window -0.010, other_sublattice +0.109, reset +0.256, frozen +48.628, hold +1.874 | wrong own 13/16, flatspin 1/16
+   tightest: [('wux_10', -0.0101), ('vi0', -0.0074), ('x', 0.0271), ('u', 0.0357), ('v', 0.0365), ('wvx_5', 0.0429)]
+-- the rule-abiding layout from the all-zero start (spacer state not used)
+  start state: 0 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); reader ['wux_0'] next to ['ui0']
+    gate v (B, spacer 1, P 5): inputs vi0 (P 4, spacer 0), vi1 (P 4, spacer 0); reader ['wvx_0'] next to ['vi0']
+    gate x (B, spacer 1, P 20): inputs wux_10 (P 16, spacer 1), wvx_13 (P 19, spacer 0); reader ['wxo_0'] next to ['wux_10']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 212, pre-arrival value != spacer 272, change after predicted arrival 0
+  race events (falls, other) total (0, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi0', 'wvx_0'): (0, 0), ('x', 'wux_10', 'wxo_0'): (0, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 1110111011101111 -> o = f
+tree BB all-zero start (50 isl, dmin 1.000, 11 cycles) window +0.036, other_sublattice +0.110, reset +0.234, frozen +48.627, hold +1.874 | wrong own 0/16, flatspin 0/16
+   tightest: [('u', 0.0358), ('wvx_5', 0.0365), ('v', 0.0366), ('ui1', 0.0414), ('wvx_3', 0.0448), ('x', 0.0451)]
+-- control (timing): odd wire v->x SHORTER than even wire u->x (late input spacer 1); same u, v, x if such wires exist there, else the first such layout of the same search
+  u (0,0), v [ 2.366 -4.098], x [-7.098 -6.83 ] (same gate positions: False); wires u->x 14, v->x 11, x->o 6
+  start state: 5 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); reader ['wux_0'] next to ['ui0']
+    gate v (B, spacer 1, P 5): inputs vi0 (P 4, spacer 0), vi1 (P 4, spacer 0); reader ['wvx_0'] next to ['vi0']
+    gate x (B, spacer 1, P 20): inputs wux_13 (P 19, spacer 1), wvx_10 (P 16, spacer 0); reader ['wxo_0'] next to ['wux_13']
+  rule (R) violations: [('x', ('wux_13', 19, 1), ('wvx_10', 16, 0))]
+  L1 measured (islands x inputs): >1 change 7, pre-arrival value != spacer 28, change after predicted arrival 0
+  race events (falls, other) total (1, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi0', 'wvx_0'): (0, 0), ('x', 'wux_13', 'wxo_0'): (1, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 1110111011101111 -> o = f
+tree BB timing control (50 isl, dmin 1.000, 11 cycles) window -0.008, other_sublattice +0.108, reset +0.248, frozen +48.635, hold +1.873 | wrong own 16/16, flatspin 0/16
+   tightest: [('wux_13', -0.0083), ('u', 0.0356), ('v', 0.0375), ('ui1', 0.041), ('x', 0.0419), ('wux_9', 0.0428)]
+  [elapsed 486 s]
+== tree x = NAND(u, NOT v), u = NAND(a, b), v = NAND(c, d); u, v in B, x in C; wire u->x even (spacer 1) next to x's reader, wire v->x odd (spacer 0)
+  rule (R) search: 3 audited layouts, 1 certified, 8 s
+  u (0,0), v [ 2.366 -4.098], x [-6.098 -6.83 ]; wires u->x 12, v->x 15, x->o 6; audit min foreign 1.732, min self 1.732
+  start state: 3 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); reader ['wux_0'] next to ['ui0']
+    gate v (B, spacer 1, P 5): inputs vi0 (P 4, spacer 0), vi1 (P 4, spacer 0); reader ['wvx_0'] next to ['vi0']
+    gate x (C, spacer 1, P 21): inputs wux_11 (P 17, spacer 1), wvx_14 (P 20, spacer 0); reader ['wxo_0'] next to ['wux_11']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 0, change after predicted arrival 0
+  race events (falls, other) total (0, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi0', 'wvx_0'): (0, 0), ('x', 'wux_11', 'wxo_0'): (0, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 0001000100010000 -> o = NOT f
+tree BC (R) (52 isl, dmin 1.000, 11 cycles) window +0.025, other_sublattice +0.113, reset +0.251, frozen +48.627, hold +1.875 | wrong own 0/16, flatspin 0/16
+   tightest: [('x', 0.0249), ('u', 0.0359), ('wux_9', 0.0364), ('v', 0.0365), ('wvx_5', 0.0378), ('wvx_14', 0.0404)]
+  ExactCert [dyadic]: J max |exact - float| 3.5e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) +0.024885 at x; all conditions > 0 at eta = 0: True; max eta 0.0106, re-verified exactly: True
+  exact slacks per kind: frozen +48.6270, hc>0 +0.9260, hold +1.8752, idle +0.1134, off +0.0124, on +0.0124, reset +0.2514
+-- control (spacer): same layout, v's chains with spacer 1 (v spacer 0, x sees two spacer-1 inputs)
+  start state: 9 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); reader ['wux_0'] next to ['ui0']
+    gate v (B, spacer 0, P 5): inputs vi0 (P 4, spacer 1), vi1 (P 4, spacer 1); reader ['wvx_0'] next to ['vi0']
+    gate x (C, spacer 0, P 21): inputs wux_11 (P 17, spacer 1), wvx_14 (P 20, spacer 1); reader ['wxo_0'] next to ['wux_11']
+  rule (R) violations: [('v', ('vi0', 4, 1), ('vi1', 4, 1)), ('x', ('wux_11', 17, 1), ('wvx_14', 20, 1))]
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 28, change after predicted arrival 0
+  race events (falls, other) total (12, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi0', 'wvx_0'): (8, 0), ('x', 'wux_11', 'wxo_0'): (4, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 0001000100010000 -> o = NOT f
+tree BC spacer control (52 isl, dmin 1.000, 11 cycles) window -0.007, other_sublattice +0.109, reset +0.249, frozen +48.628, hold +1.875 | wrong own 4/16, flatspin 0/16
+   tightest: [('vi0', -0.0074), ('wux_11', -0.0021), ('x', 0.0241), ('wux_9', 0.0338), ('u', 0.0357), ('v', 0.0362)]
+-- the rule-abiding layout from the all-zero start (spacer state not used)
+  start state: 0 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); reader ['wux_0'] next to ['ui0']
+    gate v (B, spacer 1, P 5): inputs vi0 (P 4, spacer 0), vi1 (P 4, spacer 0); reader ['wvx_0'] next to ['vi0']
+    gate x (C, spacer 1, P 21): inputs wux_11 (P 17, spacer 1), wvx_14 (P 20, spacer 0); reader ['wxo_0'] next to ['wux_11']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 280, pre-arrival value != spacer 352, change after predicted arrival 0
+  race events (falls, other) total (0, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi0', 'wvx_0'): (0, 0), ('x', 'wux_11', 'wxo_0'): (0, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 0001000100010000 -> o = NOT f
+tree BC all-zero start (52 isl, dmin 1.000, 11 cycles) window +0.025, other_sublattice +0.110, reset +0.250, frozen +48.627, hold +1.876 | wrong own 0/16, flatspin 0/16
+   tightest: [('x', 0.0253), ('wux_9', 0.0346), ('u', 0.0359), ('v', 0.0365), ('wvx_5', 0.0369), ('wxo_1', 0.0397)]
+-- control (timing): odd wire v->x SHORTER than even wire u->x (late input spacer 1); same u, v, x if such wires exist there, else the first such layout of the same search
+  u (0,0), v [ 2.366 -4.098], x [-2.366 -7.83 ] (same gate positions: False); wires u->x 15, v->x 6, x->o 6
+  start state: 4 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); reader ['wux_0'] next to ['ui0']
+    gate v (B, spacer 1, P 5): inputs vi0 (P 4, spacer 0), vi1 (P 4, spacer 0); reader ['wvx_0'] next to ['vi0']
+    gate x (C, spacer 1, P 21): inputs wux_14 (P 20, spacer 1), wvx_5 (P 11, spacer 0); reader ['wxo_0'] next to ['wux_14']
+  rule (R) violations: [('x', ('wux_14', 20, 1), ('wvx_5', 11, 0))]
+  L1 measured (islands x inputs): >1 change 7, pre-arrival value != spacer 28, change after predicted arrival 0
+  race events (falls, other) total (1, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi0', 'wvx_0'): (0, 0), ('x', 'wux_14', 'wxo_0'): (1, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 1110111011101111 -> o = f
+tree BC timing control (46 isl, dmin 1.000, 11 cycles) window -0.010, other_sublattice +0.112, reset +0.234, frozen +48.636, hold +1.880 | wrong own 16/16, flatspin 9/16
+   tightest: [('wux_14', -0.0102), ('v', 0.0357), ('u', 0.0376), ('x', 0.0398), ('ui1', 0.0401), ('wux_1', 0.0433)]
+  [elapsed 975 s]
+== ripple of depth 3: g1 = NAND(a, b), g(k+1) = NAND(chain, NOT g(k)), classes ['B', 'C', 'B'], literals [('a', 0), ('b', 0), ('c', 0), ('d', 1)]; chain slot spacers (1, 0, 1, 1) (spacer-1 chains may fall)
+  ripple search: {'nodes': 3, 'chain_blocked': 0, 'audit': 0, 'rule': 0, 'race': 0, 'cert': 1}, 3 s
+  start state: 4 C islands at 1, identical for all 16 inputs: True
+    gate g1 (B, spacer 1, P 5): inputs g1i0 (P 4, spacer 1), g1i1 (P 4, spacer 0); reader ['w12_0'] next to ['g1i1']
+    gate g2 (C, spacer 1, P 9): inputs g2c (P 5, spacer 1), w12_2 (P 8, spacer 0); reader ['w23_0'] next to ['g2c']
+    gate g3 (B, spacer 1, P 14): inputs g3c (P 4, spacer 1), w23_3 (P 13, spacer 0); reader ['wout_0'] next to ['w23_3']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 0, change after predicted arrival 0
+  race events (falls, other) total (0, 0); per (gate, input, reader): {('g1', 'g1i1', 'w12_0'): (0, 0), ('g2', 'g2c', 'w23_0'): (0, 0), ('g3', 'w23_3', 'wout_0'): (0, 0)}
+  ideal output wout_5 over inputs ['a', 'b', 'c', 'd']: 0000000000000010 -> o = NOT f
+ripple depth 3 (R) (32 isl, dmin 1.000, 9 cycles) window +0.035, other_sublattice +0.113, reset +0.241, frozen +48.636, hold +1.877 | wrong own 0/16, flatspin 0/16
+   tightest: [('g3', 0.0348), ('w12_1', 0.0415), ('g1', 0.0416), ('g2', 0.0429), ('g1i0', 0.0489), ('wout_1', 0.0527)]
+  ExactCert [dyadic]: J max |exact - float| 2.8e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) +0.034809 at g3; all conditions > 0 at eta = 0: True; max eta 0.0147, re-verified exactly: True
+  exact slacks per kind: frozen +48.6365, hc>0 +0.9260, hold +1.8768, idle +0.1126, off +0.0177, on +0.0171, reset +0.2404
+-- control (spacer): same layout, g1's chains both with spacer 1 (g1 spacer 0, tie with two spacer-1 inputs)
+  start state: 8 C islands at 1, identical for all 16 inputs: True
+    gate g1 (B, spacer 0, P 5): inputs g1i0 (P 4, spacer 1), g1i1 (P 4, spacer 1); reader ['w12_0'] next to ['g1i1']
+    gate g2 (C, spacer 0, P 9): inputs g2c (P 5, spacer 1), w12_2 (P 8, spacer 1); reader ['w23_0'] next to ['g2c']
+    gate g3 (B, spacer 0, P 14): inputs g3c (P 4, spacer 1), w23_3 (P 13, spacer 1); reader ['wout_0'] next to ['w23_3']
+  rule (R) violations: [('g1', ('g1i0', 4, 1), ('g1i1', 4, 1)), ('g2', ('g2c', 5, 1), ('w12_2', 8, 1)), ('g3', ('g3c', 4, 1), ('w23_3', 13, 1))]
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 124, change after predicted arrival 0
+  race events (falls, other) total (23, 0); per (gate, input, reader): {('g1', 'g1i1', 'w12_0'): (8, 0), ('g2', 'g2c', 'w23_0'): (8, 0), ('g3', 'w23_3', 'wout_0'): (7, 0)}
+  ideal output wout_5 over inputs ['a', 'b', 'c', 'd']: 0000000000000010 -> o = NOT f
+ripple depth 3 spacer control (32 isl, dmin 1.000, 9 cycles) window -0.008, other_sublattice +0.111, reset +0.239, frozen +48.636, hold +1.880 | wrong own 10/16, flatspin 4/16
+   tightest: [('w23_3', -0.0082), ('g2c', -0.0081), ('g1i1', -0.002), ('g3', 0.0344), ('g2', 0.0384), ('g1', 0.0407)]
+-- the rule-abiding layout from the all-zero start
+  start state: 0 C islands at 1, identical for all 16 inputs: True
+    gate g1 (B, spacer 1, P 5): inputs g1i0 (P 4, spacer 1), g1i1 (P 4, spacer 0); reader ['w12_0'] next to ['g1i1']
+    gate g2 (C, spacer 1, P 9): inputs g2c (P 5, spacer 1), w12_2 (P 8, spacer 0); reader ['w23_0'] next to ['g2c']
+    gate g3 (B, spacer 1, P 14): inputs g3c (P 4, spacer 1), w23_3 (P 13, spacer 0); reader ['wout_0'] next to ['w23_3']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 94, pre-arrival value != spacer 248, change after predicted arrival 0
+  race events (falls, other) total (8, 16); per (gate, input, reader): {('g1', 'g1i1', 'w12_0'): (0, 0), ('g2', 'g2c', 'w23_0'): (0, 16), ('g3', 'w23_3', 'wout_0'): (8, 0)}
+  ideal output wout_5 over inputs ['a', 'b', 'c', 'd']: 0000000000000010 -> o = NOT f
+ripple depth 3 all-zero start (32 isl, dmin 1.000, 9 cycles) window -0.008, other_sublattice +0.113, reset +0.240, frozen +48.556, hold +1.878 | wrong own 16/16, flatspin 1/16
+   tightest: [('w23_3', -0.0083), ('g2c', -0.0041), ('g3', 0.0341), ('w12_1', 0.04), ('g1', 0.0416), ('g2', 0.0423)]
+  [elapsed 1058 s]
+== ripple of depth 4: g1 = NAND(a, b), g(k+1) = NAND(chain, NOT g(k)), classes ['B', 'C', 'B', 'C'], literals [('a', 0), ('b', 0), ('c', 0), ('d', 1), ('e', 0)]; chain slot spacers (0, 1, 1, 1, 1) (spacer-1 chains may fall)
+  ripple search: {'nodes': 4, 'chain_blocked': 0, 'audit': 0, 'rule': 0, 'race': 0, 'cert': 1}, 9 s
+  start state: 6 C islands at 1, identical for all 32 inputs: True
+    gate g1 (B, spacer 1, P 5): inputs g1i0 (P 4, spacer 0), g1i1 (P 4, spacer 1); reader ['w12_0'] next to ['g1i1']
+    gate g2 (C, spacer 1, P 9): inputs g2c (P 5, spacer 1), w12_2 (P 8, spacer 0); reader ['w23_0'] next to ['g2c']
+    gate g3 (B, spacer 1, P 14): inputs g3c (P 4, spacer 1), w23_3 (P 13, spacer 0); reader ['w34_0'] next to ['w23_3']
+    gate g4 (C, spacer 1, P 18): inputs g4c (P 5, spacer 1), w34_2 (P 17, spacer 0); reader ['wout_0'] next to ['g4c']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 0, change after predicted arrival 0
+  race events (falls, other) total (0, 0); per (gate, input, reader): {('g1', 'g1i1', 'w12_0'): (0, 0), ('g2', 'g2c', 'w23_0'): (0, 0), ('g3', 'w23_3', 'w34_0'): (0, 0), ('g4', 'g4c', 'wout_0'): (0, 0)}
+  ideal output wout_5 over inputs ['a', 'b', 'c', 'd', 'e']: 00000000000000000000000000000100 -> o = NOT f
+ripple depth 4 (R) (40 isl, dmin 1.000, 10 cycles) window +0.035, other_sublattice +0.113, reset +0.240, frozen +48.636, hold +1.877 | wrong own 0/32, flatspin 0/32
+   tightest: [('g3', 0.0355), ('w12_1', 0.0412), ('g1', 0.0414), ('g4', 0.0419), ('g2', 0.0427), ('w34_1', 0.0448)]
+  ExactCert [dyadic]: J max |exact - float| 4.2e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: none
+  exact window (lower bound) +0.035491 at g3; all conditions > 0 at eta = 0: True; max eta 0.0152, re-verified exactly: True
+  exact slacks per kind: frozen +48.6361, hc>0 +0.9280, hold +1.8766, idle +0.1125, off +0.0178, on +0.0176, reset +0.2400
+-- control (spacer): same layout, g1's chains both with spacer 1 (g1 spacer 0, tie with two spacer-1 inputs)
+  start state: 10 C islands at 1, identical for all 32 inputs: True
+    gate g1 (B, spacer 0, P 5): inputs g1i0 (P 4, spacer 1), g1i1 (P 4, spacer 1); reader ['w12_0'] next to ['g1i1']
+    gate g2 (C, spacer 0, P 9): inputs g2c (P 5, spacer 1), w12_2 (P 8, spacer 1); reader ['w23_0'] next to ['g2c']
+    gate g3 (B, spacer 0, P 14): inputs g3c (P 4, spacer 1), w23_3 (P 13, spacer 1); reader ['w34_0'] next to ['w23_3']
+    gate g4 (C, spacer 0, P 18): inputs g4c (P 5, spacer 1), w34_2 (P 17, spacer 1); reader ['wout_0'] next to ['g4c']
+  rule (R) violations: [('g1', ('g1i0', 4, 1), ('g1i1', 4, 1)), ('g2', ('g2c', 5, 1), ('w12_2', 8, 1)), ('g3', ('g3c', 4, 1), ('w23_3', 13, 1)), ('g4', ('g4c', 5, 1), ('w34_2', 17, 1))]
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 372, change after predicted arrival 0
+  race events (falls, other) total (62, 0); per (gate, input, reader): {('g1', 'g1i1', 'w12_0'): (16, 0), ('g2', 'g2c', 'w23_0'): (16, 0), ('g3', 'w23_3', 'w34_0'): (14, 0), ('g4', 'g4c', 'wout_0'): (16, 0)}
+  ideal output wout_5 over inputs ['a', 'b', 'c', 'd', 'e']: 00000000000000000000000000000100 -> o = NOT f
+ripple depth 4 spacer control (40 isl, dmin 1.000, 10 cycles) window -0.009, other_sublattice +0.111, reset +0.239, frozen +48.635, hold +1.879 | wrong own 25/32, flatspin 21/32
+   tightest: [('g4c', -0.0089), ('w23_3', -0.0088), ('g2c', -0.0087), ('g1i1', -0.0021), ('g3', 0.0336), ('g2', 0.0381)]
+-- the rule-abiding layout from the all-zero start
+  start state: 0 C islands at 1, identical for all 32 inputs: True
+    gate g1 (B, spacer 1, P 5): inputs g1i0 (P 4, spacer 0), g1i1 (P 4, spacer 1); reader ['w12_0'] next to ['g1i1']
+    gate g2 (C, spacer 1, P 9): inputs g2c (P 5, spacer 1), w12_2 (P 8, spacer 0); reader ['w23_0'] next to ['g2c']
+    gate g3 (B, spacer 1, P 14): inputs g3c (P 4, spacer 1), w23_3 (P 13, spacer 0); reader ['w34_0'] next to ['w23_3']
+    gate g4 (C, spacer 1, P 18): inputs g4c (P 5, spacer 1), w34_2 (P 17, spacer 0); reader ['wout_0'] next to ['g4c']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 292, pre-arrival value != spacer 768, change after predicted arrival 0
+  race events (falls, other) total (16, 64); per (gate, input, reader): {('g1', 'g1i1', 'w12_0'): (0, 0), ('g2', 'g2c', 'w23_0'): (0, 32), ('g3', 'w23_3', 'w34_0'): (16, 0), ('g4', 'g4c', 'wout_0'): (0, 32)}
+  ideal output wout_5 over inputs ['a', 'b', 'c', 'd', 'e']: 00000000000000000000000000000100 -> o = NOT f
+ripple depth 4 all-zero start (40 isl, dmin 1.000, 10 cycles) window -0.010, other_sublattice +0.111, reset +0.240, frozen +48.555, hold +1.877 | wrong own 29/32, flatspin 4/32
+   tightest: [('w23_3', -0.0095), ('g2c', -0.0047), ('g4c', -0.0029), ('g3', 0.0349), ('w12_1', 0.0398), ('w34_1', 0.0415)]
+  [elapsed 1413 s]

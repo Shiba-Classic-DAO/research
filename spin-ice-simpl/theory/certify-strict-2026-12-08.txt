@@ -1,0 +1,114 @@
+certify_strict.py -- Clocked.certify() / ExactCert with the three logic gaps of round 2 closed
+gap 1: constant islands compared with their threshold; gap 2: evaluate start taken from the trace (+1 start: hold or fall); gap 3: same-class copies (only monotone ID descendants fixed, non-monotone islands over the full hull)
+
+== tests: crafted counter-examples (each: old passes, some flip order is wrong, strict fails, strict without that one fix passes)
+  gap 1, constant island (no hc exists): old float certify passes: True (window +0.1092, min slack +0.1092); old ExactCert passes: False
+    wrong inputs over EVERY flip order with the old hc: 2/4
+    strict float: ok False, worst kind reset -0.0496 at k; strict exact: ok False
+    strict with only the gap-1 fix switched off: float ok True, exact ok True
+    => check can fail and is load-bearing: True
+  gap 1b, constant island at alpha 0.03, hc fixed at the old 0.9 E: old float certify passes: True (window +0.0546, min slack +0.0546); old ExactCert passes: False
+    wrong inputs over EVERY flip order with the old hc: 4/4
+    strict float: ok False, worst kind const-off -0.1529 at k; strict exact: ok False
+    strict with only the gap-1 fix switched off: float ok True, exact ok True
+    => check can fail and is load-bearing: True
+    gap 1b with the strict hc of k (1.2000): strict ok True, wrong over every order 0/4 (the claim 'always 0' is then true)
+  gap 2, A island starting at +1 before its first reset: old float certify passes: True (window +0.0713, min slack +0.0713); old ExactCert passes: True
+    wrong inputs over EVERY flip order with the old hc: 1/2
+    strict float: ok False, worst kind fall -2.0344 at k; strict exact: ok False
+    strict with only the gap-2 fix switched off: float ok True, exact ok True
+    => check can fail and is load-bearing: True
+  gap 3, two-class same-class ID copies (transitive causality): old float certify passes: True (window +0.0060, min slack +0.0060); old ExactCert passes: True
+    wrong inputs over EVERY flip order with the old hc: 1/2
+    strict float: ok False, worst kind on -0.0289 at m2; strict exact: ok False
+    strict with only the gap-3 fix switched off: float ok True, exact ok True
+    => check can fail and is load-bearing: True
+    the same with the 'max' order only (asi_clock simulate): wrong 1/2 with the old hc
+  gap 3, same-class NOT copy: certify() passed 0 of 1725 random layouts; largest window of the NOT copy +0.00e+00 (<= 0: on box = causality box)
+== tests: positive controls (strict passes, float and exact, and every flip order is right)
+  two-class same-class ID copies (gap 3 control): strict float ok True (window +0.2000), strict exact ok True, wrong over every order 0/2, same-class copies 2 => True
+  NOT chain 6: strict float ok True (window +0.0511), strict exact ok True, wrong over every order 0/2, same-class copies 0 => True
+  NAND + fan-out 2 + chains: strict float ok True (window +0.0395), strict exact ok True, wrong over every order 0/4, same-class copies 0 => True
+  NOR + fan-out 2 + chains: strict float ok True (window +0.0395), strict exact ok True, wrong over every order 0/4, same-class copies 0 => True
+== tests passed: True (10/10)
+
+== designs reported so far
+  building XOR x in B ...
+  building XOR x in C ...
+  building NAND tree x in B ...
+  building NAND tree x in C ...
+== NOT chain 12: 13 islands, 1 inputs, 36 steps
+   counts: constant islands none; evaluate steps starting at +1 0 (falling 0); same-class copies 0; non-monotone islands none
+   float: old window +0.050519 ok True; strict window +0.050519 ok True; strict min slack per kind: frozen +48.6456 (x), hc>0 +0.9988 (-), hold +2.0474 (g11), idle +0.2321 (g5), off +0.0253 (g1), on +0.0253 (g1), reset +0.2320 (g7)
+   strict with all fixes off == certify(): True; strict window == old window: True
+   exact [ideal]: old window +0.050519 eta 227/10000 ok True; strict window +0.050519 eta 227/10000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.6456 (x), hc>0 +0.9990 (-), hold +2.0476 (g11), idle +0.2321 (g5), off +0.0254 (g1), on +0.0251 (g1), reset +0.2320 (g7)
+   exact [dyadic]: old window +0.050519 eta 227/10000 ok True; strict window +0.050519 eta 227/10000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.6456 (x), hc>0 +0.9990 (-), hold +2.0476 (g11), idle +0.2321 (g5), off +0.0254 (g1), on +0.0251 (g1), reset +0.2320 (g7)
+== NAND + fan-out 2 + chains: 12 islands, 2 inputs, 24 steps
+   counts: constant islands none; evaluate steps starting at +1 0 (falling 0); same-class copies 0; non-monotone islands none
+   float: old window +0.039513 ok True; strict window +0.039513 ok True; strict min slack per kind: frozen +48.5071 (b), hc>0 +0.9374 (-), hold +1.9091 (q0), idle +0.1444 (q1), off +0.0198 (p0), on +0.0198 (p0), reset +0.1880 (o1)
+   strict with all fixes off == certify(): True; strict window == old window: True
+   exact [ideal]: old window +0.039513 eta 87/5000 ok True; strict window +0.039513 eta 87/5000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.5071 (b), hc>0 +0.9370 (-), hold +1.9087 (q0), idle +0.1445 (q1), off +0.0198 (p0), on +0.0197 (p0), reset +0.1880 (o1)
+   exact [dyadic]: old window +0.039513 eta 87/5000 ok True; strict window +0.039513 eta 87/5000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.5071 (b), hc>0 +0.9370 (-), hold +1.9087 (q0), idle +0.1445 (q1), off +0.0198 (p0), on +0.0197 (p0), reset +0.1880 (o1)
+== NOR + fan-out 2 + chains: 12 islands, 2 inputs, 24 steps
+   counts: constant islands none; evaluate steps starting at +1 0 (falling 0); same-class copies 0; non-monotone islands none
+   float: old window +0.039513 ok True; strict window +0.039513 ok True; strict min slack per kind: frozen +48.5803 (b), hc>0 +0.9268 (-), hold +1.8799 (o2), idle +0.1006 (o2), off +0.0198 (p0), on +0.0198 (p0), reset +0.1468 (g)
+   strict with all fixes off == certify(): True; strict window == old window: True
+   exact [ideal]: old window +0.039513 eta 87/5000 ok True; strict window +0.039513 eta 87/5000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.5803 (b), hc>0 +0.9270 (-), hold +1.8801 (o2), idle +0.1008 (o2), off +0.0198 (p0), on +0.0197 (p0), reset +0.1471 (g)
+   exact [dyadic]: old window +0.039513 eta 87/5000 ok True; strict window +0.039513 eta 87/5000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.5803 (b), hc>0 +0.9270 (-), hold +1.8801 (o2), idle +0.1008 (o2), off +0.0198 (p0), on +0.0197 (p0), reset +0.1471 (g)
+== NAND computed inputs 3/3/1.7: 15 islands, 2 inputs, 48 steps
+   counts: constant islands none; evaluate steps starting at +1 0 (falling 0); same-class copies 0; non-monotone islands none
+   float: old window +0.021012 ok True; strict window +0.021012 ok True; strict min slack per kind: frozen +48.6374 (Sb), hc>0 +0.9352 (-), hold +1.8808 (o2_0), idle +0.1366 (o2_0), off +0.0105 (o1_0), on +0.0105 (o1_0), reset +0.2272 (g)
+   strict with all fixes off == certify(): True; strict window == old window: True
+   exact [ideal]: old window +0.021012 eta 449/50000 ok True; strict window +0.021012 eta 449/50000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.6374 (Sb), hc>0 +0.9350 (-), hold +1.8807 (o1_0), idle +0.1364 (o1_0), off +0.0103 (o1_0), on +0.0107 (o1_0), reset +0.2273 (g)
+   exact [dyadic]: old window +0.021012 eta 449/50000 ok True; strict window +0.021012 eta 449/50000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.6374 (Sb), hc>0 +0.9350 (-), hold +1.8807 (o2_0), idle +0.1364 (o2_0), off +0.0103 (o1_0), on +0.0107 (o2_0), reset +0.2273 (g)
+== crossing (crossover BEST): 22 islands, 2 inputs, 30 steps
+   counts: constant islands none; evaluate steps starting at +1 0 (falling 0); same-class copies 0; non-monotone islands none
+   float: old window +0.021437 ok True; strict window +0.021437 ok True; strict min slack per kind: frozen +48.6393 (Su), hc>0 +0.9138 (-), hold +1.8491 (u1), idle +0.0661 (u1), off +0.0107 (v3), on +0.0107 (v3), reset +0.2444 (v2)
+   strict with all fixes off == certify(): True; strict window == old window: True
+   exact [dyadic]: old window +0.021437 eta 191/20000 ok True; strict window +0.021437 eta 191/20000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.6393 (Su), hc>0 +0.9140 (-), hold +1.8494 (u1), idle +0.0663 (u1), off +0.0105 (v3), on +0.0110 (v3), reset +0.2441 (v2)
+== XOR, x in B: 47 islands, 2 inputs, 96 steps
+   counts: constant islands none; evaluate steps starting at +1 0 (falling 0); same-class copies 0; non-monotone islands none
+   float: old window +0.036046 ok True; strict window +0.036046 ok True; strict min slack per kind: frozen +48.6380 (Sui0), hc>0 +0.9270 (-), hold +1.8784 (wux_1), idle +0.1139 (wxo_0), off +0.0180 (u), on +0.0180 (u), reset +0.2526 (wvx_9)
+   strict with all fixes off == certify(): True; strict window == old window: True
+   exact [dyadic]: old window +0.036046 eta 19/1250 ok True; strict window +0.036046 eta 19/1250 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.6380 (Sui0), hc>0 +0.9270 (-), hold +1.8784 (wux_1), idle +0.1137 (wxo_0), off +0.0176 (u), on +0.0185 (u), reset +0.2529 (wvx_9)
+== XOR, x in C: 49 islands, 2 inputs, 96 steps
+   counts: constant islands none; evaluate steps starting at +1 0 (falling 0); same-class copies 0; non-monotone islands none
+   float: old window +0.024564 ok True; strict window +0.024564 ok True; strict min slack per kind: frozen +48.6385 (Sui1), hc>0 +0.9301 (-), hold +1.8833 (x), idle +0.1093 (x), off +0.0123 (x), on +0.0123 (x), reset +0.2505 (wvx_9)
+   strict with all fixes off == certify(): True; strict window == old window: True
+   exact [dyadic]: old window +0.024564 eta 1/100 ok True; strict window +0.024564 eta 1/100 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.6385 (Sui1), hc>0 +0.9300 (-), hold +1.8833 (wvx_1), idle +0.1097 (x), off +0.0128 (x), on +0.0118 (x), reset +0.2500 (wvx_9)
+== NAND tree, x in B: 47 islands, 4 inputs, 96 steps
+   counts: constant islands none; evaluate steps starting at +1 0 (falling 0); same-class copies 0; non-monotone islands none
+   float: old window +0.035376 ok True; strict window +0.035376 ok True; strict min slack per kind: frozen +48.6343 (Svi0), hc>0 +0.9262 (-), hold +1.8753 (wvx_1), idle +0.1116 (wux_0), off +0.0177 (wux_3), on +0.0177 (wux_3), reset +0.2521 (wux_9)
+   strict with all fixes off == certify(): True; strict window == old window: True
+   exact [dyadic]: old window +0.035376 eta 153/10000 ok True; strict window +0.035376 eta 153/10000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.6343 (Svi0), hc>0 +0.9260 (-), hold +1.8752 (wvx_1), idle +0.1114 (wux_0), off +0.0178 (v), on +0.0175 (wux_3), reset +0.2517 (wux_9)
+== NAND tree, x in C: 49 islands, 4 inputs, 96 steps
+   counts: constant islands none; evaluate steps starting at +1 0 (falling 0); same-class copies 0; non-monotone islands none
+   float: old window +0.023465 ok True; strict window +0.023465 ok True; strict min slack per kind: frozen +48.6344 (Svi0), hc>0 +0.9296 (-), hold +1.8801 (wux_1), idle +0.1087 (x), off +0.0117 (x), on +0.0117 (x), reset +0.2499 (wux_9)
+   strict with all fixes off == certify(): True; strict window == old window: True
+   exact [dyadic]: old window +0.023465 eta 493/50000 ok True; strict window +0.023465 eta 493/50000 (ok) ok True; identical (window as Fraction, eta, every two-sided hc): True
+     strict exact min slack per kind: frozen +48.6344 (Svi0), hc>0 +0.9300 (-), hold +1.8805 (wux_1), idle +0.1085 (x), off +0.0116 (x), on +0.0119 (x), reset +0.2499 (wux_9)
+
+summary (old = Clocked.certify() / ExactCert; strict = this file; exact eta in units of the relative noise budget)
+design                          isl  old float  strict fl    ok |  old ideal      eta     strict      eta    ok | old dyadic      eta     strict      eta    ok
+NOT chain 12                     13  +0.050519  +0.050519  True |  +0.050519   0.0227  +0.050519   0.0227  True |  +0.050519   0.0227  +0.050519   0.0227  True
+NAND + fan-out 2 + chains        12  +0.039513  +0.039513  True |  +0.039513   0.0174  +0.039513   0.0174  True |  +0.039513   0.0174  +0.039513   0.0174  True
+NOR + fan-out 2 + chains         12  +0.039513  +0.039513  True |  +0.039513   0.0174  +0.039513   0.0174  True |  +0.039513   0.0174  +0.039513   0.0174  True
+NAND computed inputs 3/3/1.7     15  +0.021012  +0.021012  True |  +0.021012  0.00898  +0.021012  0.00898  True |  +0.021012  0.00898  +0.021012  0.00898  True
+crossing (crossover BEST)        22  +0.021437  +0.021437  True |          -        -          -        -     - |  +0.021437  0.00955  +0.021437  0.00955  True
+XOR, x in B                      47  +0.036046  +0.036046  True |          -        -          -        -     - |  +0.036046   0.0152  +0.036046   0.0152  True
+XOR, x in C                      49  +0.024564  +0.024564  True |          -        -          -        -     - |  +0.024564     0.01  +0.024564     0.01  True
+NAND tree, x in B                47  +0.035376  +0.035376  True |          -        -          -        -     - |  +0.035376   0.0153  +0.035376   0.0153  True
+NAND tree, x in C                49  +0.023465  +0.023465  True |          -        -          -        -     - |  +0.023465  0.00986  +0.023465  0.00986  True
+every design unchanged and the all-fixes-off mode reproduces certify(): True

@@ -1,0 +1,114 @@
+farfield_wires.py -- wire-pitch far-field lemma (farfield_wires.md)
+alpha = 3/100; all bounds and the pitch table in exact rational arithmetic
+
+kernel: max |bracket| on an angle grid = 2.000000, bound used = 2.0
+NOT chain (certify_gates.chain, dir 0): hop angles [-60.0, -30.0, 0.0] deg, period [-60.0, 0.0, -30.0], classes ABCABC...
+NOT chain chord-arc: |p_a - p_b| >= (sqrt3/2)|a-b| for every start phase and |a-b| <= 120: True (exact in Q(sqrt3)); equality at (phase, n) = [(0, 2)]; kappa used = 433/500 < sqrt(3)/2
+
+noise multiplier: certify_exact scales eta by M = |h| + sum|J_kj| per condition, so a far field
+F is covered by the certificate if F <= eta * min M (and, with no noise at all, if F < min slack):
+  NOT chain 12                     min M = 1.0512   min slack at eta=0 = 0.02508   max eta = 0.0227
+  NAND + fan-out 2 + chains        min M = 1.0584   min slack at eta=0 = 0.01968   max eta = 0.0174
+  NOR + fan-out 2 + chains         min M = 1.0584   min slack at eta=0 = 0.01968   max eta = 0.0174
+  NAND computed inputs 3/3/1.7     min M = 1.0418   min slack at eta=0 = 0.01034   max eta = 0.00898
+  compose_buffer.new(E=1.0, R=1.4), build_tree(R=1.4): every field step has |h| >= 1.0, so M >= 1
+  -> max eta is a valid absolute budget for the far field (it then uses the whole noise budget).
+
+required pitch P (grid 0.1, rounded up; T_rel + T_far <= budget; kappa = 433/500):
+  T_rel(q=4, n0) = n0=6: 0.00606, n0=8: 0.00327, n0=12: 0.00139, n0=16: 0.00077
+  design                                   budget     n0=inf b=1     n0=inf b=4  q=4 n0=12 b=1  q=4 n0=12 b=4   q=4 n0=8 b=1   q=4 n0=6 b=1
+  NOT chain 12                            0.02270            7.4           14.4            7.7           14.9            8.0            8.6
+    (no noise: min slack)                 0.02508            7.1           13.8            7.3           14.1            7.6            8.1
+  NAND + fan-out 2 + chains               0.01740            8.4           16.4            8.8           17.1            9.3           10.3
+    (no noise: min slack)                 0.01968            8.0           15.5            8.2           16.0            8.7            9.5
+  NOR + fan-out 2 + chains                0.01740            8.4           16.4            8.8           17.1            9.3           10.3
+    (no noise: min slack)                 0.01968            8.0           15.5            8.2           16.0            8.7            9.5
+  NAND computed inputs 3/3/1.7            0.00898           11.6           22.7           12.6           24.6           14.4           19.9
+    (no noise: min slack)                 0.01034           10.8           21.2           11.6           22.7           13.0           16.5
+  XOR3 + readout, x in C                  0.01000           11.0           21.5           11.8           23.2           13.3           17.2
+  XOR3 + readout, x in B                  0.01520            9.0           17.5            9.4           18.4           10.1           11.5
+  NAND tree + readout, x in B             0.01530            9.0           17.5            9.4           18.3           10.1           11.4
+  NAND tree + readout, x in C             0.00986           11.1           21.7           11.9           23.4           13.4           17.5
+
+kappa sensitivity, tightest budget 0.00898 (NAND computed inputs 3/3/1.7), n0 = inf, b = 1:
+  kappa = 1       : P >= 10.9
+  kappa = sqrt3/2 : P >= 11.6
+  kappa = 1/sqrt2 : P >= 12.7
+  kappa = 2/pi    : P >= 13.3
+  kappa = 1/2     : P >= 14.9
+
+T_rel check, straight wire both ends, n0=3: sum|J| = 9.246828e-03, bound = 9.246829e-03, ratio 1.0000
+T_rel check, straight wire both ends, n0=6: sum|J| = 1.967383e-03, bound = 1.967385e-03, ratio 1.0000
+T_rel check, straight wire both ends, n0=12: sum|J| = 4.528317e-04, bound = 4.528328e-04, ratio 1.0000
+disk count check, parallel straight wires P=6: max islands in open P/2-disk = 6, bound = 6
+disk count check, parallel straight wires P=10: max islands in open P/2-disk = 10, bound = 10
+disk count check, parallel straight wires P=16: max islands in open P/2-disk = 16, bound = 16
+
+brute-force sums (finite layouts; a finite layout satisfying the assumptions is itself a valid
+layout, so the comparison is one-sided and needs no tail). rel = related islands at r < P not
+certified, far = every island at r >= P. ratio = bound / measured.
+  layout                                         P  n0   kappa  kap_i     m    rel|J|     T_rel    far|J|  far2a/r3     T_far    tot|J|     bound ratio|J|  ratio2a
+  parallel straight, axes along wire             6   4  1.0000 1.0000  6/6   0.002835  0.004802  0.005946  0.012469  0.026667  0.008781  0.031469     3.58     2.06
+  parallel straight, axes across wire            6   4  1.0000 1.0000  6/6   0.001417  0.004802  0.007199  0.012469  0.026667  0.008616  0.031469     3.65     2.06
+  parallel NOT chains (offset 6.44)              6   6  0.8660 0.8660  7/7   0.000460  0.003029  0.005603  0.011637  0.031111  0.006063  0.034140     5.63     2.76
+  serpentine (square turns), ref mid-arm         6   4  0.7071 1.0000  6/9   0.002835  0.004802  0.005889  0.012390  0.040000  0.008724  0.044802     5.14     2.94
+  serpentine (square turns), ref at turn         6   4  0.7071 1.0000  7/9   0.002005  0.004802  0.003797  0.007249  0.040000  0.005802  0.044802     7.72     4.44
+  serpentine (round turns), ref mid-arm          6   4  0.7386 1.0000  6/9   0.002835  0.004802  0.005893  0.012395  0.040000  0.008728  0.044802     5.13     2.94
+  serpentine (round turns), ref at turn          6   4  0.7386 0.8054  6/9   0.003242  0.009191  0.002798  0.005793  0.040000  0.006040  0.049191     8.14     4.95
+  grid of wires (basket weave), ref mid-wire     6   4  1.0000 1.0000  6/6   0.002835  0.004802  0.001741  0.005277  0.026667  0.004576  0.031469     6.88     3.88
+  grid of wires (basket weave), ref wire end     6   4  1.0000 1.0000  6/6   0.001417  0.002401  0.003719  0.006667  0.026667  0.005136  0.029068     5.66     3.60
+  concentric square rings, ref = centre point    6   0  0.7071 1.0000  7/9   0.000000  0.000000  0.005557  0.015031  0.040000  0.005557  0.040000     7.20     2.66
+  concentric square rings, ref on ring 3 mid-side   6   4  0.7071 1.0000  7/9   0.002835  0.004802  0.005821  0.012427  0.040000  0.008656  0.044802     5.18     2.94
+  4-arm stars gap P (b=4), ref arm 1 island 0    6   0  1.0000 1.0000 10/24  0.000000  0.000000  0.001099  0.002375  0.106667  0.001099  0.106667    97.10    44.92
+  4-arm stars gap P (b=4), ref arm 1 island 3    6   0  1.0000 1.0000 10/24  0.000000  0.000000  0.001311  0.002502  0.106667  0.001311  0.106667    81.33    42.63
+  4-arm stars gap P (b=4), ref arm 1 island 6    6   0  1.0000 1.0000 10/24  0.000000  0.000000  0.001943  0.003145  0.106667  0.001943  0.106667    54.89    33.92
+  NAND tiles gap P, island 0 (m <= tile size)    6   0       -      - 13/15  0.000000  0.000000  0.002567  0.005300  0.066667  0.002567  0.066667    25.97    12.58
+  NAND tiles gap P, island 4 (m <= tile size)    6   0       -      - 13/15  0.000000  0.000000  0.002699  0.005346  0.066667  0.002699  0.066667    24.70    12.47
+  NAND tiles gap P, island 8 (m <= tile size)    6   0       -      - 13/15  0.000000  0.000000  0.002699  0.005346  0.066667  0.002699  0.066667    24.70    12.47
+  NAND tiles gap P, island 12 (m <= tile size)   6   0       -      - 13/15  0.000000  0.000000  0.002584  0.005393  0.066667  0.002584  0.066667    25.80    12.36
+  parallel straight, axes along wire            10   4  1.0000 1.0000 10/10  0.004139  0.004802  0.002093  0.004443  0.009600  0.006233  0.014402     2.31     1.68
+  parallel straight, axes across wire           10   4  1.0000 1.0000 10/10  0.002070  0.004802  0.002568  0.004443  0.009600  0.004638  0.014402     3.11     1.68
+  parallel NOT chains (offset 10.46)            10   6  0.8660 0.8660 12/12  0.001183  0.003029  0.002072  0.004352  0.011520  0.003255  0.014549     4.47     2.31
+  serpentine (square turns), ref mid-arm        10   4  0.7071 1.0000 10/15  0.004139  0.004802  0.002073  0.004415  0.014400  0.006212  0.019202     3.09     2.24
+  serpentine (square turns), ref at turn        10   4  0.7071 1.0000 12/15  0.002927  0.004802  0.001319  0.002564  0.014400  0.004246  0.019202     4.52     2.86
+  serpentine (round turns), ref mid-arm         10   4  0.6635 1.0000 10/16  0.004139  0.004802  0.002075  0.004417  0.015360  0.006214  0.020162     3.24     2.36
+  serpentine (round turns), ref at turn         10   4  0.6635 0.7976 11/16  0.004628  0.009464  0.001007  0.001883  0.015360  0.005635  0.024824     4.41     3.43
+  grid of wires (basket weave), ref mid-wire    10   4  1.0000 1.0000 10/10  0.004139  0.004802  0.000531  0.001740  0.009600  0.004670  0.014402     3.08     2.45
+  grid of wires (basket weave), ref wire end    10   4  1.0000 1.0000 10/10  0.002070  0.002401  0.001279  0.002316  0.009600  0.003349  0.012001     3.58     2.74
+  concentric square rings, ref = centre point   10   0  0.7071 1.0000 12/15  0.000000  0.000000  0.002015  0.005415  0.014400  0.002015  0.014400     7.14     2.66
+  concentric square rings, ref on ring 3 mid-side  10   4  0.7071 1.0000 12/15  0.004139  0.004802  0.002048  0.004429  0.014400  0.006187  0.019202     3.10     2.24
+  4-arm stars gap P (b=4), ref arm 1 island 0   10   0  1.0000 1.0000 18/40  0.000000  0.000000  0.000384  0.000836  0.038400  0.000384  0.038400    99.89    45.92
+  4-arm stars gap P (b=4), ref arm 1 island 5   10   0  1.0000 1.0000 18/40  0.000000  0.000000  0.000457  0.000880  0.038400  0.000457  0.038400    84.06    43.63
+  4-arm stars gap P (b=4), ref arm 1 island 10  10   0  1.0000 1.0000 18/40  0.000000  0.000000  0.000667  0.001097  0.038400  0.000667  0.038400    57.59    35.01
+  NAND tiles gap P, island 0 (m <= tile size)   10   0       -      - 15/15  0.000000  0.000000  0.001020  0.002113  0.014400  0.001020  0.014400    14.11     6.81
+  NAND tiles gap P, island 4 (m <= tile size)   10   0       -      - 15/15  0.000000  0.000000  0.001083  0.002124  0.014400  0.001083  0.014400    13.29     6.78
+  NAND tiles gap P, island 8 (m <= tile size)   10   0       -      - 15/15  0.000000  0.000000  0.001083  0.002124  0.014400  0.001083  0.014400    13.29     6.78
+  NAND tiles gap P, island 12 (m <= tile size)  10   0       -      - 15/15  0.000000  0.000000  0.001030  0.002131  0.014400  0.001030  0.014400    13.98     6.76
+  parallel straight, axes along wire            16   4  1.0000 1.0000 16/16  0.004553  0.004802  0.000809  0.001726  0.003750  0.005362  0.008552     1.60     1.36
+  parallel straight, axes across wire           16   4  1.0000 1.0000 16/16  0.002276  0.004802  0.000999  0.001726  0.003750  0.003275  0.008552     2.61     1.36
+  parallel NOT chains (offset 16.48)            16   6  0.8660 0.8660 18/19  0.001395  0.003029  0.000840  0.001748  0.004453  0.002235  0.007482     3.35     1.83
+  serpentine (square turns), ref mid-arm        16   4  0.7071 1.0000 16/23  0.004553  0.004802  0.000801  0.001715  0.005391  0.005354  0.010193     1.90     1.63
+  serpentine (square turns), ref at turn        16   4  0.7071 1.0000 19/23  0.003219  0.004802  0.000505  0.000992  0.005391  0.003725  0.010193     2.74     1.84
+  serpentine (round turns), ref mid-arm         16   4  0.6654 1.0000 16/25  0.004553  0.004802  0.000802  0.001716  0.005859  0.005354  0.010662     1.99     1.70
+  serpentine (round turns), ref at turn         16   4  0.6654 0.7487 17/25  0.004572  0.011442  0.000399  0.000806  0.005859  0.004970  0.017302     3.48     3.01
+  grid of wires (basket weave), ref mid-wire    16   4  1.0000 1.0000 16/16  0.004553  0.004802  0.000186  0.000645  0.003750  0.004739  0.008552     1.80     1.65
+  grid of wires (basket weave), ref wire end    16   4  1.0000 1.0000 16/16  0.002276  0.002401  0.000487  0.000887  0.003750  0.002763  0.006151     2.23     1.94
+  concentric square rings, ref = centre point   16   0  0.7071 1.0000 19/23  0.000000  0.000000  0.000791  0.002116  0.005391  0.000791  0.005391     6.82     2.55
+  concentric square rings, ref on ring 3 mid-side  16   4  0.7071 1.0000 19/23  0.004553  0.004802  0.000791  0.001720  0.005391  0.005344  0.010193     1.91     1.62
+  4-arm stars gap P (b=4), ref arm 1 island 0   16   0  1.0000 1.0000 30/64  0.000000  0.000000  0.000148  0.000323  0.015000  0.000148  0.015000   101.52    46.49
+  4-arm stars gap P (b=4), ref arm 1 island 8   16   0  1.0000 1.0000 30/64  0.000000  0.000000  0.000175  0.000339  0.015000  0.000175  0.015000    85.64    44.20
+  4-arm stars gap P (b=4), ref arm 1 island 16  16   0  1.0000 1.0000 30/64  0.000000  0.000000  0.000254  0.000421  0.015000  0.000254  0.015000    59.17    35.63
+  NAND tiles gap P, island 0 (m <= tile size)   16   0       -      - 15/15  0.000000  0.000000  0.000378  0.000782  0.003516  0.000378  0.003516     9.31     4.50
+  NAND tiles gap P, island 4 (m <= tile size)   16   0       -      - 15/15  0.000000  0.000000  0.000402  0.000784  0.003516  0.000402  0.003516     8.75     4.49
+  NAND tiles gap P, island 8 (m <= tile size)   16   0       -      - 15/15  0.000000  0.000000  0.000402  0.000784  0.003516  0.000402  0.003516     8.75     4.49
+  NAND tiles gap P, island 12 (m <= tile size)  16   0       -      - 15/15  0.000000  0.000000  0.000383  0.000785  0.003516  0.000383  0.003516     9.18     4.48
+
+tightness: bound / sum|J| ranges 1.60 .. 101.52 (tightest: parallel straight, axes along wire); bound / sum 2a/r^3: 1.36 .. 46.49
+
+check: every measured sum is below its bound, every disk count below m, chain kappa exact: OK
+mutations (each must be detected):
+  kernel bound 2 -> 1.9                                  : 1 violations, e.g. ('kernel', 2.0)
+  disk count bound ceil(P/kappa) -> ceil(P/kappa) - 1    : 3 violations, e.g. ('m', 6)
+  T_rel x 0.95                                           : 3 violations, e.g. ('T_rel', 3)
+  T_far x 0.4                                            : 6 violations, e.g. ('parallel straight, axes along wire', 'far')
+all mutations detected: the checks can fail

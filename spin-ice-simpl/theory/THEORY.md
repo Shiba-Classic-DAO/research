@@ -3,9 +3,10 @@
 **Status, 8 December 2026: work in progress.** Proven: the problem is in P. Not proven: that
 it is P-hard. What exists for hardness is a proof plan, single gadgets certified in floating point
 and re-checked in exact rational arithmetic (NOT chain, NAND, NOR, NAND with computed inputs), a
-native wire crossing, a readable XOR and a readable two-level NAND tree (under a timing rule
-checked per layout), and a proved
-far-field bound that is too weak for local certificates at today's island density.
+native wire crossing, a readable XOR and a readable two-level NAND tree, a delay schedule with a
+proof sketch that keeps the timing rule at any depth (tested to depth 4), a strict certifier that
+closes three logic gaps of the first one, and a proved far-field bound for wires at a pitch of
+about 8 to 12 lattice units (assumptions on window depth and routing not yet met by a layout).
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -278,20 +279,68 @@ demanded even parity; `compose_buffer.chain_in` fixes it.
 The window does not shrink with the length of the chain. The certificate can fail: at α = 0.05
 it reports negative slack for the NOR design and the simulation then gives wrong outputs.
 
+### Fourth round (8 December 2026): strict certifier, wire-pitch lemma, delay schedule
+
+Three parallel strands, each re-run by the main loop with identical output (apart from timings).
+
+**Strict certifier** (`certify_strict.md`, `certify_strict.py`, output `certify-strict-2026-12-08.txt`).
+It closes the three logic gaps of `certify()`. (1) Every bound of a constant island is now
+compared with its own threshold. (2) The start value of an evaluated island comes from the
+trace; an island that must fall from +1 gets its own condition. (3) In two-class mode, only
+monotone same-class ID copies are fixed at −1, and non-monotone islands are seen over the full
+range. Each check fails on a crafted layout that the old `certify()` passes and that a
+simulation over every flip order gets wrong. Re-run on all nine designs reported so far (four
+gadgets, the crossing, the four readable compositions): windows and max η are identical in
+float and exact arithmetic, because none of the gaps applies to them.
+
+**Wire-pitch lemma** (`farfield_wires.md`, `farfield_wires.py`, output
+`farfield-wires-2026-12-08.txt`). If far islands lie on wires with chord-arc constant κ and every
+open disk of radius P/2 meets at most b unrelated wires, their total coupling is at most
+32αb⌈P/κ⌉/P³, about 32αb/(κP²); related wire ends add q·(2α/κ₀³)·Σ_{n≥n0} n⁻³. Proof by a disk
+count plus the mean-value inequality for the subharmonic |x|⁻³. κ = √3/2 is proved exactly for
+the straight NOT chain. With max η as the budget, pure wires (b = 1) need a pitch of 7.4 to 11.6
+lattice units across the designs; with b = 4 about 14 to 23. Brute-force sums on nine layout
+families stay below the bound (ratio 1.6 to about 100) and four mutations of the constants are
+caught. Open: every island must sit deep (n0 ≈ 8 to 12) inside some certified window, b, κ and
+κ₀ are not measured on routed layouts, and using max η leaves nothing for fabrication noise.
+
+**Delay schedule** (`compose_sched.md`, `compose_sched.py`, output `compose-sched-2026-12-08.txt`).
+Rule (R): start every C island in its *spacer* value (computed from structure alone: NAND of the
+input spacers, inverted by NOT hops), and at every NAND the input that arrives last must carry
+spacer 0 (on a tie, at least one input). As a wire rule: a late input that comes from a gate
+arrives through an odd wire. Proof sketch: by induction over arrival time every island shows its
+spacer, then its final value, and changes at most once (L1); a race needs both inputs at 1 just
+before the fall, which (R) excludes (L2). Equal path lengths alone are not enough (the round-3
+8/8 control is a tie of two spacer-1 inputs).
+
+| design | islands | float window | wrong own / flatspin | exact window | max η | race events |
+| --- | ---: | ---: | --- | ---: | ---: | --- |
+| tree NAND(NAND(a,b), ¬NAND(c,d)), x in B | 50 | +0.036 | 0/16, 0/16 | +0.035742 | 0.0153 | 0 |
+| the same, x in C | 52 | +0.025 | 0/16, 0/16 | +0.024885 | 0.0106 | 0 |
+| ripple, depth 3 | 32 | +0.035 | 0/16, 0/16 | +0.034809 | 0.0147 | 0 |
+| ripple, depth 4 | 40 | +0.035 | 0/32, 0/32 | +0.035491 | 0.0152 | 0 |
+| controls breaking (R) (timing or spacer) | 32–52 | −0.007 to −0.010 | fail | | | 1 to 62 |
+
+The window does not shrink with depth. Limits: the ripple tests depth, not full logic (its
+function is an OR of literals); a full NAND under (R) needs an inverter with a late constant-1
+input, argued but not built; fan-out, reconvergence and the crossing are not yet in a scheduled
+layout; the start state is part of the design (an arbitrary start is not covered); the flatspin
+column checks only the final state.
+
 ## Open steps
 
 1. **Rigorous local certificate** in the memoryless form above (enumerate predecessor-class
    assignments per island instead of following traces from one initial state), for a finite
    catalogue of tiles: straight wires in each direction, turns, fan-out, NAND, crossing, class
    padding. Exact arithmetic and η exist (`certify_exact.py`) for trace-based certificates; the
-   three logic gaps of `certify()` must be closed first.
-2. **Far-field bound**: proved for areas (`farfield.md`), too weak at today's density. Missing:
-   a lemma for islands on wires (curves) with a pitch P between unrelated wires, and a router
-   that keeps that pitch.
-3. **Composition**: gates can now be read and chained (third round) under the race rule (E),
-   checked per layout on traces. Missing: a delay schedule that guarantees (E) in deep circuits
-   (wire lengths per level), fan-out inside such layouts, the crossing inside a layout, and (E)
-   in the memoryless tile certificate of step 1.
+   three logic gaps of `certify()` are closed in `certify_strict.py` (fourth round).
+2. **Far-field bound**: proved for wires at pitch P (`farfield_wires.md`, fourth round). Missing:
+   overlapping certified windows in which every island sits deep enough (n0 ≈ 8 to 12), and a
+   router that keeps the pitch and the measured κ, κ₀ and b.
+3. **Composition**: rule (R) (fourth round) keeps the race rule (E) at any depth, with a proof
+   sketch and tests to depth 4. Missing: a full NAND under (R) (inverter with a late constant-1
+   input), fan-out and the crossing inside a scheduled layout, a start from an arbitrary state,
+   and (E) in the memoryless tile certificate of step 1.
 4. **Write-up** of the reduction (layout, class alignment by wire length mod 3, induction).
 5. **Lean**: the certificate is finite rational interval arithmetic. Lean can check it, and the
    induction can be formalised; then nobody has to trust the Python.
