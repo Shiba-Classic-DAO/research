@@ -7,7 +7,10 @@ native wire crossing, a readable XOR and a readable two-level NAND tree, a delay
 proof sketch that keeps the timing rule at any depth (tested to depth 4), a strict certifier that
 closes three logic gaps of the first one, and a proved far-field bound for wires at a pitch of
 about 8 to 12 lattice units (assumptions on window depth and routing not yet met by a layout),
-and a circuit with internal fan-out whose two wires cross in the native crossing (+0.0105).
+a circuit with internal fan-out whose two wires cross in the native crossing (+0.0105), an
+inverter that completes the gate library under (R) (full NAND and 4-NAND XOR certify), a
+memoryless local certificate that the scheduled designs pass at radius 3, and nine snap-together
+wire tiles (the NAND and crossing tiles are missing).
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -352,22 +355,87 @@ Limits: two free adapter islands with non-standard couplings, the clearance waiv
 pairs, four inputs from one start state, searches capped in time (their candidate counts vary
 between runs; the certified layout and its numbers were reproduced exactly).
 
+### Fifth round (8 December 2026): inverter, memoryless certificate, tiles
+
+Three parallel strands, each re-run by the main loop with identical output (apart from timings).
+
+**Inverter under rule (R)** (`compose_inv.md`/`.py`, output `compose-inv-2026-12-08.txt`, picture
+`inv-xor.png`). Under (R) a wire of parity π from a gate carries g⊕π with spacer 1⊕π, so the
+late input of a gate must come through an odd wire and every gate computes ¬s ∨ y: the library
+is not complete. The fix is inv = NAND(g', k): g' an even wire (spacer 1) and k a constant-1
+chain with spacer 0 that arrives no earlier than g'. Then (R) holds at inv, inv has spacer 1
+and value ¬g, and an odd wire from inv carries g with spacer 0, usable as a late input. Both
+conditions are needed: with spacer 1 on k, (R) breaks downstream; with k early, g' falls against
+inv's reader.
+
+| design | islands | float window | wrong own / flatspin | exact window (StrictExact) | max η | race events |
+| --- | ---: | ---: | --- | ---: | ---: | --- |
+| inv = NAND(g, 1), g = NAND(a, b) | 38 | +0.0392 | 0/4, 0/4 | +0.039162 | 0.0166 | 0 |
+| full NAND x = NAND(NAND(a,b), NAND(c,d)) | 69 | +0.0348 | 0/16, 0/16 | +0.034829 | 0.0150 | 0 |
+| 4-NAND XOR with shared n, x = NAND(p, odd wire from inv(q)) | 90 | +0.0177 | 0/4, 0/4 | +0.017678 | 0.00718 | 0 |
+| controls: constant chain cut, or chain with spacer 1 | 27–90 | −0.006 to −0.012 | fail | | | 1 to 8 |
+
+One control (spacer 1 at the lone inverter) still certifies: a race event is necessary for
+failure, not sufficient; it fails downstream at x in the full NAND and the XOR. The XOR is planar
+(no crossing); its literals at p and q are spacer-0 chains that tie with the n wires, and q's
+reader sits next to the n wire and certifies (+0.0401), which corrects the statement in
+`compose_fanout2.md` that this placement is structurally impossible under (R). The constant
+chain grows with the arrival time of g' (area O(size × depth), still polynomial).
+
+**Memoryless local certificate** (`certify_local.md`/`.py`, output `certify-local-2026-12-08.txt`).
+Hypothesis H1 (lemma L1 of rule (R) in evaluation steps): an island shows its spacer before its
+arrival P and one final bit from P on. Check LC(k, r) for island k: take every island within
+distance r, enumerate all bit vectors of the boundary inputs (each following H1), run the ideal
+semantics inside the patch only, and require (1) k's local history satisfies H1, (2) every field
+condition of `ExactCert` holds with the far field bounded by Φ_k = Σ max|J_kj| over islands
+outside the patch, (3) a threshold exists. Claim (sketch): if every island passes LC, the ideal
+trace satisfies H1 and the physical state equals it after every field step, for any inputs and
+any flip order (two inductions, argued). Exact integer bounds.
+
+| design | trace window | local r = 3 | local r = ∞ | pass |
+| --- | ---: | ---: | ---: | --- |
+| NOT chain 12 (spacer start) | +0.050979 | +0.047804 | +0.050979 | yes |
+| NAND fan-out + chains (spacer start) | +0.039513 | +0.038434 | +0.039513 | yes |
+| tree, x in B / x in C | +0.035742 / +0.024885 | +0.027990 / +0.017788 | equal to trace | yes |
+| ripple depth 3 / 4 | +0.034809 / +0.035491 | +0.031149 / +0.027517 | equal to trace | yes |
+| crafted example (correlation nine hops away) | +0.044377 | −0.023977 | +0.044377 | no |
+
+The crafted example passes the trace certificate only because a neighbour always equals the
+true input through a correlation outside every patch below r = 12; fed by an independent source,
+the same geometry computes wrong (3/4). At r = ∞ the local window equals the trace window as the
+same integer on all designs (asserted). Gaps: absolute arrival labels (a tile catalogue needs
+them relative and shift-invariant), spacers measured from traces rather than recomputed,
+independent boundary bits (sound, conservative), thresholds per island, the inductions argued,
+no fan-out-with-crossing or inverter designs run yet.
+
+**Tile catalogue** (`tiles.md`/`.py`, output `tiles-2026-12-08.txt`). Cells of side 5L ≈ 13.66
+(L = 1+√3, one straight three-hop macro), tracks at 2L, all ports class A (arrival offset 0 mod 3).
+Nine wire-type tiles certify in a harness (tile with wires on its input and output sides and live
+wires on the others), float and exact: straight W→E/E→W (+0.0738, copy), S→N/N→S (+0.0658, NOT),
+three turns (+0.048 to +0.065), a delay (+0.0487) and a fan-out W→E,N (+0.0478). A 3×3 grid
+assembled only by snapping tiles (151 islands, 3 inputs) certifies at +0.0471, exact +0.047118,
+0/8 wrong: embedding costs less than 0.001. Not done: the NAND tile (inside the cell the literal
+next to the reader ties again, 0.0375 against 0.0375), a parity tile (the search excluded the
+needed macros), the crossing tile and rotations. flatspin, fixed per-tile thresholds and the
+memoryless form are not applied to the tiles yet.
+
 ## Open steps
 
 1. **Rigorous local certificate** in the memoryless form above (enumerate predecessor-class
    assignments per island instead of following traces from one initial state), for a finite
    catalogue of tiles: straight wires in each direction, turns, fan-out, NAND, crossing, class
    padding. Exact arithmetic and η exist (`certify_exact.py`) for trace-based certificates; the
-   three logic gaps of `certify()` are closed in `certify_strict.py` (fourth round).
+   three logic gaps of `certify()` are closed in `certify_strict.py` (fourth round). The local
+   check exists (`certify_local.py`, fifth round) for whole designs; missing: relative arrival
+   labels per tile, the two inductions written out, and the tiles below run through it.
 2. **Far-field bound**: proved for wires at pitch P (`farfield_wires.md`, fourth round). Missing:
    overlapping certified windows in which every island sits deep enough (n0 ≈ 8 to 12), and a
    router that keeps the pitch and the measured κ, κ₀ and b.
 3. **Composition**: rule (R) (fourth round) keeps the race rule (E) at any depth, with a proof
    sketch and tests to depth 4; fan-out and the crossing work together in one circuit (fourth
-   round). Missing: the inverter NAND(g, 1) with a late constant-1 input (needed for a full NAND
-   under (R) and for the 4-NAND XOR with shared n), a standard adapter onto the crossing's
-   off-lattice ports, a start from an arbitrary state, and (E) in the memoryless tile
-   certificate of step 1.
+   round); the inverter completes the library (fifth round). Missing: NAND, parity and crossing
+   tiles in the snap-together catalogue (nine wire tiles exist), a standard adapter onto the
+   crossing's off-lattice ports, and the layout procedure (circuit to tiles, logspace).
 4. **Write-up** of the reduction (layout, class alignment by wire length mod 3, induction).
 5. **Lean**: the certificate is finite rational interval arithmetic. Lean can check it, and the
    induction can be formalised; then nobody has to trust the Python.

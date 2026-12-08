@@ -1,0 +1,184 @@
+== inverter: g = NAND(a, b) in B, even wire g -> inv, inv = NAND(g', k), k from frozen 1, read out
+  inv search (C): {'wires': 3, 'audit': 0, 'rule': 0, 'race': 0, 'cert': 1, 'blocked': 0}, 1 s
+== inv (R)
+  layout: {'L_k': 12, 'wire': 9, 'out': 6}; islands 38, inputs ['a', 'b'], cycles 9, dmin 1.000
+  chain kin: 12 islands from frozen Skin (B, source of one); slot P 14, spacer 0
+  start state: 2 C islands at 1, identical for all 4 inputs: True
+    gate g (B, spacer 1, P 5): inputs gi0 (P 4, spacer 0), gi1 (P 4, spacer 0); readers ['wgi_0'] next to ['gi1']
+    gate inv (C, spacer 1, P 15): inputs wgi_8 (P 14, spacer 1), kin (P 14, spacer 0); readers ['wout_0'] next to ['wgi_8']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 0, change after predicted arrival 0
+  race events (falls, other) total (0, 0); per (gate, input, reader): {('g', 'gi1', 'wgi_0'): (0, 0), ('inv', 'wgi_8', 'wout_0'): (0, 0)}
+  ideal output wout_5 over inputs ['a', 'b']: 1110 -> o = NOT f
+inv (R) (38 isl, dmin 1.000, 9 cycles): float window (two-sided islands) +0.0392; old certify() idle +0.086 reset +0.248 hold +1.875; wrong own with old hc (0.9 E at constant islands) 0/4
+  strict float: ok True, min slack +0.0196; constant islands 1 ['kin_0']; evaluate steps starting at +1 0 (falling 0); non-monotone none
+    per kind: const-on +0.1422 (kin_0), frozen +48.5601 (Skin), hc>0 +0.9254 (-), hold +1.8747 (wgi_1), idle +0.1144 (wgi_0), off +0.0196 (inv), on +0.0196 (inv), reset +0.2480 (kin_6)
+  with the strict hc: wrong own 0/4, flatspin 0/4
+   tightest two-sided islands: [('inv', 0.0392), ('g', 0.0407), ('wgi_1', 0.0479), ('gi0', 0.0504), ('wout_1', 0.0508), ('kin', 0.0516)]
+  ExactCert (certify_exact, old conditions: constant islands checked against 0.9 E only):
+  ExactCert [dyadic]: J max |exact - float| 2.8e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: ['kin_0']
+  exact window (lower bound) +0.039162 at inv; all conditions > 0 at eta = 0: True; max eta 0.0166, re-verified exactly: True
+  exact slacks per kind: frozen +48.5601, hc>0 +0.9000, hold +1.8743, idle +0.0856, off +0.0192, on +0.0200, reset +0.2476
+  StrictExact [dyadic]: ok True, window +0.039162, min slack +0.019209, max eta 0.0166 (ok); 1 s
+    per kind: const-on +0.1419 (kin_0), frozen +48.5601 (Skin), hc>0 +0.9250 (-), hold +1.8743 (wgi_1), idle +0.1142 (wgi_0), off +0.0192 (inv), on +0.0200 (inv), reset +0.2476 (kin_6)
+-- control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1)
+  start state: 2 C islands at 1, identical for all 4 inputs: True
+    gate g (B, spacer 1, P 5): inputs gi0 (P 4, spacer 0), gi1 (P 4, spacer 0); readers ['wgi_0'] next to ['gi1']
+    gate inv (C, spacer 1, P 15): inputs wgi_8 (P 14, spacer 1), kin (P 2, spacer 0); readers ['wout_0'] next to ['wgi_8']
+  rule (R) violations: [('inv', ('wgi_8', 14, 1), ('kin', 2, 0))]
+  L1 measured (islands x inputs): >1 change 7, pre-arrival value != spacer 28, change after predicted arrival 0
+  race events (falls, other) total (1, 0); per (gate, input, reader): {('g', 'gi1', 'wgi_0'): (0, 0), ('inv', 'wgi_8', 'wout_0'): (1, 0)}
+  ideal output wout_5 over inputs ['a', 'b']: 1110 -> o = NOT f
+inv (R) / control (27 isl, dmin 1.000, 9 cycles): float window (two-sided islands) -0.0063; old certify() idle +0.114 reset +0.243 hold +1.874; wrong own with old hc (0.9 E at constant islands) 4/4
+  strict float: ok False, min slack -0.0032; constant islands 1 ['kin']; evaluate steps starting at +1 0 (falling 0); non-monotone none
+    per kind: const-on +0.2041 (kin), frozen +48.6402 (Sgi0), hc>0 +0.8500 (-), hold +1.8736 (wgi_1), idle +0.1143 (wgi_0), off -0.0032 (wgi_8), on -0.0032 (wgi_8), reset +0.2426 (wgi_8)
+  with the strict hc: wrong own 4/4, flatspin 3/4
+   tightest two-sided islands: [('wgi_8', -0.0063), ('g', 0.0407), ('inv', 0.0431), ('wout_1', 0.0458), ('wgi_1', 0.0488), ('gi0', 0.0506)]
+-- control: constant chain with slot spacer 1 (same geometry)
+  start state: 7 C islands at 1, identical for all 4 inputs: True
+    gate g (B, spacer 1, P 5): inputs gi0 (P 4, spacer 0), gi1 (P 4, spacer 0); readers ['wgi_0'] next to ['gi1']
+    gate inv (C, spacer 0, P 15): inputs wgi_8 (P 14, spacer 1), kin (P 14, spacer 1); readers ['wout_0'] next to ['wgi_8']
+  rule (R) violations: [('inv', ('wgi_8', 14, 1), ('kin', 14, 1))]
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 0, change after predicted arrival 0
+  race events (falls, other) total (1, 0); per (gate, input, reader): {('g', 'gi1', 'wgi_0'): (0, 0), ('inv', 'wgi_8', 'wout_0'): (1, 0)}
+  ideal output wout_5 over inputs ['a', 'b']: 1110 -> o = NOT f
+inv (R) / control (38 isl, dmin 1.000, 9 cycles): float window (two-sided islands) +0.0392; old certify() idle +0.086 reset +0.205 hold +1.872; wrong own with old hc (0.9 E at constant islands) 4/4
+  strict float: ok True, min slack +0.0196; constant islands 12 ['kin_0', 'kin_1', 'kin_2', 'kin_3', 'kin_4', 'kin_5', 'kin_6', 'kin_7', 'kin_8', 'kin_9', 'kin_10', 'kin']; evaluate steps starting at +1 0 (falling 0); non-monotone none
+    per kind: const-off +0.1984 (kin_10), const-on +0.1441 (kin_9), frozen +48.6402 (Sgi0), hc>0 +0.8495 (-), hold +1.8722 (wgi_1), idle +0.1140 (wgi_0), off +0.0196 (inv), on +0.0196 (inv), reset +0.1984 (kin_10)
+  with the strict hc: wrong own 0/4, flatspin 0/4
+   tightest two-sided islands: [('inv', 0.0392), ('g', 0.0407), ('wgi_1', 0.0497), ('gi0', 0.0512), ('wgi_0', 0.0576), ('wout_1', 0.0581)]
+  [elapsed 31 s]
+== full NAND: x = NAND(u, odd wire from inv(v)), u = NAND(a, b), v = NAND(c, d)
+  nand search (C, x in B): {'offsets': 12, 'vwires': 25, 'blocked': 0, 'meets': 3, 'audit': 0, 'rule': 0, 'race': 0, 'cert': 1}, 28 s
+== full NAND (R)
+  layout: {'D': array([ 2.73205081, -4.73205081]), 'L_k': 9, 'wv': 6, 'wu': 14, 'wi': 13, 'wo': 6}; islands 69, inputs ['a', 'b', 'c', 'd'], cycles 13, dmin 1.000
+  chain kin: 9 islands from frozen Skin (B, source of one); slot P 11, spacer 0
+  start state: 6 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); readers ['wux_0'] next to ['ui0']
+    gate v (B, spacer 1, P 5): inputs vi0 (P 4, spacer 0), vi1 (P 4, spacer 0); readers ['wvi_0'] next to ['vi1']
+    gate inv (C, spacer 1, P 12): inputs wvi_5 (P 11, spacer 1), kin (P 11, spacer 0); readers ['wix_0'] next to ['wvi_5']
+    gate x (B, spacer 1, P 26): inputs wux_13 (P 19, spacer 1), wix_12 (P 25, spacer 0); readers ['wxo_0'] next to ['wux_13']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 0, change after predicted arrival 0
+  race events (falls, other) total (0, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi1', 'wvi_0'): (0, 0), ('inv', 'wvi_5', 'wix_0'): (0, 0), ('x', 'wux_13', 'wxo_0'): (0, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 1110111011100000 -> o = NOT f
+full NAND (R) (69 isl, dmin 1.000, 13 cycles): float window (two-sided islands) +0.0348; old certify() idle +0.096 reset +0.231 hold +1.875; wrong own with old hc (0.9 E at constant islands) 0/16
+  strict float: ok True, min slack +0.0174; constant islands 1 ['kin_0']; evaluate steps starting at +1 0 (falling 0); non-monotone none
+    per kind: const-on +0.1486 (kin_0), frozen +48.5551 (Skin), hc>0 +0.9256 (-), hold +1.8750 (wux_1), idle +0.1100 (wxo_0), off +0.0174 (x), on +0.0174 (x), reset +0.2315 (wux_9)
+  with the strict hc: wrong own 0/16, flatspin 0/16
+   tightest two-sided islands: [('x', 0.0348), ('v', 0.0351), ('u', 0.0375), ('inv', 0.0393), ('vi0', 0.0433), ('wvi_1', 0.0459)]
+  ExactCert (certify_exact, old conditions: constant islands checked against 0.9 E only):
+  ExactCert [dyadic]: J max |exact - float| 3.5e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: ['kin_0']
+  exact window (lower bound) +0.034829 at x; all conditions > 0 at eta = 0: True; max eta 0.015, re-verified exactly: True
+  exact slacks per kind: frozen +48.5551, hc>0 +0.9000, hold +1.8755, idle +0.0957, off +0.0176, on +0.0172, reset +0.2317
+  StrictExact [dyadic]: ok True, window +0.034829, min slack +0.017242, max eta 0.015 (ok); 11 s
+    per kind: const-on +0.1485 (kin_0), frozen +48.5551 (Skin), hc>0 +0.9260 (-), hold +1.8755 (wux_1), idle +0.1103 (wxo_0), off +0.0176 (v), on +0.0172 (x), reset +0.2317 (wux_9)
+-- control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1)
+  start state: 6 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); readers ['wux_0'] next to ['ui0']
+    gate v (B, spacer 1, P 5): inputs vi0 (P 4, spacer 0), vi1 (P 4, spacer 0); readers ['wvi_0'] next to ['vi1']
+    gate inv (C, spacer 1, P 12): inputs wvi_5 (P 11, spacer 1), kin (P 2, spacer 0); readers ['wix_0'] next to ['wvi_5']
+    gate x (B, spacer 1, P 26): inputs wux_13 (P 19, spacer 1), wix_12 (P 25, spacer 0); readers ['wxo_0'] next to ['wux_13']
+  rule (R) violations: [('inv', ('wvi_5', 11, 1), ('kin', 2, 0))]
+  L1 measured (islands x inputs): >1 change 105, pre-arrival value != spacer 336, change after predicted arrival 0
+  race events (falls, other) total (8, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi1', 'wvi_0'): (0, 0), ('inv', 'wvi_5', 'wix_0'): (4, 0), ('x', 'wux_13', 'wxo_0'): (4, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 1110111011100000 -> o = NOT f
+full NAND (R) / control (61 isl, dmin 1.000, 13 cycles): float window (two-sided islands) -0.0121; old certify() idle +0.109 reset +0.232 hold +1.875; wrong own with old hc (0.9 E at constant islands) 16/16
+  strict float: ok False, min slack -0.0060; constant islands 1 ['kin']; evaluate steps starting at +1 0 (falling 0); non-monotone none
+    per kind: const-on +0.2041 (kin), frozen +48.6348 (Sui1), hc>0 +0.8501 (-), hold +1.8751 (wux_1), idle +0.1095 (wxo_0), off -0.0060 (wux_13), on -0.0060 (wux_13), reset +0.2315 (wux_9)
+  with the strict hc: wrong own 16/16, flatspin 8/16
+   tightest two-sided islands: [('wux_13', -0.0121), ('wvi_5', -0.0054), ('v', 0.0346), ('x', 0.0348), ('u', 0.0375), ('wxo_1', 0.0428)]
+-- control: constant chain with slot spacer 1 (same geometry)
+  start state: 10 C islands at 1, identical for all 16 inputs: True
+    gate u (B, spacer 1, P 5): inputs ui0 (P 4, spacer 0), ui1 (P 4, spacer 0); readers ['wux_0'] next to ['ui0']
+    gate v (B, spacer 1, P 5): inputs vi0 (P 4, spacer 0), vi1 (P 4, spacer 0); readers ['wvi_0'] next to ['vi1']
+    gate inv (C, spacer 0, P 12): inputs wvi_5 (P 11, spacer 1), kin (P 11, spacer 1); readers ['wix_0'] next to ['wvi_5']
+    gate x (B, spacer 0, P 26): inputs wux_13 (P 19, spacer 1), wix_12 (P 25, spacer 1); readers ['wxo_0'] next to ['wux_13']
+  rule (R) violations: [('inv', ('wvi_5', 11, 1), ('kin', 11, 1)), ('x', ('wux_13', 19, 1), ('wix_12', 25, 1))]
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 28, change after predicted arrival 0
+  race events (falls, other) total (8, 0); per (gate, input, reader): {('u', 'ui0', 'wux_0'): (0, 0), ('v', 'vi1', 'wvi_0'): (0, 0), ('inv', 'wvi_5', 'wix_0'): (4, 0), ('x', 'wux_13', 'wxo_0'): (4, 0)}
+  ideal output wxo_5 over inputs ['a', 'b', 'c', 'd']: 1110111011100000 -> o = NOT f
+full NAND (R) / control (69 isl, dmin 1.000, 13 cycles): float window (two-sided islands) -0.0063; old certify() idle +0.089 reset +0.206 hold +1.875; wrong own with old hc (0.9 E at constant islands) 16/16
+  strict float: ok False, min slack -0.0032; constant islands 9 ['kin_0', 'kin_1', 'kin_2', 'kin_3', 'kin_4', 'kin_5', 'kin_6', 'kin_7', 'kin']; evaluate steps starting at +1 0 (falling 0); non-monotone none
+    per kind: const-off +0.1952 (kin_7), const-on +0.1400 (kin_2), frozen +48.6347 (Sui1), hc>0 +0.8496 (-), hold +1.8404 (kin_2), idle +0.1096 (wxo_0), off -0.0032 (wux_13), on -0.0032 (wux_13), reset +0.1952 (kin_7)
+  with the strict hc: wrong own 3/16, flatspin 0/16
+   tightest two-sided islands: [('wux_13', -0.0063), ('x', 0.0344), ('v', 0.0348), ('u', 0.0374), ('inv', 0.0393), ('vi0', 0.0436)]
+  [elapsed 1051 s]
+== 4-NAND XOR with shared n: n = NAND(a, b); p = NAND(a', n), q = NAND(b', n) with late literal chains; x = NAND(p, odd wire from inv(q))
+    candidate 1: window +0.0173 (8 s)
+    candidate 2: window +0.0177 (14 s)
+    candidate 3: window +0.0176 (20 s)
+    candidate 4: window +0.0147 (29 s)
+  xor search (p, q in C, inv in B, x in C): {'pq': 4, 'blocked': 0, 'qwires': 25, 'meets': 108, 'audit': 0, 'rule': 0, 'race': 0, 'cert': 4}, 29 s
+== XOR (R)
+  layout: {'L_k': 17, 'wnp': 6, 'wnq': 6, 'wqi': 7, 'wpx': 5, 'wix': 9, 'wo': 6}; islands 90, inputs ['a', 'b'], cycles 14, dmin 1.000
+  chain kin: 17 islands from frozen Skin (B, source of one); slot P 19, spacer 0
+  chain pin: 9 islands from frozen Spin (B, source of a); slot P 11, spacer 0
+  chain qin: 9 islands from frozen Sqin (B, source of b); slot P 11, spacer 0
+  start state: 10 C islands at 1, identical for all 4 inputs: True
+    gate n (B, spacer 1, P 5): inputs ni0 (P 4, spacer 0), ni1 (P 4, spacer 0); readers ['wnp_0', 'wnq_0'] next to ['ni0', 'ni1']
+    gate p (C, spacer 1, P 12): inputs wnp_5 (P 11, spacer 1), pin (P 11, spacer 0); readers ['wpx_0'] next to ['pin']
+    gate q (C, spacer 1, P 12): inputs wnq_5 (P 11, spacer 1), qin (P 11, spacer 0); readers ['wqi_0'] next to ['wnq_5']
+    gate inv (B, spacer 1, P 20): inputs wqi_6 (P 19, spacer 1), kin (P 19, spacer 0); readers ['wix_0'] next to ['wqi_6']
+    gate x (C, spacer 1, P 30): inputs wpx_4 (P 17, spacer 1), wix_8 (P 29, spacer 0); readers ['wxo_0'] next to ['wpx_4']
+  rule (R) violations: none
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 0, change after predicted arrival 0
+  race events (falls, other) total (0, 0); per (gate, input, reader): {('n', 'ni1', 'wnp_0'): (0, 0), ('n', 'ni0', 'wnq_0'): (0, 0), ('p', 'pin', 'wpx_0'): (0, 0), ('q', 'wnq_5', 'wqi_0'): (0, 0), ('inv', 'wqi_6', 'wix_0'): (0, 0), ('x', 'wpx_4', 'wxo_0'): (0, 0)}
+  ideal output wxo_5 over inputs ['a', 'b']: 0110 -> o = f
+XOR (R) (90 isl, dmin 1.000, 14 cycles): float window (two-sided islands) +0.0177; old certify() idle +0.095 reset +0.233 hold +1.879; wrong own with old hc (0.9 E at constant islands) 0/4
+  strict float: ok True, min slack +0.0088; constant islands 1 ['kin_0']; evaluate steps starting at +1 0 (falling 0); non-monotone none
+    per kind: const-on +0.1489 (kin_0), frozen +48.5561 (Skin), hc>0 +0.9277 (-), hold +1.8785 (wnq_1), idle +0.1138 (wnp_0), off +0.0088 (n), on +0.0088 (n), reset +0.2334 (n)
+  with the strict hc: wrong own 0/4, flatspin 0/4
+   tightest two-sided islands: [('n', 0.0177), ('q', 0.0401), ('p', 0.0411), ('inv', 0.0424), ('x', 0.0429), ('wnp_1', 0.0433)]
+  ExactCert (certify_exact, old conditions: constant islands checked against 0.9 E only):
+  ExactCert [dyadic]: J max |exact - float| 4.2e-17, enclosure width 1.0e-30; evaluate steps starting at +1: 0; constant islands: ['kin_0']
+  exact window (lower bound) +0.017678 at n; all conditions > 0 at eta = 0: True; max eta 0.00718, re-verified exactly: True
+  exact slacks per kind: frozen +48.5561, hc>0 +0.9000, hold +1.8789, idle +0.0948, off +0.0086, on +0.0090, reset +0.2336
+  StrictExact [dyadic]: ok True, window +0.017678, min slack +0.008648, max eta 0.00718 (ok); 5 s
+    per kind: const-on +0.1490 (kin_0), frozen +48.5561 (Skin), hc>0 +0.9280 (-), hold +1.8789 (wnq_1), idle +0.1139 (wnq_0), off +0.0086 (n), on +0.0090 (n), reset +0.2336 (n)
+-- control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1)
+  start state: 8 C islands at 1, identical for all 4 inputs: True
+    gate n (B, spacer 1, P 5): inputs ni0 (P 4, spacer 0), ni1 (P 4, spacer 0); readers ['wnp_0', 'wnq_0'] next to ['ni0', 'ni1']
+    gate p (C, spacer 1, P 12): inputs wnp_5 (P 11, spacer 1), pin (P 11, spacer 0); readers ['wpx_0'] next to ['pin']
+    gate q (C, spacer 1, P 12): inputs wnq_5 (P 11, spacer 1), qin (P 11, spacer 0); readers ['wqi_0'] next to ['wnq_5']
+    gate inv (B, spacer 1, P 20): inputs wqi_6 (P 19, spacer 1), kin (P 1, spacer 0); readers ['wix_0'] next to ['wqi_6']
+    gate x (C, spacer 1, P 30): inputs wpx_4 (P 17, spacer 1), wix_8 (P 29, spacer 0); readers ['wxo_0'] next to ['wpx_4']
+  rule (R) violations: [('inv', ('wqi_6', 19, 1), ('kin', 1, 0))]
+  L1 measured (islands x inputs): >1 change 23, pre-arrival value != spacer 68, change after predicted arrival 0
+  race events (falls, other) total (2, 0); per (gate, input, reader): {('n', 'ni1', 'wnp_0'): (0, 0), ('n', 'ni0', 'wnq_0'): (0, 0), ('p', 'pin', 'wpx_0'): (0, 0), ('q', 'wnq_5', 'wqi_0'): (0, 0), ('inv', 'wqi_6', 'wix_0'): (1, 0), ('x', 'wpx_4', 'wxo_0'): (1, 0)}
+  ideal output wxo_5 over inputs ['a', 'b']: 0110 -> o = f
+XOR (R) / control (74 isl, dmin 1.000, 14 cycles): float window (two-sided islands) -0.0101; old certify() idle +0.107 reset +0.233 hold +1.876; wrong own with old hc (0.9 E at constant islands) 4/4
+  strict float: ok False, min slack -0.0050; constant islands 1 ['kin']; evaluate steps starting at +1 0 (falling 0); non-monotone none
+    per kind: const-on +0.7357 (kin), frozen +48.5599 (Sqin), hc>0 +0.3170 (-), hold +1.3697 (kin), idle +0.1072 (wix_0), off -0.0050 (wpx_4), on -0.0050 (wpx_4), reset +0.2332 (n)
+  with the strict hc: wrong own 4/4, flatspin 4/4
+   tightest two-sided islands: [('wpx_4', -0.0101), ('wqi_6', -0.0062), ('n', 0.0176), ('x', 0.0259), ('inv', 0.0337), ('q', 0.0399)]
+-- control: constant chain with slot spacer 1 (same geometry)
+  start state: 12 C islands at 1, identical for all 4 inputs: True
+    gate n (B, spacer 1, P 5): inputs ni0 (P 4, spacer 0), ni1 (P 4, spacer 0); readers ['wnp_0', 'wnq_0'] next to ['ni0', 'ni1']
+    gate p (C, spacer 1, P 12): inputs wnp_5 (P 11, spacer 1), pin (P 11, spacer 0); readers ['wpx_0'] next to ['pin']
+    gate q (C, spacer 1, P 12): inputs wnq_5 (P 11, spacer 1), qin (P 11, spacer 0); readers ['wqi_0'] next to ['wnq_5']
+    gate inv (B, spacer 0, P 20): inputs wqi_6 (P 19, spacer 1), kin (P 19, spacer 1); readers ['wix_0'] next to ['wqi_6']
+    gate x (C, spacer 0, P 30): inputs wpx_4 (P 17, spacer 1), wix_8 (P 29, spacer 1); readers ['wxo_0'] next to ['wpx_4']
+  rule (R) violations: [('inv', ('wqi_6', 19, 1), ('kin', 19, 1)), ('x', ('wpx_4', 17, 1), ('wix_8', 29, 1))]
+  L1 measured (islands x inputs): >1 change 0, pre-arrival value != spacer 7, change after predicted arrival 0
+  race events (falls, other) total (2, 0); per (gate, input, reader): {('n', 'ni1', 'wnp_0'): (0, 0), ('n', 'ni0', 'wnq_0'): (0, 0), ('p', 'pin', 'wpx_0'): (0, 0), ('q', 'wnq_5', 'wqi_0'): (0, 0), ('inv', 'wqi_6', 'wix_0'): (1, 0), ('x', 'wpx_4', 'wxo_0'): (1, 0)}
+  ideal output wxo_5 over inputs ['a', 'b']: 0110 -> o = f
+XOR (R) / control (90 isl, dmin 1.000, 14 cycles): float window (two-sided islands) -0.0097; old certify() idle +0.094 reset +0.233 hold +1.876; wrong own with old hc (0.9 E at constant islands) 4/4
+  strict float: ok False, min slack -0.0049; constant islands 17 ['kin_0', 'kin_1', 'kin_2', 'kin_3', 'kin_4', 'kin_5', 'kin_6', 'kin_7', 'kin_8', 'kin_9', 'kin_10', 'kin_11', 'kin_12', 'kin_13', 'kin_14', 'kin_15', 'kin']; evaluate steps starting at +1 0 (falling 0); non-monotone none
+    per kind: const-off +0.1852 (kin_9), const-on +0.0979 (kin_15), frozen +48.5596 (Sqin), hc>0 +0.3196 (-), hold +1.3739 (kin), idle +0.0979 (kin_15), off -0.0049 (wpx_4), on -0.0049 (wpx_4), reset +0.1852 (kin_9)
+  with the strict hc: wrong own 2/4, flatspin 2/4
+   tightest two-sided islands: [('wpx_4', -0.0097), ('n', 0.0173), ('x', 0.025), ('inv', 0.0299), ('q', 0.0398), ('p', 0.0417)]
+  [elapsed 1522 s]
+
+| design | islands | float window | strict ok (min slack) | wrong own / flatspin | exact window | max eta | race (falls, other) |
+| --- | ---: | ---: | --- | --- | ---: | ---: | --- |
+| inv (R) | 38 | +0.0392 | True (+0.0196) | 0/4, 0/4 | +0.039162 | 0.01660 | (0, 0) |
+|   control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1) | 27 | -0.0063 | False (-0.0032) | 4/4, 3/4 |  |  | (1, 0) |
+|   control: constant chain with slot spacer 1 (same geometry) | 38 | +0.0392 | True (+0.0196) | 0/4, 0/4 |  |  | (1, 0) |
+| full NAND (R) | 69 | +0.0348 | True (+0.0174) | 0/16, 0/16 | +0.034829 | 0.01500 | (0, 0) |
+|   control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1) | 61 | -0.0121 | False (-0.0060) | 16/16, 8/16 |  |  | (8, 0) |
+|   control: constant chain with slot spacer 1 (same geometry) | 69 | -0.0063 | False (-0.0032) | 3/16, 0/16 |  |  | (8, 0) |
+| XOR (R) | 90 | +0.0177 | True (+0.0088) | 0/4, 0/4 | +0.017678 | 0.00718 | (0, 0) |
+|   control: constant chain cut after 1 island(s): k arrives early (late input of inv has spacer 1) | 74 | -0.0101 | False (-0.0050) | 4/4, 4/4 |  |  | (2, 0) |
+|   control: constant chain with slot spacer 1 (same geometry) | 90 | -0.0097 | False (-0.0049) | 2/4, 2/4 |  |  | (2, 0) |
+[total 1522 s]

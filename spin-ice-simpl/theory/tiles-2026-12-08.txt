@@ -1,0 +1,43 @@
+tiles.py, alpha 0.03, E 1.0, R 1.4; cell S = 5(1+sqrt3) = 13.660, tracks at 2L = 5.464
+harness: tile at cell (1,1), straight wire tiles on every input and output side (inputs from frozen
+sources at the far edge), spectator straight wires in the other edge cells (one shared label)
+
+wire W->E              islands  15, paths {('W', 'E'): (15, 0)}, self-clear 1.732, cross-tile 1.732 ('t21_w0', 't11_w13')
+    float: n  78, inputs 2, window +0.0738, min slack +0.0738, wrong own 0/4; tightest t11_w4 +0.0738, t11_w7 +0.0738, t11_w1 +0.0738  (5 s)
+    exact (dyadic): window +0.073791, all > 0 at eta 0: True, max eta 0.0331, re-verified True, evaluate-from-+1 0, constant none  (4 s)
+wire S->N              islands  15, paths {('S', 'N'): (15, 1)}, self-clear 1.732, cross-tile 1.732 ('t12_w0', 't11_w13')
+    float: n  78, inputs 2, window +0.0658, min slack +0.0658, wrong own 0/4; tightest t11_w0 +0.0658, t10_w9 +0.0658, t11_w6 +0.0658  (6 s)
+    exact (dyadic): window +0.065752, all > 0 at eta 0: True, max eta 0.0294, re-verified True, evaluate-from-+1 0, constant none  (5 s)
+wire E->W              islands  15, paths {('E', 'W'): (15, 0)}, self-clear 1.732, cross-tile 1.732 ('t01_w0', 't11_w13')
+    float: n  78, inputs 2, window +0.0738, min slack +0.0738, wrong own 0/4; tightest t11_w7 +0.0738, t11_w10 +0.0738, t11_w4 +0.0738  (5 s)
+    exact (dyadic): window +0.073774, all > 0 at eta 0: True, max eta 0.0331, re-verified True, evaluate-from-+1 0, constant none  (4 s)
+wire N->S              islands  15, paths {('N', 'S'): (15, 1)}, self-clear 1.732, cross-tile 1.732 ('t10_w0', 't11_w13')
+    float: n  78, inputs 2, window +0.0657, min slack +0.0657, wrong own 0/4; tightest t11_w0 +0.0657, t12_w9 +0.0658, t11_w6 +0.0658  (5 s)
+    exact (dyadic): window +0.065724, all > 0 at eta 0: True, max eta 0.0294, re-verified True, evaluate-from-+1 0, constant none  (4 s)
+turn W->N              islands  18, paths {('W', 'N'): (18, 0)}, self-clear 1.732, cross-tile 1.732 ('t01_w13', 't11_w0')
+    float: n  81, inputs 2, window +0.0482, min slack +0.0482, wrong own 0/4; tightest t11_w14 +0.0482, t11_w7 +0.0499, t11_w16 +0.0540  (6 s)
+    exact (dyadic): window +0.048182, all > 0 at eta 0: True, max eta 0.0218, re-verified True, evaluate-from-+1 0, constant none  (5 s)
+turn W->S              islands  12, paths {('W', 'S'): (12, 0)}, self-clear 1.732, cross-tile 1.732 ('t01_w13', 't11_w0')
+    float: n  75, inputs 2, window +0.0648, min slack +0.0648, wrong own 0/4; tightest t11_w9 +0.0648, t10_w3 +0.0658, t21_w3 +0.0658  (4 s)
+    exact (dyadic): window +0.064799, all > 0 at eta 0: True, max eta 0.0288, re-verified True, evaluate-from-+1 0, constant none  (4 s)
+turn S->E              islands  15, paths {('S', 'E'): (15, 0)}, self-clear 1.732, cross-tile 1.732 ('t21_w0', 't11_w13')
+    float: n  78, inputs 2, window +0.0576, min slack +0.0576, wrong own 0/4; tightest t11_w7 +0.0576, t11_w13 +0.0584, t21_w4 +0.0585  (5 s)
+    exact (dyadic): window +0.057588, all > 0 at eta 0: True, max eta 0.026, re-verified True, evaluate-from-+1 0, constant none  (4 s)
+delay W->E +1 macro    islands  18, paths {('W', 'E'): (18, 0)}, self-clear 1.732, cross-tile 1.732 ('t21_w0', 't11_w16')
+    float: n  81, inputs 2, window +0.0487, min slack +0.0487, wrong own 0/4; tightest t11_w9 +0.0487, t11_w13 +0.0579, t21_w1 +0.0603  (6 s)
+    exact (dyadic): window +0.048692, all > 0 at eta 0: True, max eta 0.0215, re-verified True, evaluate-from-+1 0, constant none  (5 s)
+fan-out W->E,N         islands  25, paths {('W', 'E'): (15, 0), ('W', 'N'): (18, 0)}, self-clear 1.414, cross-tile 1.732 ('t21_w0', 't11_w13')
+    float: n  87, inputs 2, window +0.0478, min slack +0.0478, wrong own 0/4; tightest t11_f6 +0.0478, t11_f8 +0.0540, t11_f0 +0.0575  (7 s)
+    exact (dyadic): window +0.047757, all > 0 at eta 0: True, max eta 0.0216, re-verified True, evaluate-from-+1 0, constant none  (6 s)
+
+NAND tile (class B gate, reader next to the S slot, inputs W and S, output E, interface macros at all ports):
+  no layout found by the path search (see tiles.md)
+
+composition (3 x 3 cells, snapped only): row 1: a -> wire -> fan-out (E, N) -> delay -> out1;  N branch -> turn S->E -> wire -> out2
+  row 2: c -> wire (spectator-like, its own input); row 1: a -> wire, fan-out, delay -> out1, branch -> turn S->E -> wire -> out2;
+  row 0: b -> three wires
+  inputs ['a', 'b', 'c']; cross-tile clearance 1.732 ('t21_w0', 't11_w13'); outputs equal their sources for all inputs: True
+  race events (gates only): none (no gate)
+  islands 151, cycles 24
+  float: n 151, inputs 3, window +0.0471, min slack +0.0471, wrong own 0/8; tightest t11_f6 +0.0471, t21_w9 +0.0487, t11_f8 +0.0546  (50 s)
+  exact (dyadic): window +0.047118, all > 0 at eta 0: True, max eta 0.0213, re-verified True, evaluate-from-+1 0  (30 s)

@@ -1,0 +1,156 @@
+certify_local.py -- local (memoryless) certificate, one patch per island, exact integer bounds
+couplings: certify_exact.ExactCert, dyadic coordinates, outward integers of 1e-30; alpha 0.03, E 1, R 1.4
+far term 'hull': every island outside the patch contributes +-max|J| (the lemma's form);
+far term 'exactR': the class that sits at -1 during the step contributes exactly (this layout only)
+window = min over gates of (on_lo - off_hi); margin = min over islands of (upper - lower) for hc;
+pass = every margin > 0, every window > 0, local L1 holds for every boundary vector
+
+== NOT chain 12: 13 islands, 1 inputs ['x'], 6 cycles, dmin 1.000, C islands at start 1: ['g10', 'g4']
+   trace window: float +0.050979, exact +0.050979; wrong own (every step) 0/2; evaluate steps starting at +1: 0
+   L1 on the global traces: violations none
+   r  1.05: max|N|   3 max|B|  1 states (vector x step)      936 unique     192 | window hull +0.040151 (g4) exactR +0.048267 | margin hull +0.040151 (g4) | max far sum|J| 0.0175 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   2.0: max|N|   5 max|B|  1 states (vector x step)      936 unique     237 | window hull +0.047804 (g1) exactR +0.050348 | margin hull +0.047804 (g1) | max far sum|J| 0.0063 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   3.0: max|N|   7 max|B|  1 states (vector x step)      936 unique     278 | window hull +0.047804 (g1) exactR +0.050348 | margin hull +0.047804 (g1) | max far sum|J| 0.0026 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   4.0: max|N|   9 max|B|  1 states (vector x step)      936 unique     315 | window hull +0.049824 (g1) exactR +0.050348 | margin hull +0.049824 (g1) | max far sum|J| 0.0012 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   6.0: max|N|  13 max|B|  1 states (vector x step)      936 unique     377 | window hull +0.050407 (g1) exactR +0.050931 | margin hull +0.050407 (g1) | max far sum|J| 0.0004 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   8.0: max|N|  13 max|B|  1 states (vector x step)      936 unique     423 | window hull +0.050844 (g1) exactR +0.050979 | margin hull +0.050844 (g1) | max far sum|J| 0.0002 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r  12.0: max|N|  13 max|B|  1 states (vector x step)      936 unique     467 | window hull +0.050979 (g1) exactR +0.050979 | margin hull +0.050979 (g1) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   inf: max|N|  13 max|B|  1 states (vector x step)      936 unique     467 | window hull +0.050979 (g1) exactR +0.050979 | margin hull +0.050979 (g1) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   regression r = inf: local window == exact trace window as integers: True
+   contrast H0 (no spacer/arrival labels: k's inputs enumerated, every other non-reset island free) r 3: window +0.045724 (g1), pass True
+
+== NAND fan-out 2 + chains: 12 islands, 2 inputs ['a', 'b'], 4 cycles, dmin 1.000, C islands at start 1: ['p2']
+   trace window: float +0.039513, exact +0.039513; wrong own (every step) 0/4; evaluate steps starting at +1: 0
+   L1 on the global traces: violations none
+   r  1.05: max|N|   5 max|B|  2 states (vector x step)      816 unique     213 | window hull +0.018456 (q0) exactR +0.032713 | margin hull +0.018456 (q0) | max far sum|J| 0.0433 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   2.0: max|N|   8 max|B|  2 states (vector x step)      960 unique     328 | window hull +0.031633 (p0) exactR +0.032713 | margin hull +0.031633 (p0) | max far sum|J| 0.0075 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   3.0: max|N|  10 max|B|  2 states (vector x step)     1056 unique     384 | window hull +0.038434 (p0) exactR +0.039513 | margin hull +0.038434 (p0) | max far sum|J| 0.0030 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   4.0: max|N|  12 max|B|  2 states (vector x step)     1152 unique     431 | window hull +0.038434 (p0) exactR +0.039513 | margin hull +0.038434 (p0) | max far sum|J| 0.0014 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   6.0: max|N|  12 max|B|  2 states (vector x step)     1152 unique     451 | window hull +0.039513 (p0) exactR +0.039513 | margin hull +0.039513 (p0) | max far sum|J| 0.0002 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   8.0: max|N|  12 max|B|  2 states (vector x step)     1152 unique     455 | window hull +0.039513 (p0) exactR +0.039513 | margin hull +0.039513 (p0) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r  12.0: max|N|  12 max|B|  2 states (vector x step)     1152 unique     455 | window hull +0.039513 (p0) exactR +0.039513 | margin hull +0.039513 (p0) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   r   inf: max|N|  12 max|B|  2 states (vector x step)     1152 unique     455 | window hull +0.039513 (p0) exactR +0.039513 | margin hull +0.039513 (p0) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [0 s]
+   regression r = inf: local window == exact trace window as integers: True
+   contrast H0 (no spacer/arrival labels: k's inputs enumerated, every other non-reset island free) r 3: window -0.031735 (o1), pass False
+
+== tree BB (x in B): 50 islands, 4 inputs ['a', 'b', 'c', 'd'], 11 cycles, dmin 1.000, C islands at start 1: ['wux_9', 'wvx_12', 'wvx_6', 'wxo_3']
+   trace window: float +0.035742, exact +0.035742; wrong own (every step) 0/16; evaluate steps starting at +1: 0
+   L1 on the global traces: violations none
+   measured spacers agree with compose_sched.spacers: True 
+   r  1.05: max|N|   4 max|B|  2 states (vector x step)     8184 unique     795 | window hull -0.028005 (wvx_1) exactR +0.006150 | margin hull -0.028005 (wvx_1) | max far sum|J| 0.0563 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [9 s]
+   r   2.0: max|N|   9 max|B|  3 states (vector x step)    11748 unique    1334 | window hull +0.021278 (wvx_0) exactR +0.026115 | margin hull +0.021278 (wvx_0) | max far sum|J| 0.0292 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [9 s]
+   r   3.0: max|N|  17 max|B|  4 states (vector x step)    17292 unique    2283 | window hull +0.027990 (wvx_5) exactR +0.032346 | margin hull +0.027990 (wvx_5) | max far sum|J| 0.0093 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [9 s]
+   r   4.0: max|N|  23 max|B|  5 states (vector x step)    25080 unique    3520 | window hull +0.031331 (wvx_5) exactR +0.033664 | margin hull +0.031331 (wvx_5) | max far sum|J| 0.0068 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [10 s]
+   r   6.0: max|N|  35 max|B|  6 states (vector x step)    53592 unique    9979 | window hull +0.034033 (u) exactR +0.035103 | margin hull +0.034033 (u) | max far sum|J| 0.0021 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [13 s]
+   r   8.0: max|N|  47 max|B|  6 states (vector x step)    58344 unique   14482 | window hull +0.034951 (u) exactR +0.035272 | margin hull +0.034951 (u) | max far sum|J| 0.0009 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [17 s]
+   r  12.0: max|N|  50 max|B|  5 states (vector x step)    54120 unique   18990 | window hull +0.035646 (u) exactR +0.035652 | margin hull +0.035646 (u) | max far sum|J| 0.0003 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [22 s]
+   r   inf: max|N|  50 max|B|  4 states (vector x step)    52800 unique   20289 | window hull +0.035742 (u) exactR +0.035742 | margin hull +0.035742 (u) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [28 s]
+   regression r = inf: local window == exact trace window as integers: True
+   contrast H0 (no spacer/arrival labels: k's inputs enumerated, every other non-reset island free) r 3: window -0.031247 (vi0), pass False
+
+== tree BC (x in C): 52 islands, 4 inputs ['a', 'b', 'c', 'd'], 11 cycles, dmin 1.000, C islands at start 1: ['wux_6', 'wvx_6', 'x']
+   trace window: float +0.024885, exact +0.024885; wrong own (every step) 0/16; evaluate steps starting at +1: 0
+   L1 on the global traces: violations none
+   measured spacers agree with compose_sched.spacers: True 
+   r  1.05: max|N|   4 max|B|  2 states (vector x step)     8448 unique     825 | window hull -0.042785 (x) exactR +0.006198 | margin hull -0.042785 (x) | max far sum|J| 0.0589 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [10 s]
+   r   2.0: max|N|   9 max|B|  3 states (vector x step)    12408 unique    1421 | window hull +0.012629 (x) exactR +0.021725 | margin hull +0.012629 (x) | max far sum|J| 0.0295 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [10 s]
+   r   3.0: max|N|  17 max|B|  4 states (vector x step)    18216 unique    2443 | window hull +0.017788 (x) exactR +0.021725 | margin hull +0.017788 (x) | max far sum|J| 0.0108 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [10 s]
+   r   4.0: max|N|  23 max|B|  4 states (vector x step)    25212 unique    3688 | window hull +0.020128 (x) exactR +0.023031 | margin hull +0.020128 (x) | max far sum|J| 0.0076 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [11 s]
+   r   6.0: max|N|  37 max|B|  6 states (vector x step)    57288 unique   10422 | window hull +0.022214 (x) exactR +0.023031 | margin hull +0.022214 (x) | max far sum|J| 0.0024 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [14 s]
+   r   8.0: max|N|  49 max|B|  6 states (vector x step)    75240 unique   17342 | window hull +0.024093 (x) exactR +0.024313 | margin hull +0.024093 (x) | max far sum|J| 0.0009 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [20 s]
+   r  12.0: max|N|  52 max|B|  5 states (vector x step)    58080 unique   20988 | window hull +0.024805 (x) exactR +0.024805 | margin hull +0.024805 (x) | max far sum|J| 0.0002 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [26 s]
+   r   inf: max|N|  52 max|B|  4 states (vector x step)    54912 unique   21829 | window hull +0.024885 (x) exactR +0.024885 | margin hull +0.024885 (x) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [32 s]
+   regression r = inf: local window == exact trace window as integers: True
+   contrast H0 (no spacer/arrival labels: k's inputs enumerated, every other non-reset island free) r 3: window -0.033101 (wux_11), pass False
+
+== ripple depth 3: 32 islands, 4 inputs ['a', 'b', 'c', 'd'], 9 cycles, dmin 1.000, C islands at start 1: ['g1i0_1', 'g2', 'g2c_0', 'g3c_1']
+   trace window: float +0.034809, exact +0.034809; wrong own (every step) 0/16; evaluate steps starting at +1: 0
+   L1 on the global traces: violations none
+   measured spacers agree with compose_sched.spacers: True 
+   r  1.05: max|N|   4 max|B|  2 states (vector x step)     4752 unique     529 | window hull -0.014224 (w12_1) exactR +0.017755 | margin hull -0.014224 (w12_1) | max far sum|J| 0.0446 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [3 s]
+   r   2.0: max|N|   8 max|B|  3 states (vector x step)     5832 unique     788 | window hull +0.023064 (w12_1) exactR +0.033719 | margin hull +0.023064 (w12_1) | max far sum|J| 0.0177 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [3 s]
+   r   3.0: max|N|  15 max|B|  4 states (vector x step)     8640 unique    1270 | window hull +0.031149 (g3) exactR +0.033719 | margin hull +0.031149 (g3) | max far sum|J| 0.0087 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [3 s]
+   r   4.0: max|N|  18 max|B|  4 states (vector x step)    12744 unique    2033 | window hull +0.031549 (g3) exactR +0.033719 | margin hull +0.031549 (g3) | max far sum|J| 0.0041 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [3 s]
+   r   6.0: max|N|  28 max|B|  6 states (vector x step)    23112 unique    4240 | window hull +0.033325 (g3) exactR +0.034096 | margin hull +0.033325 (g3) | max far sum|J| 0.0013 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [4 s]
+   r   8.0: max|N|  32 max|B|  4 states (vector x step)    25272 unique    5942 | window hull +0.034676 (g3) exactR +0.034809 | margin hull +0.034676 (g3) | max far sum|J| 0.0007 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [5 s]
+   r  12.0: max|N|  32 max|B|  4 states (vector x step)    27648 unique    7632 | window hull +0.034809 (g3) exactR +0.034809 | margin hull +0.034809 (g3) | max far sum|J| 0.0001 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [7 s]
+   r   inf: max|N|  32 max|B|  4 states (vector x step)    27648 unique    7988 | window hull +0.034809 (g3) exactR +0.034809 | margin hull +0.034809 (g3) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [9 s]
+   regression r = inf: local window == exact trace window as integers: True
+   contrast H0 (no spacer/arrival labels: k's inputs enumerated, every other non-reset island free) r 3: window -0.018860 (w23_3), pass False
+
+== ripple depth 4: 40 islands, 5 inputs ['a', 'b', 'c', 'd', 'e'], 10 cycles, dmin 1.000, C islands at start 1: ['g1i1_1', 'g2', 'g2c_0', 'g3c_1', 'g4', 'g4c_0']
+   trace window: float +0.035491, exact +0.035491; wrong own (every step) 0/32; evaluate steps starting at +1: 0
+   L1 on the global traces: violations none
+   measured spacers agree with compose_sched.spacers: True 
+   r  1.05: max|N|   4 max|B|  2 states (vector x step)     6720 unique     669 | window hull -0.014804 (w12_1) exactR +0.018656 | margin hull -0.014804 (w12_1) | max far sum|J| 0.0449 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [9 s]
+   r   2.0: max|N|   8 max|B|  3 states (vector x step)     8400 unique    1001 | window hull +0.022484 (w12_1) exactR +0.031418 | margin hull +0.022484 (w12_1) | max far sum|J| 0.0182 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [9 s]
+   r   3.0: max|N|  15 max|B|  4 states (vector x step)    11880 unique    1552 | window hull +0.027517 (g3) exactR +0.031418 | margin hull +0.027517 (g3) | max far sum|J| 0.0091 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [9 s]
+   r   4.0: max|N|  18 max|B|  5 states (vector x step)    20160 unique    2636 | window hull +0.028551 (g3) exactR +0.031418 | margin hull +0.028551 (g3) | max far sum|J| 0.0056 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [10 s]
+   r   6.0: max|N|  33 max|B|  7 states (vector x step)    54000 unique    7972 | window hull +0.033599 (g3) exactR +0.034453 | margin hull +0.033599 (g3) | max far sum|J| 0.0017 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [12 s]
+   r   8.0: max|N|  37 max|B|  6 states (vector x step)    58080 unique   12160 | window hull +0.035276 (g3) exactR +0.035491 | margin hull +0.035276 (g3) | max far sum|J| 0.0006 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [16 s]
+   r  12.0: max|N|  40 max|B|  6 states (vector x step)    77760 unique   18829 | window hull +0.035491 (g3) exactR +0.035491 | margin hull +0.035491 (g3) | max far sum|J| 0.0001 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [21 s]
+   r   inf: max|N|  40 max|B|  5 states (vector x step)    76800 unique   20698 | window hull +0.035491 (g3) exactR +0.035491 | margin hull +0.035491 (g3) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [27 s]
+   regression r = inf: local window == exact trace window as integers: True
+   contrast H0 (no spacer/arrival labels: k's inputs enumerated, every other non-reset island free) r 3: window -0.022532 (w23_3), pass False
+
+== failing example: y = copy-chain of x next to g9: 25 islands, 1 inputs ['x'], 8 cycles, dmin 0.950, C islands at start 1: ['g10', 'g4', 'y_4']
+   trace window: float +0.044377, exact +0.044377; wrong own (every step) 0/2; evaluate steps starting at +1: 0
+   L1 on the global traces: violations none
+   r  1.05: max|N|   4 max|B|  2 states (vector x step)     2688 unique     400 | window hull -0.051253 (g9) exactR -0.036374 | margin hull -0.051253 (g9) | max far sum|J| 0.0349 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [0 s]
+   r   2.0: max|N|   7 max|B|  2 states (vector x step)     2976 unique     535 | window hull -0.026919 (g9) exactR -0.024250 | margin hull -0.026919 (g9) | max far sum|J| 0.0122 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [0 s]
+   r   3.0: max|N|  10 max|B|  2 states (vector x step)     3360 unique     733 | window hull -0.023977 (g9) exactR -0.021308 | margin hull -0.023977 (g9) | max far sum|J| 0.0056 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [0 s]
+   r   4.0: max|N|  14 max|B|  2 states (vector x step)     3648 unique     924 | window hull -0.021968 (g9) exactR -0.020332 | margin hull -0.021968 (g9) | max far sum|J| 0.0025 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [1 s]
+   r   6.0: max|N|  18 max|B|  2 states (vector x step)     4032 unique    1258 | window hull -0.020185 (g9) exactR -0.019854 | margin hull -0.020185 (g9) | max far sum|J| 0.0009 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [1 s]
+   r   8.0: max|N|  22 max|B|  2 states (vector x step)     4512 unique    1595 | window hull -0.019374 (g9) exactR -0.019374 | margin hull -0.019374 (g9) | max far sum|J| 0.0006 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass False  [1 s]
+   r  12.0: max|N|  25 max|B|  2 states (vector x step)     3168 unique    1570 | window hull +0.044377 (g11) exactR +0.044377 | margin hull +0.044377 (g11) | max far sum|J| 0.0001 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [1 s]
+   r   inf: max|N|  25 max|B|  1 states (vector x step)     2400 unique    1398 | window hull +0.044377 (g11) exactR +0.044377 | margin hull +0.044377 (g11) | max far sum|J| 0.0000 | local L1 fails 0 [] | hull <= exactR <= trace: True | pass True  [1 s]
+   regression r = inf: local window == exact trace window as integers: True
+   contrast H0 (no spacer/arrival labels: k's inputs enumerated, every other non-reset island free) r 3: window -0.037922 (y), pass False
+
+== failing example, the same geometry with chain y fed by an INDEPENDENT source z
+   trace window float -0.019216, exact -0.019216; wrong own (every step) 3/4 over inputs ['x', 'z']
+
+== rule (R) controls: the compose_sched spacer controls (same geometry, chain slot spacers that break (R))
+   check 1 (local L1) catches a late input with spacer 1; a tie of two spacer-1 inputs keeps L1
+   (the gate moves 0 -> final once) and is caught only by check 2 (the field conditions)
+   tree BB (x in B): (R) violations [('v', 'vi0', (4, 1), 'vi1', (4, 1)), ('x', 'wux_10', (16, 1), 'wvx_13', (19, 1))]
+      trace window -0.010072, wrong own 13/16; local r 3 window -0.017693 (wux_10), local L1 failures at ['x', 'wxo_0', 'wxo_1', 'wxo_2', 'wxo_3', 'wxo_4'] ...; r inf window -0.010072; pass False / False
+   tree BC (x in C): (R) violations [('v', 'vi0', (4, 1), 'vi1', (4, 1)), ('x', 'wux_11', (17, 1), 'wvx_14', (20, 1))]
+      trace window -0.007444, wrong own 4/16; local r 3 window -0.016097 (vi0), local L1 failures at ['wvx_10', 'wvx_11', 'x', 'wxo_0', 'wxo_1', 'wxo_2'] ...; r inf window -0.007444; pass False / False
+   ripple depth 3: (R) violations [('g1', 'g1i0', (4, 1), 'g1i1', (4, 1)), ('g2', 'g2c', (5, 0), 'w12_2', (8, 1))]
+      trace window -0.007208, wrong own 5/16; local r 3 window -0.008723 (g1i1), local L1 failures at ['Sg1i0', 'g2', 'w23_0', 'w23_1', 'w23_2', 'w23_3'] ...; r inf window -0.007208; pass False / False
+
+== L1 / H1 status of start states that are not the spacer state (r = inf, whole design as patch)
+   NOT chain 12, all-zero start: trace window float +0.050519, wrong own 0/2; islands violating L1 on the global traces 8; local L1 failures (island x boundary vector) 16; local pass False
+   NAND fan-out, all-zero start: trace window float +0.039513, wrong own 0/4; islands violating L1 on the global traces 2; local L1 failures (island x boundary vector) 8; local pass False
+   tree BB (x in B), all-zero start: trace window float +0.035794, wrong own 0/16; islands violating L1 on the global traces 17; local L1 failures (island x boundary vector) 272; local pass False
+   tree BC (x in C), all-zero start: trace window float +0.025286, wrong own 0/16; islands violating L1 on the global traces 22; local L1 failures (island x boundary vector) 352; local pass False
+
+summary (window columns: exact, as floats; 'states' = unique (configuration, step type, condition) per design,
+summed over islands; 'raw' = boundary vectors x field steps, summed over islands)
+
+| design | r | trace window | local window, hull far term | local, exactR far | max far sum|J| | max abs B | states | raw | local |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| NOT chain 12 | 3.0 | +0.050979 | +0.047804 (g1) | +0.050348 | 0.0026 | 1 | 278 | 936 | pass |
+| NOT chain 12 | 6.0 | +0.050979 | +0.050407 (g1) | +0.050931 | 0.0004 | 1 | 377 | 936 | pass |
+| NOT chain 12 | inf | +0.050979 | +0.050979 (g1) | +0.050979 | 0.0000 | 1 | 467 | 936 | pass |
+| NAND fan-out 2 + chains | 3.0 | +0.039513 | +0.038434 (p0) | +0.039513 | 0.0030 | 2 | 384 | 1056 | pass |
+| NAND fan-out 2 + chains | 6.0 | +0.039513 | +0.039513 (p0) | +0.039513 | 0.0002 | 2 | 451 | 1152 | pass |
+| NAND fan-out 2 + chains | inf | +0.039513 | +0.039513 (p0) | +0.039513 | 0.0000 | 2 | 455 | 1152 | pass |
+| tree BB (x in B) | 3.0 | +0.035742 | +0.027990 (wvx_5) | +0.032346 | 0.0093 | 4 | 2283 | 17292 | pass |
+| tree BB (x in B) | 6.0 | +0.035742 | +0.034033 (u) | +0.035103 | 0.0021 | 6 | 9979 | 53592 | pass |
+| tree BB (x in B) | inf | +0.035742 | +0.035742 (u) | +0.035742 | 0.0000 | 4 | 20289 | 52800 | pass |
+| tree BC (x in C) | 3.0 | +0.024885 | +0.017788 (x) | +0.021725 | 0.0108 | 4 | 2443 | 18216 | pass |
+| tree BC (x in C) | 6.0 | +0.024885 | +0.022214 (x) | +0.023031 | 0.0024 | 6 | 10422 | 57288 | pass |
+| tree BC (x in C) | inf | +0.024885 | +0.024885 (x) | +0.024885 | 0.0000 | 4 | 21829 | 54912 | pass |
+| ripple depth 3 | 3.0 | +0.034809 | +0.031149 (g3) | +0.033719 | 0.0087 | 4 | 1270 | 8640 | pass |
+| ripple depth 3 | 6.0 | +0.034809 | +0.033325 (g3) | +0.034096 | 0.0013 | 6 | 4240 | 23112 | pass |
+| ripple depth 3 | inf | +0.034809 | +0.034809 (g3) | +0.034809 | 0.0000 | 4 | 7988 | 27648 | pass |
+| ripple depth 4 | 3.0 | +0.035491 | +0.027517 (g3) | +0.031418 | 0.0091 | 4 | 1552 | 11880 | pass |
+| ripple depth 4 | 6.0 | +0.035491 | +0.033599 (g3) | +0.034453 | 0.0017 | 7 | 7972 | 54000 | pass |
+| ripple depth 4 | inf | +0.035491 | +0.035491 (g3) | +0.035491 | 0.0000 | 5 | 20698 | 76800 | pass |
+| failing example: y = copy-chain of x next to g9 | 3.0 | +0.044377 | -0.023977 (g9) | -0.021308 | 0.0056 | 2 | 733 | 3360 | FAIL |
+| failing example: y = copy-chain of x next to g9 | 6.0 | +0.044377 | -0.020185 (g9) | -0.019854 | 0.0009 | 2 | 1258 | 4032 | FAIL |
+| failing example: y = copy-chain of x next to g9 | inf | +0.044377 | +0.044377 (g11) | +0.044377 | 0.0000 | 1 | 1398 | 2400 | pass |
+
+[total 162 s]
