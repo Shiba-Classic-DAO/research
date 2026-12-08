@@ -11,8 +11,10 @@ a circuit with internal fan-out whose two wires cross in the native crossing (+0
 inverter that completes the gate library under (R) (full NAND and 4-NAND XOR certify), a
 memoryless local certificate with its proofs written out (not machine-checked), snap-together
 wire, turn, delay, fan-out, parity, NAND and inverter tiles (a full NAND assembled only from tiles
-certifies), and a logspace layout procedure checked on 2000 random circuits. The crossing tile is
-missing.
+certifies), a 2×2 crossing tile (+0.0096), one fixed threshold per tile island with adjacency
+rules and a far-field sum that holds on the tile grid, and a logspace layout on the real tile
+interface whose crossing-free circuits certify at island level. Crossing tile and layout are not
+yet joined.
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -470,6 +472,47 @@ adder and majority pass; four mutation types are caught 200/200. Abstract only: 
 outputs N rather than E and needs P(S) ≥ P(W) − 6 (violated by 12 % of gates as laid out), and
 CROSS is a placeholder.
 
+### Seventh round (8–9 December 2026): crossing tile, fixed thresholds, layout on real tiles
+
+Three parallel strands, each re-run by the main loop with identical output (apart from timings;
+the layout's two-gate certificate, 75 min, was not re-run, its one-gate certificate was).
+
+**Crossing tile** (`tiles_cross2.md`/`.py`, output `tiles-cross2-2026-12-09.txt`, picture
+`tiles-cross2.png`). `crossover.build(BEST)` with 3/3 leads, rotated by 180°, in a 2×2-cell block.
+Lattice paths aim at the ends of the lead chains (in open space, about three hops from the core)
+rather than at the core; at each end one island moves by at most 0.044 onto a reachable lattice site.
+No free adapter island. Block: 105 islands, W→E 54 hops (NOT), S→N 51 hops (NOT), harness float
++0.0096, exact +0.009637, strict exact slack +0.004694, max η 0.00438, 0/8 wrong. A snapped
+composition with turns and a parity tile (288 islands) certifies at +0.0096 (exact +0.009585).
+Moving a core island by 0.2 fails (−0.119, −0.091). One cell is too narrow (8.2 free against 9.7
+needed). Thin margin; fixed thresholds, the local form and flatspin not yet applied to it.
+
+**Fixed thresholds, collars, offsets, far field** (`certify_local3.md`/`.py`, output
+`certify-local3-2026-12-09.txt`). One threshold per tile island (326 islands) from the intersection
+of the exact LC intervals over 112 contexts (none empty). The collar condition P3 is replaced by
+collar types and adjacency rules A0–A4 (ports face matching ports; no tile with N/S ports directly
+above or below horizontal parity tiles; their corner squares never face each other; no open output
+on them; every circuit input enters through a straight wire). The NAND tile is certified for every
+offset δ = P(S) − P(W) ≥ −6 (computed to +24, identical from +6 on; beyond, by a plateau argument).
+The port contract is exported (`CONTRACT`, `KEEP_CLEAR`, `INVERTER`, `RULES`). (H_far) holds on the
+5L grid by a direct ring sum (8 rings exact, then 2α/r³) for every island, Φ_far 0.0070–0.0173;
+the NAND reader is thinnest at +0.0006 and needs A0/A1. Two hold-out designs (snapped full NAND,
+3×3 composition) pass with the fixed thresholds; all four controls fail. The wire-pitch lemma
+does not apply on this grid (its pitch hypotheses fail); the direct sum replaces it. Argued, not
+computed: coverage by varying one edge at a time, the offset plateau. `certify_local2.signature`
+cannot tell NOT from ID; the 106/148 congruence count in `certify_local2.md` is unreliable.
+
+**Layout on the real tile interface** (`layout2.md`/`.py`, output `layout2-2026-12-09.txt`).
+Imports the contract and enforces A0–A4. Instead of an inverter after every gate, a retimer (NAND +
+constant column) sits under every NAND's S port, sized from the consumer's own position; W operands
+come straight over even paths. Closed-form potentials guarantee P(S) ≥ P(W) − 6 at every retimer and
+NAND; area O(m²), clock O(m), every cell from counters (logspace). 2000/2000 random circuits pass
+(55 640 NANDs, 51 239 retimers); eight mutation types are caught. 62 crossing-free circuits (up to
+1220 islands) were snapped at island level with 0 port mismatches; a single NAND (111 islands,
++0.022265 exact) and a chain of two (499 islands, +0.021979 exact) certify, 0/4 wrong. CROSS is a
+placeholder assuming W→E even and latency ≤ 21; the real block is W→E odd, 54 hops and 2×2, so it
+needs a parity tile and a revised geometry before XOR, half adder or majority can be built.
+
 ## Open steps
 
 1. **Rigorous local certificate** in the memoryless form above (enumerate predecessor-class
@@ -478,17 +521,18 @@ CROSS is a placeholder.
    padding. Exact arithmetic and η exist (`certify_exact.py`) for trace-based certificates; the
    three logic gaps of `certify()` are closed in `certify_strict.py` (fourth round). The local
    check exists (`certify_local.py`), tile-relative with theorems 1–4 written out
-   (`certify_local2.md`, sixth round). Missing: one fixed threshold per tile island, the collar
-   condition P3 at junctions, offset coverage of two-input tiles checked, gate tiles run through
-   it, and a machine check of the proofs.
+   (`certify_local2.md`, sixth round); fixed thresholds, adjacency rules A0–A4 and offset coverage
+   for the catalogue (`certify_local3.md`, seventh round). Missing: the crossing block run through
+   it, the two coverage arguments computed rather than argued, and a machine check of the proofs.
 2. **Far-field bound**: proved for wires at pitch P (`farfield_wires.md`, fourth round). Missing:
    overlapping certified windows in which every island sits deep enough (n0 ≈ 8 to 12), and a
    router that keeps the pitch and the measured κ, κ₀ and b.
 3. **Composition**: rule (R) (fourth round) keeps the race rule (E) at any depth, with a proof
    sketch and tests to depth 4; fan-out and the crossing work together in one circuit (fourth
    round); the inverter completes the library (fifth round); NAND, inverter and parity tiles and an
-   abstract logspace layout exist (sixth round). Missing: the crossing tile, and the layout revised
-   to the real NAND tile interface (output N, P(S) ≥ P(W) − 6) and instantiated at island level.
+   abstract logspace layout exist (sixth round); a 2×2 crossing block and a layout on the real
+   interface exist (seventh round). Missing: the layout using the real crossing block (W→E odd,
+   54 hops, 2×2, plus a parity tile), and a circuit with crossings (XOR) certified at island level.
 4. **Write-up** of the reduction (layout, class alignment by wire length mod 3, induction).
 5. **Lean**: the certificate is finite rational interval arithmetic. Lean can check it, and the
    induction can be formalised; then nobody has to trust the Python.

@@ -1,0 +1,67 @@
+tiles_cross2.py   (2026-12-08 21:53); alpha 0.03, E 1.0, R 1.4; cell S = 5L = 13.660, tracks at 2L
+== option 1 (lattice adapters aimed at the LEAD ends; one hop per end becomes non-standard by the snap)
+  option 1 probe, 1x1, leads (3, 3), BFS depth 16: sites per end v_in 256, u_in 219, v_out 253, u_out 213; 3216 translations; best max snap without clearance 0.341 (median 1.420)  (1 s)
+    with clearance (paths 1.7 from the gadget and from each other): no translation with snap <= 0.5
+  option 1 probe, 1x1, leads (2, 2), BFS depth 16: sites per end v_in 256, u_in 219, v_out 253, u_out 213; 7802 translations; best max snap without clearance 0.215 (median 1.197)  (1 s)
+    with clearance (paths 1.7 from the gadget and from each other): no translation with snap <= 0.5
+  option 1 probe, 1x1, leads (1, 1), BFS depth 16: sites per end v_in 256, u_in 219, v_out 253, u_out 213; 15840 translations; best max snap without clearance 0.161 (median 1.075)  (1 s)
+    with clearance (paths 1.7 from the gadget and from each other): no translation with snap <= 0.5
+  option 1, obstacle-aware BFS (1x1, depth 16): 0 translations with snap <= 0.3 (no clearance), 0 tried, 0 with all four clear paths  (0 s)
+  option 1 probe, 2x2, leads (3, 3), BFS depth 20: sites per end v_in 1150, u_in 1058, v_out 1858, u_out 1689; 302810 translations; best max snap without clearance 0.036 (median 0.408)  (6 s)
+    with clearance: best max snap 0.115 at t = [11.368, 15.42] (> 0.1)
+
+== option 1 in a 2x2 block: obstacle-aware search, assembly, harness certificates
+  option 1, obstacle-aware BFS (2x2, depth 20): 25 translations with snap <= 0.3 (no clearance), 25 tried, 2 with all four clear paths  (35 s)
+  tile cross 2x2 #0: block 2x2, islands 105, translation t = [13.91805, 14.37005], self-clear 1.732 (gadget pairs exempt), tile screen +0.024 at Xu3
+    v_in: snap 0.0347, hops 18
+    v_out: snap 0.0222, hops 20
+    u_in: snap 0.0334, hops 18
+    u_out: snap 0.0396, hops 17
+    path W->E: 54 hops = 18 cycles, parity NOT
+    path S->N: 51 hops = 17 cycles, parity copy
+    harness: 231 islands, inputs ['a', 'b', 'spec'], cross-tile clearance 1.732; ideal semantics out_E = a ^ 1, out_N = b ^ 0
+  cross 2x2 #0: float: n 231, inputs 3, window +0.0087, min slack +0.0087, wrong own 0/8; tightest t22_Xu3 +0.0087, t22_Xv3 +0.0159, t22_Xu4 +0.0205  (142 s)
+  tile cross 2x2 #1: block 2x2, islands 105, translation t = [12.56805, 12.00005], self-clear 1.732 (gadget pairs exempt), tile screen +0.023 at Xu3
+    v_in: snap 0.0382, hops 18
+    v_out: snap 0.0311, hops 20
+    u_in: snap 0.0439, hops 18
+    u_out: snap 0.0233, hops 17
+    path W->E: 54 hops = 18 cycles, parity NOT
+    path S->N: 51 hops = 17 cycles, parity NOT
+    harness: 231 islands, inputs ['a', 'b', 'spec'], cross-tile clearance 1.732; ideal semantics out_E = a ^ 1, out_N = b ^ 1
+  cross 2x2 #1: float: n 231, inputs 3, window +0.0096, min slack +0.0096, wrong own 0/8; tightest t22_Xu3 +0.0096, t22_Xv3 +0.0165, t22_Xu4 +0.0192  (160 s)
+
+== full certificate of cross 2x2 #1 (float, strict float, exact, strict exact)
+  cross 2x2 #1: float: n 231, inputs 3, window +0.0096, min slack +0.0096, wrong own 0/8; tightest t22_Xu3 +0.0096, t22_Xv3 +0.0165, t22_Xu4 +0.0192  (165 s)
+    strict float: ok True, window +0.0096, min slack +0.0048; per kind frozen +48.6386 (src43S), hc>0 +0.9119 (-), hold +1.8433 (t22_Xu1), idle +0.0521 (t22_Xu1), off +0.0048 (t22_Xu3), on +0.0048 (t22_Xu3), reset +0.2324 (t22_bu12)  (90 s)
+    exact (dyadic): window +0.009637, all > 0 at eta 0: True, max eta 0.00438, re-verified True, evaluate-from-+1 0, constant none  (85 s)
+    strict exact (dyadic): ok True, window +0.009637, min slack +0.004694, max eta 219/50000 (ok)  (88 s)
+  controls:
+  cross 2x2 #1 control v2 moved 0.2: float: n 231, inputs 3, window -0.1189, min slack -0.1189, wrong own 8/8; tightest t22_Xv2 -0.1189, t22_Xu3 -0.0705, t22_Xu2 -0.0456  (151 s)
+  cross 2x2 #1 control u2 moved 0.2: float: n 231, inputs 3, window -0.0906, min slack -0.0906, wrong own 8/8; tightest t22_Xv3 -0.0906, t22_Xu2 -0.0900, t22_Xv2 -0.0099  (164 s)
+
+== composition, snapped only: snap-only composition around the 2x2 crossing block at cells (1..2, 1..2):
+     a -> (0,1) wire W->E -> block W ... block E -> (3,1) parity NOT W->E -> (4,1) turn W->N
+     -> (4,2) wire S->N -> out_a
+     b -> (1,0) wire S->N -> block S ... block N -> (1,3) wire S->N -> (1,4) turn S->E
+     -> (2,4) wire W->E -> out_b
+     spectators (label s): (2,0), (3,0) wires W->E below the block
+     swap 'we': the parity tile is replaced by a plain W->E wire (control, other function)
+  composition: islands 288, inputs ['a', 'b', 's'], cross-tile clearance 1.732, path hops a 144, b 111
+    from tile attributes: out_a = a ^ 1, out_b = b ^ 1; ideal semantics: out_a = a ^ 1, out_b = b ^ 1; equals the intended function (out_a = a ^ 1, out_b = b ^ 1): True
+  composition: float: n 288, inputs 3, window +0.0096, min slack +0.0096, wrong own 0/8; tightest t11_Xu3 +0.0096, t11_Xv3 +0.0164, t11_Xu4 +0.0192  (420 s)
+    strict float: ok True, window +0.0096, min slack +0.0048; per kind frozen +48.6390 (src10S), hc>0 +0.9119 (-), hold +1.8433 (t11_Xu1), idle +0.0521 (t11_Xu1), off +0.0048 (t11_Xu3), on +0.0048 (t11_Xu3), reset +0.2250 (t31_w31)  (250 s)
+    exact (dyadic): window +0.009585, all > 0 at eta 0: True, max eta 0.00441, re-verified True, evaluate-from-+1 0, constant none  (348 s)
+    strict exact (dyadic): ok True, window +0.009585, min slack +0.004724, max eta 441/100000 (ok)  (383 s)
+  control: parity NOT W->E replaced by a plain wire: islands 261, inputs ['a', 'b', 's'], cross-tile clearance 1.732, path hops a 117, b 111
+    from tile attributes: out_a = a ^ 0, out_b = b ^ 1; ideal semantics: out_a = a ^ 0, out_b = b ^ 1; equals the intended function (out_a = a ^ 1, out_b = b ^ 1): False
+  control: parity NOT W->E replaced by a plain wire: float: n 261, inputs 3, window +0.0097, min slack +0.0097, wrong own 0/8; tightest t11_Xu3 +0.0097, t11_Xv3 +0.0165, t11_Xu4 +0.0192  (532 s)
+total 3036 s
+tiles_cross2.py spacer  (2026-12-08 22:44); alpha 0.03, E 1.0, R 1.4; cell S = 5L = 13.660, tracks at 2L
+
+== spacer front at the two output ports of the kept block (harness ideal traces; the input wire
+   adds 15 hops, so arrival is expected at evaluation (15 + hops) / 3, counted from 0)
+  option 1, obstacle-aware BFS (2x2, depth 20): 25 translations with snap <= 0.3 (no clearance), 25 tried, 2 with all four clear paths  (73 s)
+  cross 2x2 #1 port E (me2): front 11111000000001111000000 (23 evaluations), spacer sigma 0, arrival at evaluation 23; expected (15 + 54) / 3 = 23
+  cross 2x2 #1 port N (mn2): front 0010001111110001010101 (22 evaluations), spacer sigma 1, arrival at evaluation 22; expected (15 + 51) / 3 = 22
+total 88 s

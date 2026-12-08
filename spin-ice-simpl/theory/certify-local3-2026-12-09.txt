@@ -1,0 +1,584 @@
+certify_local3.py -- fixed thresholds, collars, arrival offsets, port contracts and the far field
+alpha 0.03, E 1, R 1.4; cell S = 5L = 13.6603; LC(k, r = 3.0) of certify_local2 at D = 3, exact integer bounds
+(units 1e-30, shown as floats), near part only; far part as a budget Phi.
+
+== port contracts (computed from the tile structure)
+   wire W->E            ins ['W'] outs {'E': {'hops': 15, 'parity': 0}}
+   wire S->N            ins ['S'] outs {'N': {'hops': 15, 'parity': 1}}
+   wire E->W            ins ['E'] outs {'W': {'hops': 15, 'parity': 0}}
+   wire N->S            ins ['N'] outs {'S': {'hops': 15, 'parity': 1}}
+   turn W->N            ins ['W'] outs {'N': {'hops': 18, 'parity': 0}}
+   turn W->S            ins ['W'] outs {'S': {'hops': 12, 'parity': 0}}
+   turn S->E            ins ['S'] outs {'E': {'hops': 15, 'parity': 0}}
+   delay W->E +1 macro  ins ['W'] outs {'E': {'hops': 18, 'parity': 0}}
+   fan-out W->E,N       ins ['W'] outs {'E': {'hops': 15, 'parity': 0}, 'N': {'hops': 18, 'parity': 0}}
+   parity W->E          ins ['W'] outs {'E': {'hops': 42, 'parity': 1}}
+   parity E->W          ins ['E'] outs {'W': {'hops': 39, 'parity': 1}}
+   parity S->N          ins ['S'] outs {'N': {'hops': 18, 'parity': 0}}
+   parity N->S          ins ['N'] outs {'S': {'hops': 18, 'parity': 0}}
+   NAND                 ins ['W', 'S'] outs {'N': {'hops_from_S': 24, 'hops_from_W': 18}}
+   const one            ins [] outs {'N': {'hops': 15, 'parity': 1}}
+   const zero           ins [] outs {'N': {'hops': 15, 'parity': 1}}
+
+== (P3) collars: islands within r = 3 of each edge, typed by signature
+   input collar at W: standard      3 islands: ['wire W->E', 'turn W->N', 'turn W->S', 'delay W->E +1 macro', 'fan-out W->E,N', 'parity W->E', 'NAND']
+   input collar at E: standard      3 islands: ['wire E->W', 'parity E->W']
+   input collar at S: standard      3 islands: ['wire S->N', 'turn S->E', 'parity S->N']
+   input collar at S: NON-STANDARD  4 islands: ['NAND']
+   input collar at N: standard      3 islands: ['wire N->S', 'parity N->S']
+   output collar at W: standard      4 islands: ['wire E->W']
+   output collar at W: NON-STANDARD 11 islands: ['parity E->W']
+   output collar at E: standard      4 islands: ['wire W->E', 'turn S->E', 'delay W->E +1 macro', 'fan-out W->E,N']
+   output collar at E: NON-STANDARD  8 islands: ['parity W->E']
+   output collar at S: standard      4 islands: ['wire N->S', 'turn W->S']
+   output collar at S: NON-STANDARD  4 islands: ['parity N->S']
+   output collar at N: standard      4 islands: ['wire S->N', 'const one', 'const zero']
+   output collar at N: NON-STANDARD  5 islands: ['turn W->N', 'fan-out W->E,N']
+   output collar at N: NON-STANDARD  4 islands: ['parity S->N', 'NAND']
+   non-port edges with islands within r (rule A1 applies):
+     parity W->E          edge S: 11 islands, closest 0.366 from the edge
+     parity W->E          edge N: 8 islands, closest 0.232 from the edge
+     parity E->W          edge S: 2 islands, closest 2.598 from the edge
+     parity E->W          edge N: 13 islands, closest 0.366 from the edge
+     const one            edge S: 4 islands, closest 0.000 from the edge
+     const zero           edge S: 4 islands, closest 0.000 from the edge
+   corner squares (3 x 3) with islands (rule A2 applies): parity W->E {'SE': ['w34', 'w35', 'w36', 'w37', 'w38']}; parity E->W {'NW': ['w28', 'w29', 'w30', 'w31', 'w32']}
+
+   collar facts equal CONTRACT / KEEP_CLEAR (asserted)
+
+== contexts (LC r 3, D 3); one line per context
+   wire W->E | harness | sigma_in 0: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.073529 (t21_w1)  [2 s]
+   wire W->E | harness | sigma_in 1: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.073529 (t10_w7)  [2 s]
+   wire S->N | harness | sigma_in 0: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t21_w6)  [2 s]
+   wire S->N | harness | sigma_in 1: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t11_w6)  [2 s]
+   wire E->W | harness | sigma_in 0: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.073529 (t11_w13)  [2 s]
+   wire E->W | harness | sigma_in 1: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.073529 (t10_w7)  [2 s]
+   wire N->S | harness | sigma_in 0: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t11_w9)  [2 s]
+   wire N->S | harness | sigma_in 1: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t12_w3)  [2 s]
+   turn W->N | harness | sigma_in 0: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t11_w14)  [2 s]
+   turn W->N | harness | sigma_in 1: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.050379 (t11_w7)  [2 s]
+   turn W->S | harness | sigma_in 0: 75 islands, certified 72, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t11_w9)  [2 s]
+   turn W->S | harness | sigma_in 1: 75 islands, certified 72, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t21_w6)  [2 s]
+   turn S->E | harness | sigma_in 0: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t01_w6)  [2 s]
+   turn S->E | harness | sigma_in 1: 78 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.065438 (t11_w3)  [2 s]
+   delay W->E +1 macro | harness | sigma_in 0: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.066173 (t11_w7)  [2 s]
+   delay W->E +1 macro | harness | sigma_in 1: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.066198 (t11_w5)  [2 s]
+   fan-out W->E,N | harness | sigma_in 0: 87 islands, certified 85, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.047902 (t11_f1)  [2 s]
+   fan-out W->E,N | harness | sigma_in 1: 87 islands, certified 85, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.051115 (t11_f6)  [2 s]
+   parity W->E | harness | sigma_in 0: 105 islands, certified 102, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.065438 (t11_w39)  [3 s]
+   parity W->E | harness | sigma_in 1: 105 islands, certified 102, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.066173 (t11_w13)  [3 s]
+   parity E->W | harness | sigma_in 0: 102 islands, certified 99, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.063822 (t11_w21)  [3 s]
+   parity E->W | harness | sigma_in 1: 102 islands, certified 99, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.065438 (t11_w10)  [3 s]
+   parity S->N | harness | sigma_in 0: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.051115 (t11_w4)  [2 s]
+   parity S->N | harness | sigma_in 1: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t11_w4)  [2 s]
+   parity N->S | harness | sigma_in 0: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.051115 (t11_w11)  [2 s]
+   parity N->S | harness | sigma_in 1: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t11_w11)  [2 s]
+   NAND | offset -9 | slots P 32/29 | CONTROL (outside the contract): 103 islands, certified 76, (S) inconsistent ['t11_g'], sigma disagreements 0, local L1 fails 10, absolute patches 10, smallest near window +0.025814 (t11_r)  [4 s]
+   NAND | offset -6 | slots P 29/29: 100 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | offset -3 | slots P 26/29: 97 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | offset +0 | slots P 23/29: 94 islands, certified 91, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | offset +3 | slots P 23/32: 97 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | offset +6 | slots P 23/35: 100 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | offset +9 | slots P 23/38: 103 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | offset +12 | slots P 23/41: 106 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | offset +15 | slots P 23/44: 109 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | offset +18 | slots P 23/47: 112 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [4 s]
+   NAND | offset +21 | slots P 23/50: 115 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [4 s]
+   NAND | offset +24 | slots P 23/53: 118 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.025814 (t11_r)  [4 s]
+   wire W->E | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 0: 105 islands, certified 102, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.066173 (t01_w13)  [3 s]
+   wire W->E | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 1: 105 islands, certified 102, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.065438 (t01_w39)  [4 s]
+   wire S->N | upstream turn W->N at S (collar of ['turn W->N', 'fan-out W->E,N']) | sigma_in 0: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t10_w14)  [2 s]
+   wire S->N | upstream turn W->N at S (collar of ['turn W->N', 'fan-out W->E,N']) | sigma_in 1: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.050379 (t10_w7)  [3 s]
+   wire S->N | upstream parity S->N at S (collar of ['parity S->N', 'NAND']) | sigma_in 0: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.051115 (t10_w11)  [2 s]
+   wire S->N | upstream parity S->N at S (collar of ['parity S->N', 'NAND']) | sigma_in 1: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t10_w11)  [2 s]
+   wire S->N | downstream NAND at N (collar of ['NAND']) | sigma_in 0: not a legal context (the port spacers contradict the contract: ('seed conflict', 't10_w14'))
+   wire S->N | downstream NAND at N (collar of ['NAND']) | sigma_in 1: 95 islands, certified 91, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.025814 (t12_r)  [2 s]
+   wire E->W | upstream parity E->W at E (collar of ['parity E->W']) | sigma_in 0: 102 islands, certified 99, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.065438 (t21_w10)  [3 s]
+   wire E->W | upstream parity E->W at E (collar of ['parity E->W']) | sigma_in 1: 102 islands, certified 99, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.063822 (t21_w21)  [3 s]
+   wire N->S | upstream parity N->S at N (collar of ['parity N->S']) | sigma_in 0: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.051115 (t12_w4)  [2 s]
+   wire N->S | upstream parity N->S at N (collar of ['parity N->S']) | sigma_in 1: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t12_w4)  [2 s]
+   turn W->N | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 0: 108 islands, certified 105, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.048173 (t11_w14)  [3 s]
+   turn W->N | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 1: 108 islands, certified 105, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.050379 (t11_w7)  [3 s]
+   turn W->N | downstream NAND at N (collar of ['NAND']) | sigma_in 0: 98 islands, certified 94, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.025814 (t12_r)  [3 s]
+   turn W->N | downstream NAND at N (collar of ['NAND']) | sigma_in 1: not a legal context (the port spacers contradict the contract: ('seed conflict', 't01_w14'))
+   turn W->S | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 0: 102 islands, certified 99, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.066173 (t01_w13)  [3 s]
+   turn W->S | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 1: 102 islands, certified 99, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.065438 (t01_w39)  [3 s]
+   turn S->E | upstream turn W->N at S (collar of ['turn W->N', 'fan-out W->E,N']) | sigma_in 0: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t10_w14)  [2 s]
+   turn S->E | upstream turn W->N at S (collar of ['turn W->N', 'fan-out W->E,N']) | sigma_in 1: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.050379 (t10_w7)  [2 s]
+   turn S->E | upstream parity S->N at S (collar of ['parity S->N', 'NAND']) | sigma_in 0: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.051115 (t10_w11)  [2 s]
+   turn S->E | upstream parity S->N at S (collar of ['parity S->N', 'NAND']) | sigma_in 1: 81 islands, certified 78, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t10_w11)  [2 s]
+   delay W->E +1 macro | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 0: 108 islands, certified 105, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.066173 (t11_w7)  [3 s]
+   delay W->E +1 macro | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 1: 108 islands, certified 105, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.065438 (t01_w39)  [3 s]
+   fan-out W->E,N | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 0: 114 islands, certified 112, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 11, smallest near window +0.047902 (t11_f1)  [4 s]
+   fan-out W->E,N | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 1: 114 islands, certified 112, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 11, smallest near window +0.051115 (t11_f6)  [4 s]
+   fan-out W->E,N | downstream NAND at N (collar of ['NAND']) | sigma_in 0: 104 islands, certified 101, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.025814 (t12_r)  [3 s]
+   fan-out W->E,N | downstream NAND at N (collar of ['NAND']) | sigma_in 1: not a legal context (the port spacers contradict the contract: ('seed conflict', 't01_w14'))
+   parity W->E | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 0: 132 islands, certified 129, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.065438 (t11_w39)  [5 s]
+   parity W->E | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in 1: 132 islands, certified 129, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.065438 (t01_w39)  [5 s]
+   parity E->W | upstream parity E->W at E (collar of ['parity E->W']) | sigma_in 0: 126 islands, certified 123, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.063822 (t11_w21)  [4 s]
+   parity E->W | upstream parity E->W at E (collar of ['parity E->W']) | sigma_in 1: 126 islands, certified 123, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.063822 (t21_w21)  [5 s]
+   parity S->N | upstream turn W->N at S (collar of ['turn W->N', 'fan-out W->E,N']) | sigma_in 0: 84 islands, certified 81, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t10_w14)  [2 s]
+   parity S->N | upstream turn W->N at S (collar of ['turn W->N', 'fan-out W->E,N']) | sigma_in 1: 84 islands, certified 81, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t11_w4)  [2 s]
+   parity S->N | upstream parity S->N at S (collar of ['parity S->N', 'NAND']) | sigma_in 0: 84 islands, certified 81, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.051115 (t10_w11)  [2 s]
+   parity S->N | upstream parity S->N at S (collar of ['parity S->N', 'NAND']) | sigma_in 1: 84 islands, certified 81, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t10_w11)  [2 s]
+   parity S->N | downstream NAND at N (collar of ['NAND']) | sigma_in 0: 98 islands, certified 94, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.025814 (t12_r)  [3 s]
+   parity S->N | downstream NAND at N (collar of ['NAND']) | sigma_in 1: not a legal context (the port spacers contradict the contract: ('seed conflict', 't10_w14'))
+   parity N->S | upstream parity N->S at N (collar of ['parity N->S']) | sigma_in 0: 84 islands, certified 81, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.051115 (t11_w11)  [2 s]
+   parity N->S | upstream parity N->S at N (collar of ['parity N->S']) | sigma_in 1: 84 islands, certified 81, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t11_w11)  [2 s]
+   NAND | upstream parity W->E at W (collar of ['parity W->E']) | sigma_in None | S fed 9 macros later | offset +0: 148 islands, certified 103, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 11, smallest near window +0.025814 (t11_r)  [7 s]
+   NAND | upstream turn W->N at S (collar of ['turn W->N', 'fan-out W->E,N']) | sigma_in None | offset +3: 97 islands, certified 94, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | upstream parity S->N at S (collar of ['parity S->N', 'NAND']) | sigma_in None | offset +3: 97 islands, certified 94, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.025814 (t11_r)  [3 s]
+   NAND | downstream NAND at N (collar of ['NAND']) | sigma_in None | offset +0: 111 islands, certified 107, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.025814 (t11_r)  [3 s]
+   const one | downstream NAND at N (collar of ['NAND']) | sigma_in 0: 96 islands, certified 91, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 25, smallest near window +0.025814 (t12_r)  [2 s]
+   const one | downstream NAND at N (collar of ['NAND']) | sigma_in 1: not a legal context (the port spacers contradict the contract: ('seed conflict', 't11_w14'))
+   const zero | downstream NAND at N (collar of ['NAND']) | sigma_in 0: 96 islands, certified 91, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 25, smallest near window +0.025814 (t12_r)  [3 s]
+   const zero | downstream NAND at N (collar of ['NAND']) | sigma_in 1: not a legal context (the port spacers contradict the contract: ('seed conflict', 't11_w14'))
+   const one | harness | sigma_out 0: 79 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.067644 (t11_w6)  [2 s]
+   const one | harness | sigma_out 1: 79 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.067644 (t21_w6)  [2 s]
+   const zero | harness | sigma_out 0: 79 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.067644 (t11_w6)  [2 s]
+   const zero | harness | sigma_out 1: 79 islands, certified 75, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.067644 (t21_w6)  [2 s]
+   wire W->E | open output E | sigma 0: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.073529 (t11_w1)  [1 s]
+   wire W->E | open output E | sigma 1: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.073529 (t10_w7)  [1 s]
+   wire S->N | open output N | sigma 0: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t21_w6)  [1 s]
+   wire S->N | open output N | sigma 1: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t11_w6)  [1 s]
+   wire E->W | open output W | sigma 0: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.073529 (t10_w7)  [1 s]
+   wire E->W | open output W | sigma 1: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.073529 (t10_w7)  [1 s]
+   wire N->S | open output S | sigma 0: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t11_w9)  [1 s]
+   wire N->S | open output S | sigma 1: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t12_w3)  [1 s]
+   turn W->N | open output N | sigma 0: 66 islands, certified 63, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t11_w14)  [1 s]
+   turn W->N | open output N | sigma 1: 66 islands, certified 63, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.050379 (t11_w7)  [2 s]
+   turn W->S | open output S | sigma 0: 60 islands, certified 57, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t21_w6)  [1 s]
+   turn W->S | open output S | sigma 1: 60 islands, certified 57, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t21_w6)  [1 s]
+   turn S->E | open output E | sigma 0: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.067644 (t01_w6)  [1 s]
+   turn S->E | open output E | sigma 1: 63 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.065438 (t11_w3)  [2 s]
+   delay W->E +1 macro | open output E | sigma 0: 66 islands, certified 63, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.066173 (t11_w7)  [1 s]
+   delay W->E +1 macro | open output E | sigma 1: 66 islands, certified 63, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.066198 (t11_w5)  [1 s]
+   fan-out W->E,N | open output E | sigma 0: 72 islands, certified 70, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.047902 (t11_f1)  [1 s]
+   fan-out W->E,N | open output E | sigma 1: 72 islands, certified 70, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.051115 (t11_f6)  [2 s]
+   fan-out W->E,N | open output N | sigma 0: 72 islands, certified 70, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.047902 (t11_f1)  [2 s]
+   fan-out W->E,N | open output N | sigma 1: 72 islands, certified 70, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window +0.051115 (t11_f6)  [2 s]
+   parity W->E | open output E | sigma 0 | NOT FILED: rule A3 forbids an open output on this tile: 90 islands, certified 87, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.065438 (t11_w6)  [4 s]
+   parity W->E | open output E | sigma 1 | NOT FILED: rule A3 forbids an open output on this tile: 90 islands, certified 87, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.066173 (t11_w13)  [4 s]
+   parity E->W | open output W | sigma 0 | NOT FILED: rule A3 forbids an open output on this tile: 87 islands, certified 84, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.063822 (t11_w21)  [4 s]
+   parity E->W | open output W | sigma 1 | NOT FILED: rule A3 forbids an open output on this tile: 87 islands, certified 84, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.065438 (t11_w10)  [4 s]
+   parity S->N | open output N | sigma 0: 66 islands, certified 63, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.051115 (t11_w4)  [2 s]
+   parity S->N | open output N | sigma 1: 66 islands, certified 63, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t11_w4)  [2 s]
+   parity N->S | open output S | sigma 0: 66 islands, certified 63, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.051115 (t11_w11)  [2 s]
+   parity N->S | open output S | sigma 1: 66 islands, certified 63, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.048173 (t11_w11)  [2 s]
+   NAND | open output N | sigma None | offset +0: 79 islands, certified 76, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.025814 (t11_r)  [3 s]
+   const one | open output N | sigma 0: 64 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.067644 (t11_w6)  [2 s]
+   const one | open output N | sigma 1: 64 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.067644 (t21_w6)  [2 s]
+   const zero | open output N | sigma 0: 64 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.067644 (t11_w6)  [2 s]
+   const zero | open output N | sigma 1: 64 islands, certified 60, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 20, smallest near window +0.067644 (t21_w6)  [2 s]
+
+== (P2) arrival offsets of the NAND tile: configuration sets per offset (r 3, D 3)
+   offset -6 -> -3: islands with a different set 4 ['t11_il8', 't11_il9', 't11_g', 't11_r']; subset False
+   offset -3 -> +0: islands with a different set 2 ['t11_ie2', 't11_il1']; subset False
+   offset +0 -> +3: islands with a different set 6 ['t11_ie2', 't11_ie3', 't11_ml2', 't11_il0', 't11_il1', 't11_g']; subset False
+   offset +3 -> +6: islands with a different set 3 ['t11_ml2', 't11_il0', 't11_il1']; subset True
+   offset +6 -> +9: islands with a different set 0 []; subset True
+   offset +9 -> +12: islands with a different set 0 []; subset True
+   offset +12 -> +15: islands with a different set 0 []; subset True
+   offset +15 -> +18: islands with a different set 0 []; subset True
+   offset +18 -> +21: islands with a different set 0 []; subset True
+   offset +21 -> +24: islands with a different set 0 []; subset True
+   configuration sets equal for every offset >= 6 (checked up to 24)
+
+   plateau argument: 14 NAND patches see both input cones; a cycle with every early-cone island
+   final and every late-cone island at its spacer exists in all of them for delta >= delta* = 10 (t11_ml2)
+== (P5) one fixed threshold per tile island (midpoint of the intersection over all contexts)
+   per tile: islands, contexts per island (min..max), smallest Phi_tol (island), islands with an
+   empty intersection, local L1 failures
+   NAND                  31 islands, contexts 23..23, min Phi_tol 0.012907 (r), empty none, L1 0
+   const one             15 islands, contexts 5..5, min Phi_tol 0.016023 (w14), empty none, L1 0
+   const zero            15 islands, contexts 5..5, min Phi_tol 0.016023 (w14), empty none, L1 0
+   delay W->E +1 macro   18 islands, contexts 6..6, min Phi_tol 0.021316 (w17), empty none, L1 0
+   fan-out W->E,N        25 islands, contexts 9..9, min Phi_tol 0.021316 (w14), empty none, L1 0
+   parity E->W           39 islands, contexts 8..8, min Phi_tol 0.024694 (w21), empty none, L1 0
+   parity N->S           18 islands, contexts 10..10, min Phi_tol 0.016023 (w17), empty none, L1 0
+   parity S->N           18 islands, contexts 16..16, min Phi_tol 0.016023 (w17), empty none, L1 0
+   parity W->E           42 islands, contexts 17..17, min Phi_tol 0.025614 (w1), empty none, L1 0
+   turn S->E             15 islands, contexts 8..8, min Phi_tol 0.021316 (w14), empty none, L1 0
+   turn W->N             18 islands, contexts 14..14, min Phi_tol 0.024086 (w14), empty none, L1 0
+   turn W->S             12 islands, contexts 6..6, min Phi_tol 0.016023 (w11), empty none, L1 0
+   wire E->W             15 islands, contexts 20..20, min Phi_tol 0.021316 (w14), empty none, L1 0
+   wire N->S             15 islands, contexts 26..26, min Phi_tol 0.016023 (w14), empty none, L1 0
+   wire S->N             15 islands, contexts 68..68, min Phi_tol 0.016023 (w14), empty none, L1 0
+   wire W->E             15 islands, contexts 70..70, min Phi_tol 0.021316 (w14), empty none, L1 0
+
+== (5) far field on the 5L grid
+   Phi_far(k): own tile exact, worst catalogue tile per cell within 8 rings, sources at every W and S port,
+   Lemma 0 beyond (N_max = 44 islands per cell; tail 0.001176)
+   NAND                 tightest r     : Phi_far 0.012311 vs Phi_tol 0.012907 -> slack +0.000596 holds
+   const one            tightest w14   : Phi_far 0.010104 vs Phi_tol 0.016023 -> slack +0.005919 holds
+   const zero           tightest w14   : Phi_far 0.010104 vs Phi_tol 0.016023 -> slack +0.005919 holds
+   delay W->E +1 macro  tightest w17   : Phi_far 0.011735 vs Phi_tol 0.021316 -> slack +0.009582 holds
+   fan-out W->E,N       tightest w14   : Phi_far 0.012127 vs Phi_tol 0.021316 -> slack +0.009190 holds
+   parity E->W          tightest w28   : Phi_far 0.016262 vs Phi_tol 0.026165 -> slack +0.009903 holds
+   parity N->S          tightest w17   : Phi_far 0.008547 vs Phi_tol 0.016023 -> slack +0.007476 holds
+   parity S->N          tightest w17   : Phi_far 0.010564 vs Phi_tol 0.016023 -> slack +0.005459 holds
+   parity W->E          tightest w34   : Phi_far 0.014652 vs Phi_tol 0.026165 -> slack +0.011513 holds
+   turn S->E            tightest w14   : Phi_far 0.011388 vs Phi_tol 0.021316 -> slack +0.009928 holds
+   turn W->N            tightest w14   : Phi_far 0.009875 vs Phi_tol 0.024086 -> slack +0.014212 holds
+   turn W->S            tightest w11   : Phi_far 0.009257 vs Phi_tol 0.016023 -> slack +0.006766 holds
+   wire E->W            tightest w14   : Phi_far 0.010819 vs Phi_tol 0.021316 -> slack +0.010497 holds
+   wire N->S            tightest w14   : Phi_far 0.008118 vs Phi_tol 0.016023 -> slack +0.007905 holds
+   wire S->N            tightest w14   : Phi_far 0.010135 vs Phi_tol 0.016023 -> slack +0.005888 holds
+   wire W->E            tightest w14   : Phi_far 0.011592 vs Phi_tol 0.021316 -> slack +0.009724 holds
+   (H_far) with the fixed thresholds holds for every catalogue island: True
+   largest Phi_far over all islands 0.017259; smallest 0.007036
+   wire-pitch lemma of farfield_wires.md at P = 5L, kappa = sqrt3/2 (unrelated term only): b 1: 0.00603, b 2: 0.01205, b 3: 0.01808, b 4: 0.02410, b 6: 0.03615
+   chains per tile (b per cell): {'wire W->E': 1, 'wire S->N': 1, 'wire E->W': 1, 'wire N->S': 1, 'turn W->N': 1, 'turn W->S': 1, 'turn S->E': 1, 'delay W->E +1 macro': 1, 'fan-out W->E,N': 3, 'parity W->E': 1, 'parity E->W': 1, 'parity S->N': 1, 'parity N->S': 1, 'NAND': 4, 'const one': 1, 'const zero': 1}; a disk of diameter 5L meets at most 4 cells, so b <= 16:
+   lemma at b = 16: 0.09641. Its pitch hypothesis (A3)/(A4) does not hold on this grid
+   (islands of different tiles come within 1.73 at junctions), so the lemma is a comparison only; the
+   verdict above uses Phi_far, which needs none of its hypotheses (n0, kappa, kappa_0, b).
+
+== hold-out designs (NOT used to fit the thresholds): LC r 3, D 3, checked with the FIXED hc
+   snapped full NAND x = NAND(NAND(a,b), NAND(c,d)), n_k 4: 279 islands, certified 274, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 25, smallest near window +0.025814 (t33_r)  [39 s]
+   snapped full NAND, fixed hc, own far sum: 274 islands checked, failing 0 [], without threshold 0 [], smallest slack +0.006190 (t32_r)
+   snapped full NAND, fixed hc, far bound Phi_far: 274 islands checked, failing 0 [], without threshold 0 [], smallest slack +0.000596 (t33_r)
+   snapped full NAND, patch congruence: source-free patches congruent to a certified context 249/249 (unmatched []); absolute patches matched 13/25 (unmatched ['t11_ie1', 't11_ml0', 't11_ml1', 't11_ml2', 't11_il0', 't11_il1', 't20_ie1', 't20_ml0'])
+   3 x 3 tile composition of tiles.py (spacer heads 0): 151 islands, certified 148, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window +0.047902 (t11_f1)  [11 s]
+   3 x 3 composition, fixed hc, own far sum: 148 islands checked, failing 0 [], without threshold 0 [], smallest slack +0.015997 (t11_w14)
+   3 x 3 composition, fixed hc, far bound Phi_far: 148 islands checked, failing 0 [], without threshold 0 [], smallest slack +0.009190 (t11_w14)
+   3 x 3 composition, patch congruence: source-free patches congruent to a certified context 133/133 (unmatched []); absolute patches matched 15/15 (unmatched [])
+
+== controls (must fail)
+   CONTROL NAND tile, reader moved by (0.2, 0): 94 islands, certified 91, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 15, smallest near window -0.018500 (t11_r)  [5 s]
+   CONTROL fan-out, branch island f0 moved 0.62 towards w8: 87 islands, certified 85, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 10, smallest near window -0.009456 (t11_f1)  [4 s]
+   CONTROL parity W->E with a second parity W->E stacked on top (rule A1 broken; closest pair 1.157): 132 islands, certified 129, (S) inconsistent none, sigma disagreements 0, local L1 fails 0, absolute patches 16, smallest near window +0.002334 (t11_w13)  [9 s]
+
+   NAND at offset -9 (S port 9 hops early): (S) fails at ['t11_g'] (label / contract rejection); LC with its own thresholds fails (window +0.012528 at t11_r, margin +0.012528 at t11_r); fixed hc fails at 4 islands ['t11_g', 't11_r', 't11_o0'] -> FAILS (as required)
+   NAND reader moved by 0.2: LC with its own thresholds fails (window -0.031623 at t11_r, margin -0.031623 at t11_r); fixed hc fails at 1 islands ['t11_r'] -> FAILS (as required)
+   fan-out f0 moved 0.62: LC with its own thresholds fails (window -0.019579 at t11_f1, margin -0.019579 at t11_f1); fixed hc fails at 3 islands ['t11_w7', 't11_f0', 't11_f1'] -> FAILS (as required)
+   two parity W->E stacked (A1 broken): LC with its own thresholds fails (window -0.014355 at t11_w13, margin -0.014355 at t11_w13); fixed hc fails at 3 islands ['t11_w13', 't12_w30', 't12_w41'] -> FAILS (as required)
+
+[total 422 s]
+
+== fixed thresholds hc (field units) and Phi_tol, per tile island
+NAND | g | hc 0.9253803143514364 | interval [0.903488, 0.9472722028369379] | Phi_tol 0.021891888485501495 | Phi_far 0.014208 | contexts 23 (absolute 0)
+NAND | ie0 | hc 1.0457571336766855 | interval [0.993993, 1.0975215620915357] | Phi_tol 0.05176442841485029 | Phi_far 0.015851 | contexts 23 (absolute 7)
+NAND | ie1 | hc 1.046323376946945 | interval [1.009559, 1.0830878053617952] | Phi_tol 0.03676442841485013 | Phi_far 0.01585 | contexts 23 (absolute 7)
+NAND | ie2 | hc 0.9431272101773949 | interval [0.894166, 0.9920880849423265] | Phi_tol 0.04896087476493162 | Phi_far 0.013587 | contexts 23 (absolute 0)
+NAND | ie3 | hc 1.0355166820926764 | interval [0.996265, 1.074768837626408] | Phi_tol 0.03925215553373158 | Phi_far 0.013995 | contexts 23 (absolute 0)
+NAND | il0 | hc 1.031018588424332 | interval [0.981466, 1.0805715461160443] | Phi_tol 0.049552957691712314 | Phi_far 0.017259 | contexts 23 (absolute 0)
+NAND | il1 | hc 1.0481623059098197 | interval [1.014201, 1.082123180674751] | Phi_tol 0.03396087476493146 | Phi_far 0.01536 | contexts 23 (absolute 0)
+NAND | il2 | hc 0.9418172620753913 | interval [0.890116, 0.9935185884243319] | Phi_tol 0.0517013263489407 | Phi_far 0.015323 | contexts 23 (absolute 0)
+NAND | il3 | hc 1.0355166820926764 | interval [0.994151, 1.0768823539819208] | Phi_tol 0.04136567188924435 | Phi_far 0.014007 | contexts 23 (absolute 0)
+NAND | il4 | hc 0.9635402553118151 | interval [0.938351, 0.988729910845547] | Phi_tol 0.025189655533731894 | Phi_far 0.014023 | contexts 23 (absolute 0)
+NAND | il5 | hc 1.027814953062722 | interval [0.992154, 1.0634760240998473] | Phi_tol 0.03566107103712527 | Phi_far 0.013576 | contexts 23 (absolute 0)
+NAND | il6 | hc 0.939163052381858 | interval [0.901663, 0.9766630523818578] | Phi_tol 0.03749999999999977 | Phi_far 0.011973 | contexts 23 (absolute 0)
+NAND | il7 | hc 1.0627292091471643 | interval [1.012436, 1.1130224943917146] | Phi_tol 0.05029328524455039 | Phi_far 0.013205 | contexts 23 (absolute 0)
+NAND | il8 | hc 0.9547608151151261 | interval [0.922370, 0.9871514077001181] | Phi_tol 0.032390592584991953 | Phi_far 0.012869 | contexts 23 (absolute 0)
+NAND | il9 | hc 1.0094414858204823 | interval [0.960396, 1.0584873246481454] | Phi_tol 0.04904583882766295 | Phi_far 0.013219 | contexts 23 (absolute 0)
+NAND | me0 | hc 1.0403413165643303 | interval [0.993993, 1.0866899278668252] | Phi_tol 0.04634861130249511 | Phi_far 0.011231 | contexts 23 (absolute 7)
+NAND | me1 | hc 1.047242841428382 | interval [1.010662, 1.0838233769469447] | Phi_tol 0.03658053551856266 | Phi_far 0.012481 | contexts 23 (absolute 7)
+NAND | me2 | hc 0.9445577136594003 | interval [0.895000, 0.9941154273188008] | Phi_tol 0.04955771365940042 | Phi_far 0.013883 | contexts 23 (absolute 7)
+NAND | ml0 | hc 0.9427844199042109 | interval [0.914413, 0.9711554102975222] | Phi_tol 0.02837099039331124 | Phi_far 0.01296 | contexts 23 (absolute 0)
+NAND | ml1 | hc 0.9654999751050677 | interval [0.915391, 1.01560936745333] | Phi_tol 0.05010939234826233 | Phi_far 0.014237 | contexts 23 (absolute 0)
+NAND | ml2 | hc 0.9475000000000003 | interval [0.915885, 0.9791154273188013] | Phi_tol 0.03161542731880097 | Phi_far 0.014288 | contexts 23 (absolute 0)
+NAND | mo0 | hc 0.9468906325466693 | interval [0.911230, 0.9825517035837947] | Phi_tol 0.03566107103712544 | Phi_far 0.011733 | contexts 23 (absolute 0)
+NAND | mo1 | hc 0.9635402553118151 | interval [0.925925, 1.0011554102975224] | Phi_tol 0.03761515498570736 | Phi_far 0.01188 | contexts 23 (absolute 0)
+NAND | mo2 | hc 1.0193963317877266 | interval [1.000862, 1.0379308878584843] | Phi_tol 0.018534556070757623 | Phi_far 0.011245 | contexts 23 (absolute 0)
+NAND | o0 | hc 0.9363561149773663 | interval [0.910877, 0.9618355529920415] | Phi_tol 0.02547943801467522 | Phi_far 0.012381 | contexts 23 (absolute 0)
+NAND | o1 | hc 0.961140844128397 | interval [0.918883, 1.0033984817268977] | Phi_tol 0.04225763759850069 | Phi_far 0.012281 | contexts 23 (absolute 0)
+NAND | o2 | hc 1.0379308878584848 | interval [1.012373, 1.063488329184791] | Phi_tol 0.025557441326306288 | Phi_far 0.012259 | contexts 23 (absolute 0)
+NAND | o3 | hc 1.0299077687712965 | interval [0.994247, 1.0655688398084218] | Phi_tol 0.035661071037125104 | Phi_far 0.013136 | contexts 23 (absolute 0)
+NAND | o4 | hc 1.0603212843305974 | interval [1.030321, 1.0903212843305974] | Phi_tol 0.029999999999999978 | Phi_far 0.013454 | contexts 23 (absolute 0)
+NAND | o5 | hc 1.0372709468981058 | interval [0.986610, 1.0879320179352305] | Phi_tol 0.050661071037124805 | Phi_far 0.01026 | contexts 23 (absolute 0)
+NAND | r | hc 1.0684988210640776 | interval [1.055592, 1.081405939696476] | Phi_tol 0.012907118632398443 | Phi_far 0.012311 | contexts 23 (absolute 0)
+const one | w0 | hc 1.1493389289628746 | interval [0.910799, 1.3878791842746898] | Phi_tol 0.23854025531181516 | Phi_far 0.008142 | contexts 5 (absolute 5)
+const one | w1 | hc 1.1744425586736933 | interval [0.920902, 1.4279828139855084] | Phi_tol 0.25354025531181523 | Phi_far 0.008082 | contexts 5 (absolute 5)
+const one | w10 | hc 0.9635402553118151 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.03871851236343223 | Phi_far 0.01073 | contexts 5 (absolute 0)
+const one | w11 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763696] | Phi_tol 0.03498860151788519 | Phi_far 0.008148 | contexts 5 (absolute 0)
+const one | w12 | hc 0.9364769058077442 | interval [0.902776, 0.970178257051617] | Phi_tol 0.03370135124387274 | Phi_far 0.010247 | contexts 5 (absolute 0)
+const one | w13 | hc 0.9635402553118154 | interval [0.924822, 1.0022587676752475] | Phi_tol 0.038718512363432094 | Phi_far 0.010396 | contexts 5 (absolute 0)
+const one | w14 | hc 1.0189654439292426 | interval [1.002942, 1.0349886015178849] | Phi_tol 0.01602315758864232 | Phi_far 0.010104 | contexts 5 (absolute 0)
+const one | w2 | hc 1.0375000000000003 | interval [1.000000, 1.0750000000000002] | Phi_tol 0.03749999999999994 | Phi_far 0.007036 | contexts 5 (absolute 5)
+const one | w3 | hc 0.9345171860144916 | interval [0.898856, 0.9701782570516173] | Phi_tol 0.03566107103712564 | Phi_far 0.009469 | contexts 5 (absolute 5)
+const one | w4 | hc 0.9635402553118151 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.03871851236343223 | Phi_far 0.009517 | contexts 5 (absolute 5)
+const one | w5 | hc 1.0379308878584843 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.034988601517885166 | Phi_far 0.008125 | contexts 5 (absolute 0)
+const one | w6 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516168] | Phi_tol 0.033822142074250425 | Phi_far 0.009376 | contexts 5 (absolute 0)
+const one | w7 | hc 0.9635402553118154 | interval [0.924822, 1.0022587676752477] | Phi_tol 0.038718512363432225 | Phi_far 0.009518 | contexts 5 (absolute 0)
+const one | w8 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.0349886015178848 | Phi_far 0.008194 | contexts 5 (absolute 0)
+const one | w9 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516171] | Phi_tol 0.033822142074250765 | Phi_far 0.009958 | contexts 5 (absolute 0)
+const zero | w0 | hc 0.85 | interval [0.717879, 0.9821208157253101] | Phi_tol 0.13212081572531004 | Phi_far 0.008142 | contexts 5 (absolute 5)
+const zero | w1 | hc 0.9025 | interval [0.800902, 1.004097696638122] | Phi_tol 0.10159769663812215 | Phi_far 0.008082 | contexts 5 (absolute 5)
+const zero | w10 | hc 0.9635402553118151 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.03871851236343223 | Phi_far 0.01073 | contexts 5 (absolute 0)
+const zero | w11 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763696] | Phi_tol 0.03498860151788519 | Phi_far 0.008148 | contexts 5 (absolute 0)
+const zero | w12 | hc 0.9364769058077442 | interval [0.902776, 0.970178257051617] | Phi_tol 0.03370135124387274 | Phi_far 0.010247 | contexts 5 (absolute 0)
+const zero | w13 | hc 0.9635402553118154 | interval [0.924822, 1.0022587676752475] | Phi_tol 0.038718512363432094 | Phi_far 0.010396 | contexts 5 (absolute 0)
+const zero | w14 | hc 1.0189654439292426 | interval [1.002942, 1.0349886015178849] | Phi_tol 0.01602315758864232 | Phi_far 0.010104 | contexts 5 (absolute 0)
+const zero | w2 | hc 1.0368906325466696 | interval [1.000862, 1.0729194893763698] | Phi_tol 0.036028856829700195 | Phi_far 0.007036 | contexts 5 (absolute 5)
+const zero | w3 | hc 0.9373963702891815 | interval [0.902534, 0.9722587676752478] | Phi_tol 0.03486239738606619 | Phi_far 0.009469 | contexts 5 (absolute 5)
+const zero | w4 | hc 0.9635402553118151 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.03871851236343223 | Phi_far 0.009517 | contexts 5 (absolute 5)
+const zero | w5 | hc 1.0379308878584843 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.034988601517885166 | Phi_far 0.008125 | contexts 5 (absolute 0)
+const zero | w6 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516168] | Phi_tol 0.033822142074250425 | Phi_far 0.009376 | contexts 5 (absolute 0)
+const zero | w7 | hc 0.9635402553118154 | interval [0.924822, 1.0022587676752477] | Phi_tol 0.038718512363432225 | Phi_far 0.009518 | contexts 5 (absolute 0)
+const zero | w8 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.0349886015178848 | Phi_far 0.008194 | contexts 5 (absolute 0)
+const zero | w9 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516171] | Phi_tol 0.033822142074250765 | Phi_far 0.009958 | contexts 5 (absolute 0)
+delay W->E +1 macro | w0 | hc 1.0407598993378706 | interval [0.995084, 1.0864360411211256] | Phi_tol 0.045676141783254826 | Phi_far 0.011384 | contexts 6 (absolute 0)
+delay W->E +1 macro | w1 | hc 1.0530008817078969 | interval [1.027387, 1.078614538861589] | Phi_tol 0.025613657153692335 | Phi_far 0.010326 | contexts 6 (absolute 0)
+delay W->E +1 macro | w10 | hc 1.050965754763791 | interval [1.005683, 1.0962488763989204] | Phi_tol 0.045283121635129646 | Phi_far 0.011797 | contexts 6 (absolute 0)
+delay W->E +1 macro | w11 | hc 0.9547168783648702 | interval [0.906567, 1.0028665509198806] | Phi_tol 0.04814967255501053 | Phi_far 0.012144 | contexts 6 (absolute 0)
+delay W->E +1 macro | w12 | hc 1.0468481859694663 | interval [0.998466, 1.0952304001768915] | Phi_tol 0.048382214207425216 | Phi_far 0.010088 | contexts 6 (absolute 0)
+delay W->E +1 macro | w13 | hc 1.0539080411043897 | interval [1.025084, 1.0827323246541638] | Phi_tol 0.028824283549774014 | Phi_far 0.011923 | contexts 6 (absolute 0)
+delay W->E +1 macro | w14 | hc 0.9435174583475856 | interval [0.895000, 0.9920349166951706] | Phi_tol 0.04851745834758498 | Phi_far 0.01096 | contexts 6 (absolute 0)
+delay W->E +1 macro | w15 | hc 1.0449007712611578 | interval [0.993993, 1.0958088372604797] | Phi_tol 0.05090806599932205 | Phi_far 0.010652 | contexts 6 (absolute 0)
+delay W->E +1 macro | w16 | hc 1.0539080411043904 | interval [1.023993, 1.083823376946945] | Phi_tol 0.029915335842554673 | Phi_far 0.010893 | contexts 6 (absolute 0)
+delay W->E +1 macro | w17 | hc 0.9707184738619771 | interval [0.949402, 0.9920349166951701] | Phi_tol 0.02131644283319301 | Phi_far 0.011735 | contexts 6 (absolute 0)
+delay W->E +1 macro | w2 | hc 0.9438852441401601 | interval [0.898602, 0.9891683657752897] | Phi_tol 0.045283121635129576 | Phi_far 0.012636 | contexts 6 (absolute 0)
+delay W->E +1 macro | w3 | hc 0.9547168783648703 | interval [0.906567, 1.0028665509198809] | Phi_tol 0.048149672555010514 | Phi_far 0.013765 | contexts 6 (absolute 0)
+delay W->E +1 macro | w4 | hc 0.9588855724100253 | interval [0.910136, 1.0076355724100252] | Phi_tol 0.048749999999999995 | Phi_far 0.011089 | contexts 6 (absolute 0)
+delay W->E +1 macro | w5 | hc 0.9464597446881846 | interval [0.914401, 0.9785183649504143] | Phi_tol 0.03205862026222969 | Phi_far 0.011582 | contexts 6 (absolute 0)
+delay W->E +1 macro | w6 | hc 1.0354194893763695 | interval [0.987333, 1.0835060598654704] | Phi_tol 0.048086570489100935 | Phi_far 0.010784 | contexts 6 (absolute 0)
+delay W->E +1 macro | w7 | hc 1.0545805106236301 | interval [1.021494, 1.087667081112731] | Phi_tol 0.03308657048910078 | Phi_far 0.010475 | contexts 6 (absolute 0)
+delay W->E +1 macro | w8 | hc 1.0368783274617255 | interval [0.987321, 1.0864360411211256] | Phi_tol 0.0495577136594002 | Phi_far 0.010971 | contexts 6 (absolute 0)
+delay W->E +1 macro | w9 | hc 0.9490219401512653 | interval [0.922489, 0.9755550617863951] | Phi_tol 0.02653312163512977 | Phi_far 0.010267 | contexts 6 (absolute 0)
+fan-out W->E,N | f0 | hc 1.043652210256429 | interval [1.010623, 1.0766812648626973] | Phi_tol 0.03302905460626822 | Phi_far 0.011473 | contexts 9 (absolute 0)
+fan-out W->E,N | f1 | hc 0.9373963702891815 | interval [0.914106, 0.9606872141469259] | Phi_tol 0.02329084385774446 | Phi_far 0.011437 | contexts 9 (absolute 0)
+fan-out W->E,N | f2 | hc 0.9618400590396216 | interval [0.923122, 1.0005585714030538] | Phi_tol 0.03871851236343229 | Phi_far 0.013486 | contexts 9 (absolute 0)
+fan-out W->E,N | f3 | hc 1.0379308878584843 | interval [1.002942, 1.0729194893763692] | Phi_tol 0.03498860151788482 | Phi_far 0.01223 | contexts 9 (absolute 0)
+fan-out W->E,N | f4 | hc 0.9346559187051725 | interval [0.900834, 0.968478060779423] | Phi_tol 0.033822142074250425 | Phi_far 0.012529 | contexts 9 (absolute 0)
+fan-out W->E,N | f5 | hc 0.9577404515840089 | interval [0.917183, 0.9982978929103158] | Phi_tol 0.04055744132630684 | Phi_far 0.011443 | contexts 9 (absolute 0)
+fan-out W->E,N | f6 | hc 1.036459744688185 | interval [1.012373, 1.0605460428441922] | Phi_tol 0.02408629815600724 | Phi_far 0.010581 | contexts 9 (absolute 0)
+fan-out W->E,N | f7 | hc 1.0273963702891815 | interval [0.994247, 1.060546042844192] | Phi_tol 0.03314967255501047 | Phi_far 0.013219 | contexts 9 (absolute 0)
+fan-out W->E,N | f8 | hc 1.061652614196426 | interval [1.034304, 1.08900140240984] | Phi_tol 0.027348788213413987 | Phi_far 0.012155 | contexts 9 (absolute 0)
+fan-out W->E,N | f9 | hc 1.0172652476570485 | interval [0.986610, 1.0479206194531159] | Phi_tol 0.030655371796067466 | Phi_far 0.011178 | contexts 9 (absolute 0)
+fan-out W->E,N | w0 | hc 1.0396688470450899 | interval [0.993993, 1.0853449888283446] | Phi_tol 0.045676141783254826 | Phi_far 0.011248 | contexts 9 (absolute 0)
+fan-out W->E,N | w1 | hc 1.0544597197932524 | interval [1.025096, 1.0838233769469447] | Phi_tol 0.029363657153692335 | Phi_far 0.011613 | contexts 9 (absolute 0)
+fan-out W->E,N | w10 | hc 1.0575803128470622 | interval [1.027665, 1.087495648689617] | Phi_tol 0.0299153358425548 | Phi_far 0.013336 | contexts 9 (absolute 0)
+fan-out W->E,N | w11 | hc 0.9435174583475856 | interval [0.895000, 0.9920349166951706] | Phi_tol 0.04851745834758498 | Phi_far 0.012777 | contexts 9 (absolute 0)
+fan-out W->E,N | w12 | hc 1.0449007712611578 | interval [0.993993, 1.0958088372604797] | Phi_tol 0.05090806599932205 | Phi_far 0.011124 | contexts 9 (absolute 0)
+fan-out W->E,N | w13 | hc 1.0539080411043904 | interval [1.023993, 1.083823376946945] | Phi_tol 0.029915335842554673 | Phi_far 0.011325 | contexts 9 (absolute 0)
+fan-out W->E,N | w14 | hc 0.9707184738619771 | interval [0.949402, 0.9920349166951701] | Phi_tol 0.02131644283319301 | Phi_far 0.012127 | contexts 9 (absolute 0)
+fan-out W->E,N | w2 | hc 0.9435174583475852 | interval [0.895000, 0.9920349166951703] | Phi_tol 0.0485174583475852 | Phi_far 0.01273 | contexts 9 (absolute 0)
+fan-out W->E,N | w3 | hc 1.0450846641574452 | interval [0.993993, 1.0961766230530552] | Phi_tol 0.05109195889561 | Phi_far 0.014168 | contexts 9 (absolute 0)
+fan-out W->E,N | w4 | hc 1.0539080411043904 | interval [1.023993, 1.083823376946945] | Phi_tol 0.02991533584255476 | Phi_far 0.012822 | contexts 9 (absolute 0)
+fan-out W->E,N | w5 | hc 0.9407770067635766 | interval [0.893058, 0.9884957914601026] | Phi_tol 0.047718784696526 | Phi_far 0.012516 | contexts 9 (absolute 0)
+fan-out W->E,N | w6 | hc 1.0355166820926764 | interval [0.992816, 1.078217736108523] | Phi_tol 0.04270105401584656 | Phi_far 0.012017 | contexts 9 (absolute 0)
+fan-out W->E,N | w7 | hc 1.0160402553118153 | interval [0.984002, 1.0480790034178427] | Phi_tol 0.03203874810602731 | Phi_far 0.011843 | contexts 9 (absolute 0)
+fan-out W->E,N | w8 | hc 0.9545717938075539 | interval [0.906054, 1.0030892521551393] | Phi_tol 0.04851745834758546 | Phi_far 0.011888 | contexts 9 (absolute 0)
+fan-out W->E,N | w9 | hc 1.0450846641574454 | interval [0.989314, 1.1008552112024568] | Phi_tol 0.05577054704501146 | Phi_far 0.012392 | contexts 9 (absolute 0)
+parity E->W | w0 | hc 1.0407598993378708 | interval [0.995084, 1.0864360411211256] | Phi_tol 0.045676141783254735 | Phi_far 0.011286 | contexts 8 (absolute 4)
+parity E->W | w1 | hc 1.053000881707897 | interval [1.027387, 1.0786145388615893] | Phi_tol 0.025613657153692303 | Phi_far 0.010318 | contexts 8 (absolute 4)
+parity E->W | w10 | hc 1.0626036297108183 | interval [1.030925, 1.0942821590955287] | Phi_tol 0.03167852938471034 | Phi_far 0.012335 | contexts 8 (absolute 0)
+parity E->W | w11 | hc 1.0364597446881847 | interval [0.988310, 1.0846094172431948] | Phi_tol 0.04814967255501007 | Phi_far 0.013195 | contexts 8 (absolute 0)
+parity E->W | w12 | hc 0.9475 | interval [0.914413, 0.9805865704891006] | Phi_tol 0.03308657048910055 | Phi_far 0.012539 | contexts 8 (absolute 0)
+parity E->W | w13 | hc 0.9624999999999999 | interval [0.914413, 1.0105865704891006] | Phi_tol 0.048086570489100776 | Phi_far 0.013502 | contexts 8 (absolute 0)
+parity E->W | w14 | hc 0.9464597446881846 | interval [0.911230, 0.9816899278668255] | Phi_tol 0.03523018317864092 | Phi_far 0.014328 | contexts 8 (absolute 0)
+parity E->W | w15 | hc 1.0364597446881847 | interval [0.998845, 1.0740748996738922] | Phi_tol 0.037615154985707534 | Phi_far 0.012976 | contexts 8 (absolute 0)
+parity E->W | w16 | hc 0.9645805106236304 | interval [0.928919, 1.0002415816607557] | Phi_tol 0.03566107103712531 | Phi_far 0.014168 | contexts 8 (absolute 0)
+parity E->W | w17 | hc 0.9377641560817566 | interval [0.909320, 0.9662083487540114] | Phi_tol 0.028444192672254877 | Phi_far 0.012757 | contexts 8 (absolute 0)
+parity E->W | w18 | hc 0.9454194893763695 | interval [0.896597, 0.99424163145062] | Phi_tol 0.04882214207425034 | Phi_far 0.012883 | contexts 8 (absolute 0)
+parity E->W | w19 | hc 0.95528312163513 | interval [0.915093, 0.995472777168862] | Phi_tol 0.04018965553373202 | Phi_far 0.013023 | contexts 8 (absolute 0)
+parity E->W | w2 | hc 0.9438852441401605 | interval [0.898602, 0.9891683657752899] | Phi_tol 0.04528312163512935 | Phi_far 0.012862 | contexts 8 (absolute 4)
+parity E->W | w20 | hc 1.0379185827735404 | interval [1.001827, 1.0740105416691499] | Phi_tol 0.036091958895609524 | Phi_far 0.013021 | contexts 8 (absolute 0)
+parity E->W | w21 | hc 0.9384874225819624 | interval [0.913793, 0.9631816152542172] | Phi_tol 0.024694192672254783 | Phi_far 0.010325 | contexts 8 (absolute 0)
+parity E->W | w22 | hc 1.05390804110439 | interval [1.010464, 1.0973522337766448] | Phi_tol 0.04344419267225478 | Phi_far 0.011886 | contexts 8 (absolute 0)
+parity E->W | w23 | hc 0.95471687836487 | interval [0.906567, 1.0028665509198798] | Phi_tol 0.04814967255500978 | Phi_far 0.011275 | contexts 8 (absolute 0)
+parity E->W | w24 | hc 1.0468481859694663 | interval [0.998466, 1.095230400176891] | Phi_tol 0.048382214207424744 | Phi_far 0.011649 | contexts 8 (absolute 0)
+parity E->W | w25 | hc 1.0539080411043902 | interval [1.025084, 1.0827323246541638] | Phi_tol 0.02882428354977371 | Phi_far 0.013571 | contexts 8 (absolute 0)
+parity E->W | w26 | hc 0.9435174583475852 | interval [0.895000, 0.9920349166951701] | Phi_tol 0.04851745834758498 | Phi_far 0.013164 | contexts 8 (absolute 0)
+parity E->W | w27 | hc 1.0461757164502261 | interval [0.995084, 1.0972676753458361] | Phi_tol 0.05109195889560998 | Phi_far 0.013935 | contexts 8 (absolute 0)
+parity E->W | w28 | hc 1.0524492030190342 | interval [1.026284, 1.0786145388615889] | Phi_tol 0.026165335842554642 | Phi_far 0.016262 | contexts 8 (absolute 0)
+parity E->W | w29 | hc 0.9438852441401601 | interval [0.898602, 0.9891683657752894] | Phi_tol 0.04528312163512935 | Phi_far 0.014005 | contexts 8 (absolute 0)
+parity E->W | w3 | hc 0.9547168783648703 | interval [0.906567, 1.0028665509198802] | Phi_tol 0.048149672555010035 | Phi_far 0.013234 | contexts 8 (absolute 4)
+parity E->W | w30 | hc 0.9536766230530551 | interval [0.903383, 1.0039699082976055] | Phi_tol 0.05029328524455032 | Phi_far 0.0139 | contexts 8 (absolute 0)
+parity E->W | w31 | hc 0.9563741739279107 | interval [0.919567, 0.9931816152542177] | Phi_tol 0.03680744132630697 | Phi_far 0.013726 | contexts 8 (absolute 0)
+parity E->W | w32 | hc 1.0364597446881845 | interval [1.002930, 1.0699895081207136] | Phi_tol 0.03352976343252909 | Phi_far 0.014276 | contexts 8 (absolute 0)
+parity E->W | w33 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516169] | Phi_tol 0.03382214207425042 | Phi_far 0.014829 | contexts 8 (absolute 0)
+parity E->W | w34 | hc 0.9635402553118152 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.038718512363432114 | Phi_far 0.015005 | contexts 8 (absolute 0)
+parity E->W | w35 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763696] | Phi_tol 0.03498860151788505 | Phi_far 0.013279 | contexts 8 (absolute 0)
+parity E->W | w36 | hc 0.9373963702891815 | interval [0.905718, 0.9690748996738922] | Phi_tol 0.03167852938471064 | Phi_far 0.013201 | contexts 8 (absolute 0)
+parity E->W | w37 | hc 0.9635402553118154 | interval [0.915391, 1.0116899278668259] | Phi_tol 0.04814967255501035 | Phi_far 0.012128 | contexts 8 (absolute 0)
+parity E->W | w38 | hc 0.9475000000000001 | interval [0.914413, 0.9805865704891004] | Phi_tol 0.033086570489100305 | Phi_far 0.012142 | contexts 8 (absolute 0)
+parity E->W | w4 | hc 0.9588855724100253 | interval [0.910136, 1.0076355724100252] | Phi_tol 0.04874999999999999 | Phi_far 0.011389 | contexts 8 (absolute 4)
+parity E->W | w5 | hc 0.9464597446881851 | interval [0.914401, 0.9785183649504148] | Phi_tol 0.0320586202622297 | Phi_far 0.01155 | contexts 8 (absolute 4)
+parity E->W | w6 | hc 1.0354194893763695 | interval [0.987333, 1.08350605986547] | Phi_tol 0.04808657048910045 | Phi_far 0.010926 | contexts 8 (absolute 0)
+parity E->W | w7 | hc 1.0535402553118154 | interval [1.018310, 1.0887704384904557] | Phi_tol 0.03523018317864033 | Phi_far 0.012044 | contexts 8 (absolute 0)
+parity E->W | w8 | hc 1.0364597446881851 | interval [0.998845, 1.074074899673892] | Phi_tol 0.037615154985707014 | Phi_far 0.012164 | contexts 8 (absolute 0)
+parity E->W | w9 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763696] | Phi_tol 0.03498860151788515 | Phi_far 0.012555 | contexts 8 (absolute 0)
+parity N->S | w0 | hc 0.9415287206631536 | interval [0.913983, 0.9690748996738923] | Phi_tol 0.02754617901073869 | Phi_far 0.009121 | contexts 10 (absolute 4)
+parity N->S | w1 | hc 0.9635402553118151 | interval [0.915391, 1.0116899278668254] | Phi_tol 0.04814967255501036 | Phi_far 0.009116 | contexts 10 (absolute 4)
+parity N->S | w10 | hc 0.9577404515840091 | interval [0.917183, 0.9982978929103158] | Phi_tol 0.040557441326306676 | Phi_far 0.010685 | contexts 10 (absolute 0)
+parity N->S | w11 | hc 1.036459744688185 | interval [1.012373, 1.0605460428441917] | Phi_tol 0.024086298156006894 | Phi_far 0.010833 | contexts 10 (absolute 0)
+parity N->S | w12 | hc 1.0273963702891815 | interval [0.994247, 1.060546042844192] | Phi_tol 0.03314967255501045 | Phi_far 0.01101 | contexts 10 (absolute 0)
+parity N->S | w13 | hc 1.0596613433702187 | interval [1.030321, 1.08900140240984] | Phi_tol 0.029340059039621322 | Phi_far 0.010643 | contexts 10 (absolute 0)
+parity N->S | w14 | hc 1.0364597446881847 | interval [0.986610, 1.0863096135153887] | Phi_tol 0.049849868827203804 | Phi_far 0.008024 | contexts 10 (absolute 0)
+parity N->S | w15 | hc 0.9465805355185627 | interval [0.911471, 0.9816899278668255] | Phi_tol 0.035109392348262866 | Phi_far 0.008986 | contexts 10 (absolute 0)
+parity N->S | w16 | hc 0.9635402553118152 | interval [0.925925, 1.0011554102975224] | Phi_tol 0.037615154985707215 | Phi_far 0.009201 | contexts 10 (absolute 0)
+parity N->S | w17 | hc 1.0189654439292426 | interval [1.002942, 1.034988601517885] | Phi_tol 0.016023157588642655 | Phi_far 0.008547 | contexts 10 (absolute 0)
+parity N->S | w2 | hc 0.9447595484159907 | interval [0.909529, 0.9799897315946313] | Phi_tol 0.03523018317864059 | Phi_far 0.007948 | contexts 10 (absolute 4)
+parity N->S | w3 | hc 1.027259548415991 | interval [0.987805, 1.0667136323645732] | Phi_tol 0.039454083948582214 | Phi_far 0.010426 | contexts 10 (absolute 4)
+parity N->S | w4 | hc 0.9635402553118152 | interval [0.939454, 0.9876265534678222] | Phi_tol 0.024086298156007022 | Phi_far 0.010955 | contexts 10 (absolute 4)
+parity N->S | w5 | hc 1.0273963702891813 | interval [0.994247, 1.0605460428441915] | Phi_tol 0.03314967255501014 | Phi_far 0.009795 | contexts 10 (absolute 0)
+parity N->S | w6 | hc 0.9373963702891815 | interval [0.909895, 0.964897500365928] | Phi_tol 0.027501130076746483 | Phi_far 0.009993 | contexts 10 (absolute 0)
+parity N->S | w7 | hc 0.9618400590396213 | interval [0.923122, 1.0005585714030534] | Phi_tol 0.038718512363431996 | Phi_far 0.010284 | contexts 10 (absolute 0)
+parity N->S | w8 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763696] | Phi_tol 0.03498860151788495 | Phi_far 0.010531 | contexts 10 (absolute 0)
+parity N->S | w9 | hc 0.9346559187051724 | interval [0.900834, 0.9684780607794228] | Phi_tol 0.033822142074250404 | Phi_far 0.01064 | contexts 10 (absolute 0)
+parity S->N | w0 | hc 0.9417441645923956 | interval [0.914413, 0.9690748996738922] | Phi_tol 0.027330735081496513 | Phi_far 0.009676 | contexts 16 (absolute 7)
+parity S->N | w1 | hc 0.9629885766229529 | interval [0.915391, 1.0105865704891008] | Phi_tol 0.04759799386614796 | Phi_far 0.009681 | contexts 16 (absolute 7)
+parity S->N | w10 | hc 0.957740451584009 | interval [0.917183, 0.9982978929103159] | Phi_tol 0.040557441326306884 | Phi_far 0.00977 | contexts 16 (absolute 0)
+parity S->N | w11 | hc 1.0364597446881847 | interval [1.012373, 1.0605460428441917] | Phi_tol 0.02408629815600708 | Phi_far 0.009111 | contexts 16 (absolute 0)
+parity S->N | w12 | hc 1.0273963702891815 | interval [0.994247, 1.0605460428441917] | Phi_tol 0.03314967255501013 | Phi_far 0.010708 | contexts 16 (absolute 0)
+parity S->N | w13 | hc 1.059661343370219 | interval [1.030321, 1.0890014024098404] | Phi_tol 0.029340059039621384 | Phi_far 0.010903 | contexts 16 (absolute 0)
+parity S->N | w14 | hc 1.0364597446881847 | interval [0.986610, 1.086309613515389] | Phi_tol 0.0498498688272043 | Phi_far 0.008483 | contexts 16 (absolute 0)
+parity S->N | w15 | hc 0.9465805355185627 | interval [0.911471, 0.9816899278668253] | Phi_tol 0.035109392348262686 | Phi_far 0.01017 | contexts 16 (absolute 0)
+parity S->N | w16 | hc 0.9635402553118152 | interval [0.925925, 1.0011554102975224] | Phi_tol 0.03761515498570723 | Phi_far 0.010765 | contexts 16 (absolute 0)
+parity S->N | w17 | hc 1.0189654439292424 | interval [1.002942, 1.034988601517885] | Phi_tol 0.016023157588642745 | Phi_far 0.010564 | contexts 16 (absolute 0)
+parity S->N | w2 | hc 0.9447595484159913 | interval [0.909529, 0.979989731594632] | Phi_tol 0.03523018317864074 | Phi_far 0.008562 | contexts 16 (absolute 7)
+parity S->N | w3 | hc 1.027259548415991 | interval [0.987805, 1.0667136323645727] | Phi_tol 0.03945408394858173 | Phi_far 0.011234 | contexts 16 (absolute 7)
+parity S->N | w4 | hc 0.9635402553118151 | interval [0.939454, 0.9876265534678222] | Phi_tol 0.024086298156007078 | Phi_far 0.011704 | contexts 16 (absolute 7)
+parity S->N | w5 | hc 1.0273963702891815 | interval [0.994247, 1.060546042844192] | Phi_tol 0.033149672555010355 | Phi_far 0.00947 | contexts 16 (absolute 0)
+parity S->N | w6 | hc 0.9373963702891815 | interval [0.909895, 0.9648975003659281] | Phi_tol 0.02750113007674664 | Phi_far 0.009911 | contexts 16 (absolute 0)
+parity S->N | w7 | hc 0.9618400590396214 | interval [0.923122, 1.0005585714030536] | Phi_tol 0.03871851236343208 | Phi_far 0.009879 | contexts 16 (absolute 0)
+parity S->N | w8 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.0349886015178848 | Phi_far 0.008923 | contexts 16 (absolute 0)
+parity S->N | w9 | hc 0.9346559187051723 | interval [0.900834, 0.9684780607794229] | Phi_tol 0.03382214207425059 | Phi_far 0.009646 | contexts 16 (absolute 0)
+parity W->E | w0 | hc 1.0407598993378706 | interval [0.995084, 1.0864360411211256] | Phi_tol 0.045676141783254826 | Phi_far 0.012173 | contexts 17 (absolute 13)
+parity W->E | w1 | hc 1.0530008817078969 | interval [1.027387, 1.078614538861589] | Phi_tol 0.025613657153692335 | Phi_far 0.011854 | contexts 17 (absolute 13)
+parity W->E | w10 | hc 0.95528312163513 | interval [0.905662, 1.00490393736044] | Phi_tol 0.0496208157253101 | Phi_far 0.012228 | contexts 17 (absolute 0)
+parity W->E | w11 | hc 0.946459744688185 | interval [0.913310, 0.9796094172431948] | Phi_tol 0.03314967255500995 | Phi_far 0.011367 | contexts 17 (absolute 0)
+parity W->E | w12 | hc 1.0354194893763695 | interval [0.987333, 1.08350605986547] | Phi_tol 0.04808657048910047 | Phi_far 0.011093 | contexts 17 (absolute 0)
+parity W->E | w13 | hc 1.0545805106236306 | interval [1.021494, 1.0876670811127314] | Phi_tol 0.03308657048910073 | Phi_far 0.011099 | contexts 17 (absolute 0)
+parity W->E | w14 | hc 1.0357872751689443 | interval [0.986230, 1.0853449888283448] | Phi_tol 0.04955771365940056 | Phi_far 0.010938 | contexts 17 (absolute 0)
+parity W->E | w15 | hc 0.9482986736510595 | interval [0.918016, 0.9785817952861888] | Phi_tol 0.030283121635129435 | Phi_far 0.012996 | contexts 17 (absolute 0)
+parity W->E | w16 | hc 1.050597968971216 | interval [1.002081, 1.0991154273188013] | Phi_tol 0.048517458347585286 | Phi_far 0.013042 | contexts 17 (absolute 0)
+parity W->E | w17 | hc 1.0447168783648701 | interval [0.995096, 1.0943376940901803] | Phi_tol 0.04962081572531027 | Phi_far 0.01222 | contexts 17 (absolute 0)
+parity W->E | w18 | hc 0.9464597446881847 | interval [0.913310, 0.979609417243195] | Phi_tol 0.03314967255501013 | Phi_far 0.011417 | contexts 17 (absolute 0)
+parity W->E | w19 | hc 0.9624999999999999 | interval [0.914413, 1.0105865704891006] | Phi_tol 0.04808657048910078 | Phi_far 0.012415 | contexts 17 (absolute 0)
+parity W->E | w2 | hc 0.9438852441401601 | interval [0.898602, 0.9891683657752897] | Phi_tol 0.045283121635129556 | Phi_far 0.014869 | contexts 17 (absolute 13)
+parity W->E | w20 | hc 0.946459744688185 | interval [0.911230, 0.9816899278668257] | Phi_tol 0.0352301831786408 | Phi_far 0.013015 | contexts 17 (absolute 0)
+parity W->E | w21 | hc 1.0364597446881847 | interval [0.998845, 1.0740748996738918] | Phi_tol 0.037615154985707056 | Phi_far 0.012783 | contexts 17 (absolute 0)
+parity W->E | w22 | hc 0.9645805106236304 | interval [0.928919, 1.0002415816607557] | Phi_tol 0.035661071037125326 | Phi_far 0.014657 | contexts 17 (absolute 0)
+parity W->E | w23 | hc 0.9377641560817563 | interval [0.909320, 0.9662083487540114] | Phi_tol 0.028444192672255054 | Phi_far 0.015206 | contexts 17 (absolute 0)
+parity W->E | w24 | hc 0.9465105416691504 | interval [0.899147, 0.9938738456580453] | Phi_tol 0.04736330398889496 | Phi_far 0.013765 | contexts 17 (absolute 0)
+parity W->E | w25 | hc 0.9552831216351296 | interval [0.916185, 0.9943817248760807] | Phi_tol 0.03909860324095109 | Phi_far 0.014385 | contexts 17 (absolute 0)
+parity W->E | w26 | hc 1.0379185827735407 | interval [1.001827, 1.0740105416691506] | Phi_tol 0.03609195889560991 | Phi_far 0.015332 | contexts 17 (absolute 0)
+parity W->E | w27 | hc 0.9377641560817567 | interval [0.909320, 0.9662083487540118] | Phi_tol 0.028444192672255123 | Phi_far 0.013183 | contexts 17 (absolute 0)
+parity W->E | w28 | hc 1.0525 | interval [1.003678, 1.1013221420742505] | Phi_tol 0.04882214207425031 | Phi_far 0.012564 | contexts 17 (absolute 0)
+parity W->E | w29 | hc 1.0447168783648701 | interval [1.004527, 1.0849065338986021] | Phi_tol 0.040189655533731966 | Phi_far 0.010974 | contexts 17 (absolute 0)
+parity W->E | w3 | hc 0.9547676753458358 | interval [0.905933, 1.0036021225050304] | Phi_tol 0.04883444715919464 | Phi_far 0.01448 | contexts 17 (absolute 13)
+parity W->E | w30 | hc 1.0368275304807597 | interval [1.000736, 1.0729194893763694] | Phi_tol 0.03609195889560973 | Phi_far 0.011226 | contexts 17 (absolute 0)
+parity W->E | w31 | hc 1.0629714155033936 | interval [1.034527, 1.0914156081756485] | Phi_tol 0.02844419267225497 | Phi_far 0.013458 | contexts 17 (absolute 0)
+parity W->E | w32 | hc 0.9464597446881847 | interval [0.899781, 0.9931382740728955] | Phi_tol 0.04667852938471067 | Phi_far 0.01353 | contexts 17 (absolute 0)
+parity W->E | w33 | hc 1.0461757164502261 | interval [0.995084, 1.097267675345836] | Phi_tol 0.05109195889560976 | Phi_far 0.013076 | contexts 17 (absolute 0)
+parity W->E | w34 | hc 1.0524492030190342 | interval [1.026284, 1.0786145388615889] | Phi_tol 0.026165335842554677 | Phi_far 0.014652 | contexts 17 (absolute 0)
+parity W->E | w35 | hc 0.9438852441401605 | interval [0.898602, 0.9891683657752899] | Phi_tol 0.04528312163512936 | Phi_far 0.013214 | contexts 17 (absolute 0)
+parity W->E | w36 | hc 0.953676623053055 | interval [0.903383, 1.003969908297605] | Phi_tol 0.05029328524455007 | Phi_far 0.013936 | contexts 17 (absolute 0)
+parity W->E | w37 | hc 0.9563741739279104 | interval [0.919567, 0.9931816152542172] | Phi_tol 0.0368074413263069 | Phi_far 0.014242 | contexts 17 (absolute 0)
+parity W->E | w38 | hc 1.0364597446881845 | interval [1.002930, 1.069989508120714] | Phi_tol 0.03352976343252943 | Phi_far 0.014471 | contexts 17 (absolute 0)
+parity W->E | w39 | hc 0.937396370289181 | interval [0.905718, 0.9690748996738914] | Phi_tol 0.031678529384710385 | Phi_far 0.013969 | contexts 17 (absolute 0)
+parity W->E | w4 | hc 0.9574652262206911 | interval [0.920658, 0.994272667546998] | Phi_tol 0.036807441326306825 | Phi_far 0.014325 | contexts 17 (absolute 13)
+parity W->E | w40 | hc 0.9635402553118154 | interval [0.915391, 1.0116899278668263] | Phi_tol 0.0481496725550109 | Phi_far 0.012886 | contexts 17 (absolute 0)
+parity W->E | w41 | hc 0.9475000000000001 | interval [0.914413, 0.9805865704891004] | Phi_tol 0.03308657048910032 | Phi_far 0.012956 | contexts 17 (absolute 0)
+parity W->E | w5 | hc 1.0375507969809656 | interval [1.004021, 1.0710805604134952] | Phi_tol 0.033529763432529405 | Phi_far 0.014873 | contexts 17 (absolute 13)
+parity W->E | w6 | hc 0.9373963702891815 | interval [0.905718, 0.9690748996738923] | Phi_tol 0.031678529384710746 | Phi_far 0.01423 | contexts 17 (absolute 0)
+parity W->E | w7 | hc 0.9639080411043904 | interval [0.914287, 1.0135288568297005] | Phi_tol 0.04962081572531009 | Phi_far 0.013606 | contexts 17 (absolute 0)
+parity W->E | w8 | hc 0.9482986736510594 | interval [0.918016, 0.9785817952861887] | Phi_tol 0.03028312163512938 | Phi_far 0.014113 | contexts 17 (absolute 0)
+parity W->E | w9 | hc 0.9435174583475853 | interval [0.895000, 0.9920349166951706] | Phi_tol 0.04851745834758535 | Phi_far 0.012322 | contexts 17 (absolute 0)
+turn S->E | w0 | hc 0.9407039092805805 | interval [0.911230, 0.970178257051617] | Phi_tol 0.029474347771036524 | Phi_far 0.010153 | contexts 8 (absolute 0)
+turn S->E | w1 | hc 0.9635402553118153 | interval [0.925925, 1.0011554102975226] | Phi_tol 0.03761515498570739 | Phi_far 0.009903 | contexts 8 (absolute 0)
+turn S->E | w10 | hc 1.0539080411043897 | interval [1.023993, 1.0838233769469445] | Phi_tol 0.0299153358425548 | Phi_far 0.011054 | contexts 8 (absolute 0)
+turn S->E | w11 | hc 0.9435174583475856 | interval [0.895000, 0.9920349166951706] | Phi_tol 0.04851745834758498 | Phi_far 0.010549 | contexts 8 (absolute 0)
+turn S->E | w12 | hc 1.0449007712611578 | interval [0.993993, 1.0958088372604797] | Phi_tol 0.05090806599932205 | Phi_far 0.010249 | contexts 8 (absolute 0)
+turn S->E | w13 | hc 1.0539080411043904 | interval [1.023993, 1.083823376946945] | Phi_tol 0.029915335842554673 | Phi_far 0.010332 | contexts 8 (absolute 0)
+turn S->E | w14 | hc 0.9707184738619771 | interval [0.949402, 0.9920349166951701] | Phi_tol 0.02131644283319301 | Phi_far 0.011388 | contexts 8 (absolute 0)
+turn S->E | w2 | hc 1.0379308878584848 | interval [1.002942, 1.0729194893763698] | Phi_tol 0.03498860151788499 | Phi_far 0.009643 | contexts 8 (absolute 0)
+turn S->E | w3 | hc 0.9373963702891815 | interval [0.905718, 0.9690748996738925] | Phi_tol 0.03167852938471093 | Phi_far 0.011222 | contexts 8 (absolute 0)
+turn S->E | w4 | hc 0.9635402553118151 | interval [0.915391, 1.0116899278668254] | Phi_tol 0.04814967255501036 | Phi_far 0.009889 | contexts 8 (absolute 0)
+turn S->E | w5 | hc 0.9474999999999998 | interval [0.914413, 0.9805865704891007] | Phi_tol 0.03308657048910089 | Phi_far 0.009456 | contexts 8 (absolute 0)
+turn S->E | w6 | hc 1.0357872751689445 | interval [0.986230, 1.085344988828345] | Phi_tol 0.049557713659400676 | Phi_far 0.009309 | contexts 8 (absolute 0)
+turn S->E | w7 | hc 1.05537918427469 | interval [1.025096, 1.0856623059098196] | Phi_tol 0.03028312163512965 | Phi_far 0.009806 | contexts 8 (absolute 0)
+turn S->E | w8 | hc 0.9435174583475852 | interval [0.895000, 0.9920349166951706] | Phi_tol 0.04851745834758546 | Phi_far 0.010627 | contexts 8 (absolute 0)
+turn S->E | w9 | hc 1.0450846641574454 | interval [0.993993, 1.0961766230530552] | Phi_tol 0.05109195889561 | Phi_far 0.010795 | contexts 8 (absolute 0)
+turn W->N | w0 | hc 1.0396688470450899 | interval [0.993993, 1.0853449888283446] | Phi_tol 0.045676141783254826 | Phi_far 0.011003 | contexts 14 (absolute 7)
+turn W->N | w1 | hc 1.0544597197932524 | interval [1.025096, 1.0838233769469447] | Phi_tol 0.029363657153692335 | Phi_far 0.01119 | contexts 14 (absolute 7)
+turn W->N | w10 | hc 0.9618400590396214 | interval [0.923122, 1.0005585714030534] | Phi_tol 0.03871851236343207 | Phi_far 0.010589 | contexts 14 (absolute 0)
+turn W->N | w11 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.034988601517884986 | Phi_far 0.010006 | contexts 14 (absolute 0)
+turn W->N | w12 | hc 0.9346559187051725 | interval [0.900834, 0.9684780607794229] | Phi_tol 0.033822142074250425 | Phi_far 0.011597 | contexts 14 (absolute 0)
+turn W->N | w13 | hc 0.9577404515840092 | interval [0.917183, 0.998297892910316] | Phi_tol 0.040557441326306815 | Phi_far 0.010455 | contexts 14 (absolute 0)
+turn W->N | w14 | hc 1.036459744688185 | interval [1.012373, 1.0605460428441917] | Phi_tol 0.024086298156006897 | Phi_far 0.009875 | contexts 14 (absolute 0)
+turn W->N | w15 | hc 1.0273963702891815 | interval [0.994247, 1.060546042844192] | Phi_tol 0.03314967255501031 | Phi_far 0.012778 | contexts 14 (absolute 0)
+turn W->N | w16 | hc 1.0616526141964264 | interval [1.034304, 1.0890014024098404] | Phi_tol 0.027348788213414008 | Phi_far 0.011655 | contexts 14 (absolute 0)
+turn W->N | w17 | hc 1.0172652476570485 | interval [0.986610, 1.0479206194531163] | Phi_tol 0.030655371796067858 | Phi_far 0.010807 | contexts 14 (absolute 0)
+turn W->N | w2 | hc 0.9435174583475852 | interval [0.895000, 0.9920349166951703] | Phi_tol 0.04851745834758517 | Phi_far 0.011836 | contexts 14 (absolute 7)
+turn W->N | w3 | hc 1.0450846641574452 | interval [0.993993, 1.0961766230530552] | Phi_tol 0.05109195889561 | Phi_far 0.013539 | contexts 14 (absolute 7)
+turn W->N | w4 | hc 1.0539080411043904 | interval [1.023993, 1.083823376946945] | Phi_tol 0.02991533584255476 | Phi_far 0.011128 | contexts 14 (absolute 7)
+turn W->N | w5 | hc 0.943719293104176 | interval [0.896001, 0.991438077800702] | Phi_tol 0.047718784696526 | Phi_far 0.01064 | contexts 14 (absolute 0)
+turn W->N | w6 | hc 1.0355166820926764 | interval [0.993488, 1.0775452665892828] | Phi_tol 0.04202858449660628 | Phi_far 0.010704 | contexts 14 (absolute 0)
+turn W->N | w7 | hc 0.9635402553118152 | interval [0.938351, 0.9887299108455471] | Phi_tol 0.025189655533731915 | Phi_far 0.010214 | contexts 14 (absolute 0)
+turn W->N | w8 | hc 1.0273963702891815 | interval [0.994247, 1.0605460428441917] | Phi_tol 0.033149672555010355 | Phi_far 0.009277 | contexts 14 (absolute 0)
+turn W->N | w9 | hc 0.9373963702891815 | interval [0.909895, 0.964897500365928] | Phi_tol 0.027501130076746483 | Phi_far 0.010252 | contexts 14 (absolute 0)
+turn W->S | w0 | hc 1.0396688470450899 | interval [0.993993, 1.0853449888283446] | Phi_tol 0.045676141783254826 | Phi_far 0.01005 | contexts 6 (absolute 0)
+turn W->S | w1 | hc 1.0544597197932524 | interval [1.025096, 1.0838233769469447] | Phi_tol 0.029363657153692335 | Phi_far 0.010591 | contexts 6 (absolute 0)
+turn W->S | w10 | hc 0.9635402553118151 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.03871851236343219 | Phi_far 0.010057 | contexts 6 (absolute 0)
+turn W->S | w11 | hc 1.0189654439292422 | interval [1.002942, 1.034988601517885] | Phi_tol 0.01602315758864293 | Phi_far 0.009257 | contexts 6 (absolute 0)
+turn W->S | w2 | hc 0.9435174583475852 | interval [0.895000, 0.9920349166951703] | Phi_tol 0.0485174583475852 | Phi_far 0.010842 | contexts 6 (absolute 0)
+turn W->S | w3 | hc 1.0447168783648704 | interval [0.995096, 1.0943376940901806] | Phi_tol 0.04962081572531026 | Phi_far 0.01131 | contexts 6 (absolute 0)
+turn W->S | w4 | hc 1.0535402553118154 | interval [1.020391, 1.0866899278668258] | Phi_tol 0.033149672555010355 | Phi_far 0.009692 | contexts 6 (absolute 0)
+turn W->S | w5 | hc 1.0354194893763697 | interval [0.987333, 1.0835060598654707] | Phi_tol 0.04808657048910093 | Phi_far 0.009525 | contexts 6 (absolute 0)
+turn W->S | w6 | hc 0.9464597446881847 | interval [0.911230, 0.9816899278668257] | Phi_tol 0.03523018317864093 | Phi_far 0.00959 | contexts 6 (absolute 0)
+turn W->S | w7 | hc 0.9635402553118151 | interval [0.925925, 1.0011554102975224] | Phi_tol 0.037615154985707416 | Phi_far 0.01102 | contexts 6 (absolute 0)
+turn W->S | w8 | hc 1.0379308878584843 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.03498860151788516 | Phi_far 0.009847 | contexts 6 (absolute 0)
+turn W->S | w9 | hc 0.9364769058077442 | interval [0.902776, 0.9701782570516168] | Phi_tol 0.03370135124387253 | Phi_far 0.009722 | contexts 6 (absolute 0)
+wire E->W | w0 | hc 1.0396688470450899 | interval [0.993993, 1.0853449888283446] | Phi_tol 0.045676141783254735 | Phi_far 0.011079 | contexts 20 (absolute 6)
+wire E->W | w1 | hc 1.0544597197932526 | interval [1.025096, 1.0838233769469447] | Phi_tol 0.029363657153692213 | Phi_far 0.010861 | contexts 20 (absolute 6)
+wire E->W | w10 | hc 1.0539080411043902 | interval [1.023993, 1.083823376946945] | Phi_tol 0.02991533584255464 | Phi_far 0.011978 | contexts 20 (absolute 0)
+wire E->W | w11 | hc 0.9435174583475853 | interval [0.895000, 0.9920349166951705] | Phi_tol 0.04851745834758528 | Phi_far 0.010634 | contexts 20 (absolute 0)
+wire E->W | w12 | hc 1.0449007712611578 | interval [0.993993, 1.0958088372604802] | Phi_tol 0.050908065999322294 | Phi_far 0.010733 | contexts 20 (absolute 0)
+wire E->W | w13 | hc 1.05390804110439 | interval [1.023993, 1.0838233769469445] | Phi_tol 0.029915335842554614 | Phi_far 0.010798 | contexts 20 (absolute 0)
+wire E->W | w14 | hc 0.9707184738619772 | interval [0.949402, 0.9920349166951701] | Phi_tol 0.021316442833192888 | Phi_far 0.010819 | contexts 20 (absolute 0)
+wire E->W | w2 | hc 0.9435174583475856 | interval [0.895000, 0.9920349166951706] | Phi_tol 0.048517458347584974 | Phi_far 0.01123 | contexts 20 (absolute 6)
+wire E->W | w3 | hc 1.0450846641574452 | interval [0.993993, 1.0961766230530547] | Phi_tol 0.05109195889560952 | Phi_far 0.012488 | contexts 20 (absolute 6)
+wire E->W | w4 | hc 1.05390804110439 | interval [1.023993, 1.0838233769469445] | Phi_tol 0.02991533584255461 | Phi_far 0.011152 | contexts 20 (absolute 6)
+wire E->W | w5 | hc 0.9435174583475849 | interval [0.895000, 0.9920349166951696] | Phi_tol 0.04851745834758473 | Phi_far 0.011188 | contexts 20 (absolute 0)
+wire E->W | w6 | hc 1.0450846641574452 | interval [0.993993, 1.0961766230530552] | Phi_tol 0.05109195889560988 | Phi_far 0.011202 | contexts 20 (absolute 0)
+wire E->W | w7 | hc 1.0539080411043902 | interval [1.023993, 1.0838233769469445] | Phi_tol 0.029915335842554517 | Phi_far 0.010983 | contexts 20 (absolute 0)
+wire E->W | w8 | hc 0.9435174583475852 | interval [0.895000, 0.9920349166951701] | Phi_tol 0.04851745834758497 | Phi_far 0.011091 | contexts 20 (absolute 0)
+wire E->W | w9 | hc 1.0450846641574452 | interval [0.993993, 1.0961766230530547] | Phi_tol 0.05109195889560952 | Phi_far 0.011498 | contexts 20 (absolute 0)
+wire N->S | w0 | hc 0.9404884653513383 | interval [0.910799, 0.9701782570516169] | Phi_tol 0.029689791700278616 | Phi_far 0.008821 | contexts 26 (absolute 8)
+wire N->S | w1 | hc 0.9635402553118152 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.0387185123634321 | Phi_far 0.009282 | contexts 26 (absolute 8)
+wire N->S | w10 | hc 0.9635402553118151 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.038718512363432135 | Phi_far 0.010194 | contexts 26 (absolute 0)
+wire N->S | w11 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763696] | Phi_tol 0.034988601517885055 | Phi_far 0.00774 | contexts 26 (absolute 0)
+wire N->S | w12 | hc 0.9364769058077442 | interval [0.902776, 0.9701782570516169] | Phi_tol 0.0337013512438727 | Phi_far 0.009151 | contexts 26 (absolute 0)
+wire N->S | w13 | hc 0.9635402553118152 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.03871851236343201 | Phi_far 0.008901 | contexts 26 (absolute 0)
+wire N->S | w14 | hc 1.0189654439292424 | interval [1.002942, 1.034988601517885] | Phi_tol 0.01602315758864261 | Phi_far 0.008118 | contexts 26 (absolute 0)
+wire N->S | w2 | hc 1.0379308878584843 | interval [1.002942, 1.0729194893763692] | Phi_tol 0.03498860151788481 | Phi_far 0.007664 | contexts 26 (absolute 8)
+wire N->S | w3 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516169] | Phi_tol 0.033822142074250425 | Phi_far 0.00996 | contexts 26 (absolute 8)
+wire N->S | w4 | hc 0.9635402553118154 | interval [0.924822, 1.0022587676752475] | Phi_tol 0.03871851236343211 | Phi_far 0.009528 | contexts 26 (absolute 8)
+wire N->S | w5 | hc 1.0379308878584848 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.034988601517884625 | Phi_far 0.008015 | contexts 26 (absolute 0)
+wire N->S | w6 | hc 0.9363561149773664 | interval [0.902534, 0.970178257051617] | Phi_tol 0.03382214207425068 | Phi_far 0.009093 | contexts 26 (absolute 0)
+wire N->S | w7 | hc 0.9635402553118153 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.038718512363432045 | Phi_far 0.009221 | contexts 26 (absolute 0)
+wire N->S | w8 | hc 1.0379308878584848 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.0349886015178848 | Phi_far 0.008153 | contexts 26 (absolute 0)
+wire N->S | w9 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516168] | Phi_tol 0.03382214207425042 | Phi_far 0.00952 | contexts 26 (absolute 0)
+wire S->N | w0 | hc 0.9407039092805807 | interval [0.911230, 0.970178257051617] | Phi_tol 0.02947434777103626 | Phi_far 0.009376 | contexts 68 (absolute 19)
+wire S->N | w1 | hc 0.9635402553118151 | interval [0.925925, 1.001155410297522] | Phi_tol 0.037615154985706785 | Phi_far 0.009846 | contexts 68 (absolute 19)
+wire S->N | w10 | hc 0.9635402553118152 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.0387185123634321 | Phi_far 0.010851 | contexts 68 (absolute 0)
+wire S->N | w11 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.03498860151788483 | Phi_far 0.008199 | contexts 68 (absolute 0)
+wire S->N | w12 | hc 0.9364769058077442 | interval [0.902776, 0.970178257051617] | Phi_tol 0.0337013512438727 | Phi_far 0.010335 | contexts 68 (absolute 0)
+wire S->N | w13 | hc 0.9635402553118153 | interval [0.924822, 1.0022587676752475] | Phi_tol 0.038718512363432024 | Phi_far 0.010466 | contexts 68 (absolute 0)
+wire S->N | w14 | hc 1.0189654439292426 | interval [1.002942, 1.0349886015178849] | Phi_tol 0.01602315758864232 | Phi_far 0.010135 | contexts 68 (absolute 0)
+wire S->N | w2 | hc 1.0379308878584848 | interval [1.002942, 1.0729194893763698] | Phi_tol 0.03498860151788495 | Phi_far 0.008279 | contexts 68 (absolute 19)
+wire S->N | w3 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516171] | Phi_tol 0.033822142074250786 | Phi_far 0.010615 | contexts 68 (absolute 19)
+wire S->N | w4 | hc 0.9635402553118153 | interval [0.924822, 1.0022587676752472] | Phi_tol 0.03871851236343202 | Phi_far 0.010403 | contexts 68 (absolute 19)
+wire S->N | w5 | hc 1.0379308878584848 | interval [1.002942, 1.0729194893763694] | Phi_tol 0.03498860151788463 | Phi_far 0.008382 | contexts 68 (absolute 0)
+wire S->N | w6 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516168] | Phi_tol 0.033822142074250425 | Phi_far 0.009732 | contexts 68 (absolute 0)
+wire S->N | w7 | hc 0.9635402553118153 | interval [0.924822, 1.0022587676752475] | Phi_tol 0.03871851236343214 | Phi_far 0.009803 | contexts 68 (absolute 0)
+wire S->N | w8 | hc 1.0379308878584845 | interval [1.002942, 1.0729194893763692] | Phi_tol 0.034988601517884646 | Phi_far 0.008292 | contexts 68 (absolute 0)
+wire S->N | w9 | hc 0.9363561149773664 | interval [0.902534, 0.9701782570516169] | Phi_tol 0.03382214207425043 | Phi_far 0.01012 | contexts 68 (absolute 0)
+wire W->E | w0 | hc 1.0396688470450899 | interval [0.993993, 1.0853449888283446] | Phi_tol 0.045676141783254826 | Phi_far 0.010663 | contexts 70 (absolute 39)
+wire W->E | w1 | hc 1.0544597197932524 | interval [1.025096, 1.0838233769469445] | Phi_tol 0.029363657153692223 | Phi_far 0.01101 | contexts 70 (absolute 39)
+wire W->E | w10 | hc 1.0539080411043904 | interval [1.023993, 1.0838233769469445] | Phi_tol 0.029915335842554274 | Phi_far 0.011202 | contexts 70 (absolute 0)
+wire W->E | w11 | hc 0.9435174583475856 | interval [0.895000, 0.9920349166951706] | Phi_tol 0.04851745834758498 | Phi_far 0.010707 | contexts 70 (absolute 0)
+wire W->E | w12 | hc 1.0449007712611578 | interval [0.993993, 1.0958088372604797] | Phi_tol 0.05090806599932205 | Phi_far 0.010447 | contexts 70 (absolute 0)
+wire W->E | w13 | hc 1.0539080411043902 | interval [1.023993, 1.0838233769469447] | Phi_tol 0.029915335842554572 | Phi_far 0.010532 | contexts 70 (absolute 0)
+wire W->E | w14 | hc 0.9707184738619773 | interval [0.949402, 0.9920349166951701] | Phi_tol 0.021316442833192773 | Phi_far 0.011592 | contexts 70 (absolute 0)
+wire W->E | w2 | hc 0.9435174583475852 | interval [0.895000, 0.9920349166951701] | Phi_tol 0.048517458347584974 | Phi_far 0.011499 | contexts 70 (absolute 39)
+wire W->E | w3 | hc 1.0450846641574452 | interval [0.993993, 1.0961766230530552] | Phi_tol 0.05109195889560982 | Phi_far 0.012295 | contexts 70 (absolute 39)
+wire W->E | w4 | hc 1.05390804110439 | interval [1.023993, 1.0838233769469445] | Phi_tol 0.029915335842554496 | Phi_far 0.011127 | contexts 70 (absolute 39)
+wire W->E | w5 | hc 0.9435174583475849 | interval [0.895000, 0.9920349166951696] | Phi_tol 0.04851745834758474 | Phi_far 0.01143 | contexts 70 (absolute 0)
+wire W->E | w6 | hc 1.0450846641574452 | interval [0.993993, 1.0961766230530547] | Phi_tol 0.05109195889560952 | Phi_far 0.010792 | contexts 70 (absolute 0)
+wire W->E | w7 | hc 1.0539080411043902 | interval [1.023993, 1.0838233769469445] | Phi_tol 0.029915335842554514 | Phi_far 0.010327 | contexts 70 (absolute 0)
+wire W->E | w8 | hc 0.9435174583475856 | interval [0.895000, 0.9920349166951706] | Phi_tol 0.04851745834758497 | Phi_far 0.011007 | contexts 70 (absolute 0)
+wire W->E | w9 | hc 1.0450846641574452 | interval [0.993993, 1.0961766230530547] | Phi_tol 0.05109195889560952 | Phi_far 0.010773 | contexts 70 (absolute 0)

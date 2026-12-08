@@ -1,0 +1,152 @@
+layout2.py: CVP (NAND circuits) -> grid of real-interface tiles; checker; 2026-12-08 22:28
+
+== potential of the default catalogue (real tiles, CROSS placeholder W->E 18 / S->N 18) ==
+  e = aS - aW = 6, delta = retimer S->N + copy = 42, K = 92; H = 23, V = 21, D = 8 (growth per gate 3H + 6V = 195 hops)
+
+== hand-written circuits, every input assignment ==
+  XOR        : n 2, m 4, ok 4/4; grid 13 x 44, 131 cells (4 CROSS, 7 NAND tiles, 3 retimers), margin 24 rows; min slot lateness S - W: NAND 6, retimer 33 hops; max P 700
+  half adder : n 2, m 5, ok 4/4; grid 16 x 57, 236 cells (9 CROSS, 9 NAND tiles, 4 retimers), margin 31 rows; min slot lateness S - W: NAND 6, retimer 33 hops; max P 898
+  majority   : n 3, m 6, ok 8/8; grid 19 x 70, 257 cells (4 CROSS, 9 NAND tiles, 3 retimers), margin 38 rows; min slot lateness S - W: NAND 6, retimer 33 hops; max P 1090
+
+== 2000 random circuits (n 2..6, m 5..50, random catalogue per seed, random inputs) ==
+  pass 2000/2000 (failing seeds []); NAND tiles checked 55640, retimers 51239; CROSS cells 663138
+  min slot lateness S - W over all NANDs 0 hops, over all retimers 12 hops (>= 0 needed); max P 20071
+  by NAND kind: S retimed 24 hops; W source + S retimed is included there; both operands sources 0 hops (= e = aS - aW of the seed's catalogue, 0 when aS = aW)
+  largest grid 151 x 1320 (n 4, m 50): 37145 non-empty cells, 35181 WIRE_SN; max P there 20071  (1300 s)
+
+== growth (default catalogue): chain gate j = NAND(x_j, g_{j-1}) and deep chain gate j = NAND(g_{j-1}, g_{j-2}) ==
+  input chain m   5: grid   16 x    57 =      912 cells,    176 non-empty (131 WIRE_SN, 0 CROSS), margin    31, max P    895, ok True
+  input chain m  10: grid   31 x   122 =     3782 cells,    681 non-empty (586 WIRE_SN, 0 CROSS), margin    66, max P   1870, ok True
+  input chain m  20: grid   61 x   252 =    15372 cells,   2666 non-empty (2471 WIRE_SN, 0 CROSS), margin   136, max P   3820, ok True
+  input chain m  40: grid  121 x   512 =    61952 cells,  10536 non-empty (10141 WIRE_SN, 0 CROSS), margin   276, max P   7720, ok True
+  input chain m  80: grid  241 x  1032 =   248712 cells,  41876 non-empty (41081 WIRE_SN, 0 CROSS), margin   556, max P  15520, ok True
+  deep chain  m   5: grid   16 x    57 =      912 cells,    206 non-empty (152 WIRE_SN, 6 CROSS), margin    31, max P    895, ok True
+  deep chain  m  10: grid   31 x   122 =     3782 cells,    761 non-empty (642 WIRE_SN, 16 CROSS), margin    66, max P   1870, ok True
+  deep chain  m  20: grid   61 x   252 =    15372 cells,   2846 non-empty (2597 WIRE_SN, 36 CROSS), margin   136, max P   3820, ok True
+  deep chain  m  40: grid  121 x   512 =    61952 cells,  10916 non-empty (10407 WIRE_SN, 76 CROSS), margin   276, max P   7720, ok True
+  deep chain  m  80: grid  241 x  1032 =   248712 cells,  42656 non-empty (41627 WIRE_SN, 156 CROSS), margin   556, max P  15520, ok True
+
+---- run: mutations re-run after the S-input filter fix (200 each)
+
+== mutations (200 random circuits each, random catalogue; each must be detected) ==
+  constant of one retimer = 1 tile                    : detected 200 of 200 applicable
+  one output copy tile -> plain wire                  : detected 162 of 162 applicable
+  checked with CROSS S->N parity flipped              : detected 200 of 200 applicable
+  one constant source spacer flipped                  : detected 200 of 200 applicable
+  one S input source spacer flipped                   : detected 200 of 200 applicable
+  INFO: one constant one tile shorter                 : detected 0 of 200 applicable
+  inputs as direct sources at the NAND ports (A4)     : detected 200 of 200 applicable
+  a tile under a constant tile (A1)                   : detected 200 of 200 applicable
+  constant sized for the retimer only (NAND S early)  : detected 55 of 55 applicable
+
+---- run: python layout2.py inst
+
+== real tiles: interface read back by hop tracing ==
+  WIRE_WE : {('W', 'E'): (15, 0)}; equals REAL: True
+  WIRE_SN : {('S', 'N'): (15, 1)}; equals REAL: True
+  TURN_WN : {('W', 'N'): (18, 0)}; equals REAL: True
+  TURN_SE : {('S', 'E'): (15, 0)}; equals REAL: True
+  FANOUT  : {('W', 'E'): (15, 0), ('W', 'N'): (18, 0)}; equals REAL: True
+  COPY_SN : {('S', 'N'): (18, 0)}; equals REAL: True
+  NAND: {'aW': 7, 'aS': 13, 'gO': 10, 'piW': 0, 'piS': 0, 'piO': 1}, ins ['W', 'S'], outs ['N']; equals the abstract interface: True
+  CONST   : {('S', 'N'): (15, 1)}; equals REAL: True
+
+== crossing-free circuits of the scheme (m <= 3, n <= 3, every input used, only the last gate an output) ==
+  m 1: 2 crossing-free circuits; e.g. n 1 [(0, 0)] (6 cells, 0 retimers); n 2 [(0, 1)] (6 cells, 0 retimers)
+  m 2: 10 crossing-free circuits; e.g. n 1 [(0, 0), (0, 1)] (29 cells, 1 retimers); n 1 [(0, 0), (1, 1)] (33 cells, 1 retimers); n 2 [(0, 0), (1, 2)] (29 cells, 1 retimers); n 2 [(0, 1), (0, 2)] (29 cells, 1 retimers)
+  m 3: 50 crossing-free circuits; e.g. n 1 [(0, 0), (0, 1), (0, 2)] (65 cells, 2 retimers); n 1 [(0, 0), (0, 1), (2, 2)] (69 cells, 2 retimers); n 1 [(0, 0), (1, 1), (0, 2)] (69 cells, 2 retimers); n 1 [(0, 0), (1, 1), (2, 2)] (73 cells, 2 retimers)
+  (0 s)
+
+== snapping with the real tiles; abstract (P, spacer, value) against the island network ==
+  one NAND, two input operands: 111 islands, 6 cells {'WIRE_WE': 2, 'WIRE_SN': 1, 'TURN_WN': 0, 'TURN_SE': 1, 'FANOUT': 0, 'COPY_SN': 1, 'NAND': 1, 'CONST': 0}, cycles 33; ports compared 28: P mismatches 0, spacer mismatches 0, ideal value mismatches 0; read-out (ideal, polarity applied) = CVP for all 4 inputs: True  (0 s)
+    cells: (2, 1):WIRE_SN, (1, 2):WIRE_WE, (2, 2):NAND, (2, 3):COPY_SN, (2, 4):TURN_SE, (3, 4):WIRE_WE
+  chain of two: g1 = NAND(x0, g0), g0 = NAND(x0, x1): 499 islands, 29 cells {'WIRE_WE': 4, 'WIRE_SN': 14, 'TURN_WN': 1, 'TURN_SE': 3, 'FANOUT': 0, 'COPY_SN': 3, 'NAND': 3, 'CONST': 1}, cycles 107; ports compared 128: P mismatches 0, spacer mismatches 0, ideal value mismatches 0; read-out (ideal, polarity applied) = CVP for all 4 inputs: True  (7 s)
+    cells: (5, -7):CONST, (5, -6):WIRE_SN, (5, -5):WIRE_SN, (5, -4):WIRE_SN, (5, -3):WIRE_SN, (5, -2):WIRE_SN, (5, -1):WIRE_SN, (5, 0):WIRE_SN, (2, 1):WIRE_SN, (5, 1):WIRE_SN, (1, 2):WIRE_WE, (2, 2):NAND, (5, 2):WIRE_SN, (2, 3):COPY_SN, (5, 3):WIRE_SN, (2, 4):TURN_SE, (3, 4):WIRE_WE, (4, 4):TURN_WN, (5, 4):WIRE_SN, (4, 5):WIRE_SN, (5, 5):WIRE_SN, (4, 6):TURN_SE, (5, 6):NAND, (5, 7):COPY_SN, (4, 8):WIRE_WE, (5, 8):NAND, (5, 9):COPY_SN, (5, 10):TURN_SE, (6, 10):WIRE_WE
+  chain of three: g2 = NAND(x0, g1), g1 = NAND(x0, g0), g0 = NAND(x0, x1): 1082 islands, 65 cells {'WIRE_WE': 6, 'WIRE_SN': 40, 'TURN_WN': 2, 'TURN_SE': 5, 'FANOUT': 0, 'COPY_SN': 5, 'NAND': 5, 'CONST': 2}, cycles 172; ports compared 280: P mismatches 0, spacer mismatches 0, ideal value mismatches 0; read-out (ideal, polarity applied) = CVP for all 4 inputs: True  (32 s)
+    cells: (8, -14):CONST, (8, -13):WIRE_SN, (8, -12):WIRE_SN, (8, -11):WIRE_SN, (8, -10):WIRE_SN, (8, -9):WIRE_SN, (8, -8):WIRE_SN, (5, -7):CONST, (8, -7):WIRE_SN, (5, -6):WIRE_SN, (8, -6):WIRE_SN, (5, -5):WIRE_SN, (8, -5):WIRE_SN, (5, -4):WIRE_SN, (8, -4):WIRE_SN, (5, -3):WIRE_SN, (8, -3):WIRE_SN, (5, -2):WIRE_SN, (8, -2):WIRE_SN, (5, -1):WIRE_SN, (8, -1):WIRE_SN, (5, 0):WIRE_SN, (8, 0):WIRE_SN, (2, 1):WIRE_SN, (5, 1):WIRE_SN, (8, 1):WIRE_SN, (1, 2):WIRE_WE, (2, 2):NAND, (5, 2):WIRE_SN, (8, 2):WIRE_SN, (2, 3):COPY_SN, (5, 3):WIRE_SN, (8, 3):WIRE_SN, (2, 4):TURN_SE, (3, 4):WIRE_WE, (4, 4):TURN_WN, (5, 4):WIRE_SN, (8, 4):WIRE_SN, (4, 5):WIRE_SN, (5, 5):WIRE_SN, (8, 5):WIRE_SN, (4, 6):TURN_SE, (5, 6):NAND, (8, 6):WIRE_SN, (5, 7):COPY_SN, (8, 7):WIRE_SN, (4, 8):WIRE_WE, (5, 8):NAND, (8, 8):WIRE_SN, (5, 9):COPY_SN, (8, 9):WIRE_SN, (5, 10):TURN_SE, (6, 10):WIRE_WE, (7, 10):TURN_WN, (8, 10):WIRE_SN, (7, 11):WIRE_SN, (8, 11):WIRE_SN, (7, 12):TURN_SE, (8, 12):NAND, (8, 13):COPY_SN, (7, 14):WIRE_WE, (8, 14):NAND, (8, 15):COPY_SN, (8, 16):TURN_SE, (9, 16):WIRE_WE
+
+---- run: python layout2.py install
+== every crossing-free circuit of the enumeration, snapped with the real tiles ==
+  n 1 m 1 [(0, 0)]: 111 islands, 6 cells, 0 retimers, cycles 33; ports 14, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 1 [(0, 1)]: 111 islands, 6 cells, 0 retimers, cycles 33; ports 28, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 1 m 2 [(0, 0), (0, 1)]: 499 islands, 29 cells, 1 retimers, cycles 107; ports 64, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 1 m 2 [(0, 0), (1, 1)]: 568 islands, 33 cells, 1 retimers, cycles 107; ports 72, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 2 [(0, 0), (1, 2)]: 499 islands, 29 cells, 1 retimers, cycles 107; ports 128, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 2 [(0, 1), (0, 2)]: 499 islands, 29 cells, 1 retimers, cycles 107; ports 128, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 2 [(0, 1), (1, 2)]: 499 islands, 29 cells, 1 retimers, cycles 107; ports 128, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 2 [(0, 1), (2, 2)]: 568 islands, 33 cells, 1 retimers, cycles 107; ports 144, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 2 [(1, 1), (0, 2)]: 499 islands, 29 cells, 1 retimers, cycles 107; ports 128, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 2 [(0, 1), (2, 3)]: 499 islands, 29 cells, 1 retimers, cycles 107; ports 256, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 2 [(0, 2), (1, 3)]: 499 islands, 29 cells, 1 retimers, cycles 107; ports 256, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 2 [(1, 2), (0, 3)]: 499 islands, 29 cells, 1 retimers, cycles 107; ports 256, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 1 m 3 [(0, 0), (0, 1), (0, 2)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 140, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 1 m 3 [(0, 0), (0, 1), (2, 2)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 148, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 1 m 3 [(0, 0), (1, 1), (0, 2)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 148, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 1 m 3 [(0, 0), (1, 1), (2, 2)]: 1220 islands, 73 cells, 2 retimers, cycles 172; ports 156, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 0), (0, 2), (1, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 0), (1, 2), (0, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 0), (1, 2), (1, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 0), (1, 2), (3, 3)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 296, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 0), (2, 2), (1, 3)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 296, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 1), (0, 2), (0, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 1), (0, 2), (1, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 1), (0, 2), (3, 3)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 296, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 1), (1, 2), (0, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 1), (1, 2), (1, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 1), (1, 2), (3, 3)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 296, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 1), (2, 2), (0, 3)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 296, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 1), (2, 2), (1, 3)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 296, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(0, 1), (2, 2), (3, 3)]: 1220 islands, 73 cells, 2 retimers, cycles 172; ports 312, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(1, 1), (0, 2), (0, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(1, 1), (0, 2), (1, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(1, 1), (0, 2), (3, 3)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 296, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(1, 1), (1, 2), (0, 3)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 280, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 2 m 3 [(1, 1), (2, 2), (0, 3)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 296, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 0), (1, 3), (2, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 0), (2, 3), (1, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 1), (0, 3), (2, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 1), (1, 3), (2, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 1), (2, 3), (0, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 1), (2, 3), (1, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 1), (2, 3), (2, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 1), (2, 3), (4, 4)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 592, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 1), (3, 3), (2, 4)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 592, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 2), (0, 3), (1, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 2), (1, 3), (0, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 2), (1, 3), (1, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 2), (1, 3), (2, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 2), (1, 3), (4, 4)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 592, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 2), (2, 3), (1, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(0, 2), (3, 3), (1, 4)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 592, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(1, 1), (0, 3), (2, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(1, 1), (2, 3), (0, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(1, 2), (0, 3), (0, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(1, 2), (0, 3), (1, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(1, 2), (0, 3), (2, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(1, 2), (0, 3), (4, 4)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 592, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(1, 2), (1, 3), (0, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(1, 2), (2, 3), (0, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(1, 2), (3, 3), (0, 4)]: 1151 islands, 69 cells, 2 retimers, cycles 172; ports 592, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(2, 2), (0, 3), (1, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  n 3 m 3 [(2, 2), (1, 3), (0, 4)]: 1082 islands, 65 cells, 2 retimers, cycles 172; ports 560, mismatches P/spacer/value 0/0/0; read-out = CVP True; clearance 1.732
+  total 62 circuits, 22986 port comparisons: P mismatches 0, spacer 0, value 0; read-out = CVP in 62/62; min cross-cell clearance 1.732; largest 1220 islands  (1834 s)
+== CROSS latency range for which the crossing-free layouts are identical to the default ==
+  identical for 55 of 400 pairs (x_h, x_v) in [3, 60]^2 step 3; every pair with x_h <= 21 and x_v <= 21 among them: True ((H, V, D) stays (23, 21, 8) there); the rest: [(3, 24), (6, 24), (9, 24), (12, 24), (15, 24), (18, 24)]
+
+---- run: python layout2.py cert1 exact (certificate section)
+== certificate: one NAND, two input operands ==
+  one NAND, two input operands: 111 islands, inputs ['n1', 'x0'], cycles 33; float window +0.0223; strict ok True (min slack +0.0111, constant islands 0); wrong own 0/4; (R) violations 0; race (falls, other) (0, 0); L1 (0, 0, 0); one start state True; cross-cell clearance 1.732; tightest t2_2_r +0.0223, t2_2_g +0.0419, t2_2_o2 +0.0469  (57 s)
+    StrictExact [dyadic]: ok True, window +0.022265, min slack +0.010782, max eta 0.00931 (ok)  (25 s)
+
+---- run: python layout2.py cert2 exact (certificate section)
+== certificate: chain of two: g1 = NAND(x0, g0), g0 = NAND(x0, x1) ==
+  chain of two: g1 = NAND(x0, g0), g0 = NAND(x0, x1): 499 islands, inputs ['n1', 'x0'], cycles 107; float window +0.0220; strict ok True (min slack +0.0110, constant islands 2); wrong own 0/4; (R) violations 0; race (falls, other) (0, 0); L1 (0, 0, 0); one start state True; cross-cell clearance 1.732; tightest t5_8_r +0.0220, t5_6_r +0.0220, t2_2_r +0.0222  (3665 s)
+    StrictExact [dyadic]: ok True, window +0.021979, min slack +0.010669, max eta 0.00921 (ok)  (866 s)
+
+---- record: pre-contract variant (inputs as sources directly at the NAND ports; violates A4), certificate sections
+== certificate: one NAND, two input operands ==
+  one NAND, two input operands: 81 islands, inputs ['x0', 'x1'], cycles 28; float window +0.0229; strict ok True (min slack +0.0114, constant islands 0); wrong own 0/4; (R) violations 0; race (falls, other) (0, 0); L1 (0, 0, 0); one start state True; cross-cell clearance 1.732; tightest t2_2_r +0.0229, t2_2_g +0.0420, t2_2_o2 +0.0471  (15 s)
+    StrictExact [dyadic]: ok True, window +0.022879, min slack +0.011064, max eta 0.00956 (ok)  (7 s)
+== certificate: chain of two: g1 = NAND(x0, g0), g0 = NAND(x0, x1) ==
+  chain of two: g1 = NAND(x0, g0), g0 = NAND(x0, x1): 409 islands, inputs ['x0', 'x1'], cycles 92; float window +0.0220; strict ok True (min slack +0.0110, constant islands 2); wrong own 0/4; (R) violations 0; race (falls, other) (0, 0); L1 (0, 0, 0); one start state True; cross-cell clearance 1.732; tightest t5_6_r +0.0220, t5_8_r +0.0223, t2_2_r +0.0229  (1162 s)
+    StrictExact [dyadic]: ok True, window +0.022005, min slack +0.010760, max eta 0.00929 (ok)  (375 s)
