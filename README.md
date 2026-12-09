@@ -35,7 +35,9 @@ Terms such as qubit, ML-DSA or zero-day are explained in the
 
 - [Spin Ice as a SIMPL System](spin-ice-simpl/README.md): can a grid of nanomagnets act as a
   public PUF, an object anyone may simulate but only its holder can answer fast enough? GPU
-  simulations with flatspin, first results and open questions. Not yet a paper.
+  simulations with flatspin, first results and open questions. Not yet a paper. Its theory part
+  is a complete but externally unchecked proof draft that predicting such an array is
+  P-complete ([overview with pictures](spin-ice-simpl/theory/README.md)).
 
 ## Licence
 

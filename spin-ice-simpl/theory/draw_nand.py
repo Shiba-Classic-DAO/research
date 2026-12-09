@@ -28,7 +28,7 @@ def main(out):
         if nm == "g":
             lab = "NAND"
         if frozen:
-            lab = "Quelle " + c.copy.get(nm, nm)
+            lab = "source " + c.copy.get(nm, nm)
         if lab:
             ax.annotate(lab, (x, y), xytext=(0, 13), textcoords="offset points", ha="center", fontsize=10,
                         fontweight="bold" if nm == "g" else None)
@@ -41,28 +41,28 @@ def main(out):
     P = np.array(c.pos)
     ax.set_xlim(P[:, 0].min() - 1, P[:, 0].max() + 1); ax.set_ylim(P[:, 1].min() - 1, P[:, 1].max() + 1)
     ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
-    ax.set_title("NAND mit berechneten Eingängen, Verzweigung auf zwei Ausgänge\n"
-                 "15 Inseln; voll = berechnet, hohl = eingefrorene Quelle; "
-                 "Pfeil = liest (gestrichelt: als NOT)", fontsize=11)
+    ax.set_title("NAND with computed inputs, fan-out to two outputs\n"
+                 "15 islands; filled = computed, hollow = frozen source; "
+                 "arrow = reads (dashed: as NOT)", fontsize=11)
     for cl, a in ANG.items():
-        ax.plot([], [], color=COL[cl], lw=6, label=f"Sorte {cl} ({a}°)")
+        ax.plot([], [], color=COL[cl], lw=6, label=f"class {cl} ({a}°)")
     ax.legend(loc="lower left", fontsize=9)
 
     # clock
     ax2 = fig.add_axes([0.62, 0.30, 0.36, 0.62]); ax2.set_axis_off()
-    ax2.set_title("Ein Takt = sechs Feldschritte", fontsize=11)
+    ax2.set_title("One clock period = six field steps", fontsize=11)
     names = {"A": "A", "B": "B", "C": "C"}
     for t, (lat, h) in enumerate(c.steps[:6]):
         y = 0.9 - t * 0.15
         u = c.AX[lat] * (1 if h > 0 else -1)
         ax2.annotate("", xy=(0.12 + 0.08 * u[0], y + 0.08 * u[1] * 0.75), xytext=(0.12, y),
                      arrowprops=dict(arrowstyle="-|>", color=COL[lat], lw=3 if h < 0 else 2))
-        txt = (f"Reset {names[lat]}: alle {lat}-Inseln auf 0" if h < 0 else
-               f"Rechnen {names[lat]}: {lat} liest seinen Vorgänger")
-        ax2.text(0.25, y, f"{t + 1}. {txt}\n    Feld {abs(h):.1f} entlang {lat}, die anderen sehen die Hälfte",
+        txt = (f"Reset {names[lat]}: all {lat} islands to 0" if h < 0 else
+               f"Evaluate {names[lat]}: {lat} reads its predecessor")
+        ax2.text(0.25, y, f"{t + 1}. {txt}\n    field {abs(h):.1f} along {lat}, the others see half of it",
                  va="center", fontsize=9.5)
-    ax2.text(0.02, 0.0, "Reihenfolge A → B → C → A: wenn eine Sorte rechnet,\n"
-             "ist ihr Nachfolger gerade zurückgesetzt. Keine Rückwirkung,\nkein Gedächtnis.",
+    ax2.text(0.02, 0.0, "Order A → B → C → A: when a class evaluates,\n"
+             "its successor has just been reset. No back-action,\nno memory.",
              fontsize=9.5, style="italic")
     ax2.set_xlim(0, 1); ax2.set_ylim(-0.05, 1)
 
@@ -75,15 +75,15 @@ def main(out):
     for t in range(T - 6, T):
         rows.append([int(tr[t][c.idx[nm]]) for nm in order])
     cell = [[str(v) for v in r] for r in rows]
-    lab = [("Reset " if h < 0 else "Rechnen ") + lat for lat, h in c.steps[T - 6:T]]
-    tab = ax3.table(cellText=cell, rowLabels=lab, colLabels=["Eingang a", "Eingang b", "NAND", "Ausgang 1 (NOT)", "Ausgang 2 (NOT)"],
+    lab = [("Reset " if h < 0 else "Evaluate ") + lat for lat, h in c.steps[T - 6:T]]
+    tab = ax3.table(cellText=cell, rowLabels=lab, colLabels=["input a", "input b", "NAND", "output 1 (NOT)", "output 2 (NOT)"],
                     loc="center", cellLoc="center")
     tab.auto_set_font_size(False); tab.set_fontsize(10); tab.scale(1, 1.3)
     for (r, col), cl in tab.get_celld().items():
         if r > 0 and col >= 0 and cell[r - 1][col] == "1":
             cl.set_facecolor("#ffe08a")
-    ax3.set_title(f"Zustand jeder berechneten Insel im letzten Takt, Eingabe a = 1, b = 0 (NAND = 1). "
-                  f"Zertifizierter Sicherheitsabstand {min(c.per_island.values()):+.3f}", fontsize=10)
+    ax3.set_title(f"State of each computed island in the last clock period, input a = 1, b = 0 (NAND = 1). "
+                  f"Certified safety margin {min(c.per_island.values()):+.3f}", fontsize=10)
     fig.savefig(out, dpi=110)
 
 

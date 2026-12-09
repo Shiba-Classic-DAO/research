@@ -1,6 +1,6 @@
 # Spin Ice as a SIMPL System: a Simulation Study
 
-**Label: Study in progress, not a paper.** As of 7 December 2026. Simulation only; nothing has
+**Label: Study in progress, not a paper.** As of 9 December 2026. Simulation only; nothing has
 been built or measured in a lab, and nothing here has been reviewed by a third party. This is
 not investment advice. Tracking issue: [#1](https://github.com/Shiba-Classic-DAO/research/issues/1).
 
@@ -14,6 +14,12 @@ commit history, is the record of who did what.
 A consistency review that recomputed the numbers of this log from the stored files is in
 [review/consistency-2026-12-07.md](review/consistency-2026-12-07.md). Corrections it led to are
 marked "Review" below; the log itself is otherwise unchanged.
+
+**Theory, P-completeness (status 9 December 2026):** a complete proof draft that predicting a
+clocked spin ice array is P-complete, with pictures and a reading guide in
+[theory/README.md](theory/README.md). It has had one independent skeptical review, whose findings
+are addressed. It has not been checked by an outside expert and is not machine-checked, so hardness
+is not claimed as proven.
 
 ## The question
 
@@ -621,10 +627,12 @@ In order. Items 1 to 5 are needed before a first draft. Literature notes are in 
    impostor sample). The bounds hold against every measured rate but are loose by one to three
    orders of magnitude, and with 34 challenges the estimated means leave no rigorous gap between
    genuine and impostor: no guaranteed challenge count follows from the data yet.
-   Started 7 December 2026: [theory/THEORY.md](theory/THEORY.md) (P-completeness, in the
-   parallel-threshold (budrikis) switching model, for designed
-   arrays with three island orientations and a three-phase field clock; gates certified by
-   computer, the full proof is open).
+   (a) complete draft 9 December 2026: [theory/README.md](theory/README.md). P-completeness in
+   the parallel-threshold (budrikis) switching model, for designed arrays with three island
+   orientations, positions on a fixed lattice and a six-step field clock, by a logspace
+   reduction from NAND circuit value, including a planar wire crossing. One independent review,
+   findings addressed; not externally checked, not machine-checked, not claimed as proven. A Lean
+   formalisation waits for outside feedback on the model.
 
 ## Reproduce
 
