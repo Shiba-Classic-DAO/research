@@ -1,0 +1,576 @@
+geo.py: H6-geo computed over every certified context; 2026-12-09 10:56
+
+== (1) contexts: 112 certify_local3 builds + 134 certify_cross(2) builds (the builds of coverage.certified_keys; coverage.md: 112 + 134)
+   26248 (context, island) records, 536 distinct islands (slack keys); 86252 coordinates snapped, each to a UNIQUE lattice point within 1e-11 (asserted)
+   alpha = 3/100; largest |binary64 - lattice| over all coordinates delta_c = 5.429e-14
+   [161 s]
+
+== (2) per island: max over its contexts of n, delta_c, r_min (row / patch), delta_geo bound (row / patch), against its own slack;  missing slack rows: 0 []
+   max n (patch size - 1) 47; min r_min row 0.7998, patch 0.7998; max delta_c 5.429e-14
+   max delta_geo bound: row 3.453e-12, patch 3.704e-12 (context: cross harness (0, 0))
+   islands checked 536: row check fails 0, patch check fails 0
+   thinnest: ('cat', 'NAND', 'r') slack +0.0002783; slack - 2^-13 - delta_geo(patch) = +0.0001562
+   VERDICT H6-geo: HOLDS for every island of every certified context
+
+== (3) cross-check: direct row change (exact J from dyadic harness coordinates vs exact J from lattice points)
+   wire W->E w14 in 'wire W->E | harness | 0': 6 partners; measured sum 8.13e-16 (max 6.43e-16) <= bound 1.09e-14  (asserted)
+   turn W->N w14 in 'turn W->N | harness | 0': 6 partners; measured sum 3.76e-16 (max 2.33e-16) <= bound 1.01e-14  (asserted)
+   NAND r in 'NAND offset -6': 10 partners; measured sum 4.37e-16 (max 1.13e-16) <= bound 2.59e-14  (asserted)
+   S0 Xv3 in 'cross harness (0, 0)': 41 partners; measured sum 1.17e-15 (max 4.27e-16) <= bound 3.22e-12  (asserted)
+   S0 Xu3 in 'cross harness (0, 0)': 39 partners; measured sum 8.01e-16 (max 3.30e-16) <= bound 2.45e-12  (asserted)
+
+== (4) control: delta_c forced large must break the per-island check
+   delta_c = 1e-13: islands failing 0/536
+   delta_c = 1e-12: islands failing 0/536
+   delta_c = 1e-11: islands failing 0/536
+   delta_c = 1e-10: islands failing 0/536
+   delta_c = 1e-9: islands failing 0/536
+   delta_c = 1e-8: islands failing 0/536
+   delta_c = 1e-7: islands failing 0/536
+   delta_c = 1e-6: islands failing 0/536
+   delta_c = 1e-5: islands failing 0/536
+   delta_c = 1e-4: islands failing 5/536
+   delta_c = 1e-3: islands failing 51/536
+   delta_c = 1e-2: islands failing 527/536
+   delta_c = 1e-1: islands failing 536/536
+   first failing delta_c: 1e-4 (measured delta_c 5.4e-14): the check can fail
+
+== per island: kind | type/variant | local | contexts | n | delta_c | r_min row / patch | delta_geo row / patch | slack | verdict
+   blk | S0 | Xu0 | ctx 66 | n 47 | dc 5.43e-14 | rmin 0.9958 / 0.7998 | dgeo 1.54e-12 / 3.70e-12 | slack +0.0276967 | holds
+   blk | S0 | Xu1 | ctx 66 | n 45 | dc 5.43e-14 | rmin 0.8604 / 0.7998 | dgeo 2.65e-12 / 3.55e-12 | slack +0.0126033 | holds
+   blk | S0 | Xu2 | ctx 66 | n 44 | dc 5.43e-14 | rmin 0.8006 / 0.7998 | dgeo 3.45e-12 / 3.47e-12 | slack +0.0114491 | holds
+   blk | S0 | Xu3 | ctx 66 | n 39 | dc 5.43e-14 | rmin 0.8462 / 0.7998 | dgeo 2.45e-12 / 3.07e-12 | slack +0.0021530 | holds
+   blk | S0 | Xu4 | ctx 66 | n 39 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.26e-12 / 3.07e-12 | slack +0.0073998 | holds
+   blk | S0 | Xuin0 | ctx 66 | n 36 | dc 5.43e-14 | rmin 0.9563 / 0.7998 | dgeo 1.39e-12 / 2.84e-12 | slack +0.0333681 | holds
+   blk | S0 | Xuin1 | ctx 66 | n 47 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.52e-12 / 3.70e-12 | slack +0.0401724 | holds
+   blk | S0 | Xuout0 | ctx 66 | n 41 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.32e-12 / 3.23e-12 | slack +0.0421248 | holds
+   blk | S0 | Xuout1 | ctx 66 | n 36 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.16e-12 / 2.84e-12 | slack +0.0291307 | holds
+   blk | S0 | Xuout2 | ctx 66 | n 34 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.10e-12 / 2.68e-12 | slack +0.0375217 | holds
+   blk | S0 | Xv0 | ctx 66 | n 45 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.45e-12 / 3.55e-12 | slack +0.0395210 | holds
+   blk | S0 | Xv1 | ctx 66 | n 40 | dc 5.43e-14 | rmin 0.7998 / 0.7998 | dgeo 3.15e-12 / 3.15e-12 | slack +0.0091478 | holds
+   blk | S0 | Xv2 | ctx 66 | n 40 | dc 5.43e-14 | rmin 0.7998 / 0.7998 | dgeo 3.15e-12 / 3.15e-12 | slack +0.0065237 | holds
+   blk | S0 | Xv3 | ctx 66 | n 41 | dc 5.43e-14 | rmin 0.8006 / 0.7998 | dgeo 3.22e-12 / 3.23e-12 | slack +0.0016711 | holds
+   blk | S0 | Xv4 | ctx 66 | n 45 | dc 5.43e-14 | rmin 0.9806 / 0.7998 | dgeo 1.57e-12 / 3.55e-12 | slack +0.0367370 | holds
+   blk | S0 | Xvin0 | ctx 66 | n 33 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.06e-12 / 2.60e-12 | slack +0.0353580 | holds
+   blk | S0 | Xvin1 | ctx 66 | n 43 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.39e-12 / 3.39e-12 | slack +0.0232487 | holds
+   blk | S0 | Xvout0 | ctx 66 | n 45 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.45e-12 / 3.55e-12 | slack +0.0203705 | holds
+   blk | S0 | Xvout1 | ctx 66 | n 43 | dc 5.43e-14 | rmin 0.9990 / 0.7998 | dgeo 1.39e-12 / 3.39e-12 | slack +0.0411157 | holds
+   blk | S0 | Xvout2 | ctx 66 | n 43 | dc 5.43e-14 | rmin 0.9990 / 0.7998 | dgeo 1.39e-12 / 3.39e-12 | slack +0.0446550 | holds
+   blk | S0 | au0 | ctx 66 | n 8 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 9.67e-15 / 9.67e-15 | slack +0.0200272 | holds
+   blk | S0 | au1 | ctx 66 | n 9 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0314320 | holds
+   blk | S0 | au10 | ctx 66 | n 7 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 8.46e-15 / 8.46e-15 | slack +0.0236743 | holds
+   blk | S0 | au11 | ctx 66 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0194072 | holds
+   blk | S0 | au12 | ctx 66 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0267508 | holds
+   blk | S0 | au13 | ctx 66 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0159609 | holds
+   blk | S0 | au14 | ctx 66 | n 9 | dc 5.37e-14 | rmin 1.0000 / 0.9563 | dgeo 2.87e-13 / 3.43e-13 | slack +0.0110123 | holds
+   blk | S0 | au15 | ctx 66 | n 15 | dc 5.37e-14 | rmin 1.0000 / 0.8604 | dgeo 4.78e-13 / 8.73e-13 | slack +0.0272970 | holds
+   blk | S0 | au16 | ctx 66 | n 16 | dc 5.37e-14 | rmin 1.0000 / 0.8604 | dgeo 5.10e-13 / 9.31e-13 | slack +0.0179876 | holds
+   blk | S0 | au17 | ctx 66 | n 28 | dc 5.37e-14 | rmin 0.9563 / 0.7998 | dgeo 1.07e-12 / 2.18e-12 | slack +0.0417991 | holds
+   blk | S0 | au2 | ctx 66 | n 15 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 3.88e-14 / 3.88e-14 | slack +0.0190796 | holds
+   blk | S0 | au3 | ctx 66 | n 13 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 3.36e-14 / 3.36e-14 | slack +0.0355163 | holds
+   blk | S0 | au4 | ctx 66 | n 13 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 2.47e-14 / 2.47e-14 | slack +0.0222483 | holds
+   blk | S0 | au5 | ctx 66 | n 12 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 1.45e-14 / 1.45e-14 | slack +0.0365551 | holds
+   blk | S0 | au6 | ctx 66 | n 7 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 8.46e-15 / 8.46e-15 | slack +0.0221095 | holds
+   blk | S0 | au7 | ctx 66 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0394030 | holds
+   blk | S0 | au8 | ctx 66 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0366821 | holds
+   blk | S0 | au9 | ctx 66 | n 7 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 8.46e-15 / 8.46e-15 | slack +0.0275348 | holds
+   blk | S0 | av0 | ctx 66 | n 11 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.85e-14 / 2.85e-14 | slack +0.0354245 | holds
+   blk | S0 | av1 | ctx 66 | n 11 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.85e-14 / 2.85e-14 | slack +0.0225500 | holds
+   blk | S0 | av10 | ctx 66 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0387961 | holds
+   blk | S0 | av11 | ctx 66 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0233758 | holds
+   blk | S0 | av12 | ctx 66 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0388964 | holds
+   blk | S0 | av13 | ctx 66 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0236351 | holds
+   blk | S0 | av14 | ctx 66 | n 10 | dc 5.36e-14 | rmin 1.0000 / 1.0000 | dgeo 3.18e-13 / 3.18e-13 | slack +0.0413603 | holds
+   blk | S0 | av15 | ctx 66 | n 13 | dc 5.36e-14 | rmin 1.0000 / 1.0000 | dgeo 4.14e-13 / 4.14e-13 | slack +0.0173831 | holds
+   blk | S0 | av16 | ctx 66 | n 14 | dc 5.36e-14 | rmin 1.0000 / 1.0000 | dgeo 4.46e-13 / 4.46e-13 | slack +0.0369335 | holds
+   blk | S0 | av17 | ctx 66 | n 24 | dc 5.37e-14 | rmin 1.0000 / 0.7998 | dgeo 7.65e-13 / 1.87e-12 | slack +0.0402741 | holds
+   blk | S0 | av2 | ctx 66 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0104450 | holds
+   blk | S0 | av3 | ctx 66 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0182480 | holds
+   blk | S0 | av4 | ctx 66 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0154451 | holds
+   blk | S0 | av5 | ctx 66 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0376371 | holds
+   blk | S0 | av6 | ctx 66 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0205628 | holds
+   blk | S0 | av7 | ctx 66 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0384784 | holds
+   blk | S0 | av8 | ctx 66 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0193832 | holds
+   blk | S0 | av9 | ctx 66 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0371217 | holds
+   blk | S0 | bu0 | ctx 66 | n 32 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.03e-12 / 2.52e-12 | slack +0.0328318 | holds
+   blk | S0 | bu1 | ctx 66 | n 30 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 9.67e-13 / 2.36e-12 | slack +0.0297056 | holds
+   blk | S0 | bu10 | ctx 66 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0294253 | holds
+   blk | S0 | bu11 | ctx 66 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0277789 | holds
+   blk | S0 | bu12 | ctx 66 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0237716 | holds
+   blk | S0 | bu13 | ctx 66 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0290366 | holds
+   blk | S0 | bu14 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0261540 | holds
+   blk | S0 | bu15 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0215761 | holds
+   blk | S0 | bu16 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0402672 | holds
+   blk | S0 | bu2 | ctx 66 | n 20 | dc 5.43e-14 | rmin 1.0000 / 0.8462 | dgeo 6.45e-13 / 1.26e-12 | slack +0.0279091 | holds
+   blk | S0 | bu3 | ctx 66 | n 14 | dc 5.43e-14 | rmin 1.0000 / 1.0000 | dgeo 4.51e-13 / 4.51e-13 | slack +0.0324915 | holds
+   blk | S0 | bu4 | ctx 66 | n 10 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 2.46e-14 / 2.46e-14 | slack +0.0169537 | holds
+   blk | S0 | bu5 | ctx 66 | n 8 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.97e-14 / 1.97e-14 | slack +0.0275999 | holds
+   blk | S0 | bu6 | ctx 66 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0293451 | holds
+   blk | S0 | bu7 | ctx 66 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0451416 | holds
+   blk | S0 | bu8 | ctx 66 | n 10 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.59e-14 / 2.59e-14 | slack +0.0433477 | holds
+   blk | S0 | bu9 | ctx 66 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0281429 | holds
+   blk | S0 | bv0 | ctx 66 | n 42 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.35e-12 / 3.31e-12 | slack +0.0244786 | holds
+   blk | S0 | bv1 | ctx 66 | n 32 | dc 5.43e-14 | rmin 1.0000 / 0.8006 | dgeo 1.03e-12 / 2.51e-12 | slack +0.0418768 | holds
+   blk | S0 | bv10 | ctx 66 | n 24 | dc 5.27e-14 | rmin 1.0000 / 0.9990 | dgeo 7.51e-13 / 7.54e-13 | slack +0.0198687 | holds
+   blk | S0 | bv11 | ctx 66 | n 15 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 4.71e-14 / 4.71e-14 | slack +0.0282508 | holds
+   blk | S0 | bv12 | ctx 66 | n 9 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 2.21e-14 / 2.21e-14 | slack +0.0341911 | holds
+   blk | S0 | bv13 | ctx 66 | n 9 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 2.21e-14 / 2.21e-14 | slack +0.0360302 | holds
+   blk | S0 | bv14 | ctx 66 | n 11 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 2.71e-14 / 2.71e-14 | slack +0.0284528 | holds
+   blk | S0 | bv15 | ctx 66 | n 13 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 3.20e-14 / 3.20e-14 | slack +0.0158055 | holds
+   blk | S0 | bv16 | ctx 66 | n 13 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 6.78e-14 / 6.78e-14 | slack +0.0399797 | holds
+   blk | S0 | bv17 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0377354 | holds
+   blk | S0 | bv18 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0160342 | holds
+   blk | S0 | bv19 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0368932 | holds
+   blk | S0 | bv2 | ctx 66 | n 15 | dc 5.27e-14 | rmin 1.0000 / 0.9990 | dgeo 4.70e-13 / 4.71e-13 | slack +0.0421440 | holds
+   blk | S0 | bv3 | ctx 66 | n 12 | dc 5.27e-14 | rmin 1.0000 / 0.9990 | dgeo 3.76e-13 / 3.77e-13 | slack +0.0253216 | holds
+   blk | S0 | bv4 | ctx 66 | n 9 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 2.83e-14 / 2.83e-14 | slack +0.0396903 | holds
+   blk | S0 | bv5 | ctx 66 | n 8 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 2.51e-14 / 2.51e-14 | slack +0.0234351 | holds
+   blk | S0 | bv6 | ctx 66 | n 11 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 3.45e-14 / 3.45e-14 | slack +0.0381870 | holds
+   blk | S0 | bv7 | ctx 66 | n 15 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 4.71e-14 / 4.71e-14 | slack +0.0247173 | holds
+   blk | S0 | bv8 | ctx 66 | n 19 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 5.96e-14 / 5.96e-14 | slack +0.0286736 | holds
+   blk | S0 | bv9 | ctx 66 | n 23 | dc 5.27e-14 | rmin 1.0000 / 0.9990 | dgeo 7.20e-13 / 7.23e-13 | slack +0.0241215 | holds
+   blk | S0 | me0 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0403059 | holds
+   blk | S0 | me1 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0188970 | holds
+   blk | S0 | me2 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0094305 | holds
+   blk | S0 | mn0 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0254471 | holds
+   blk | S0 | mn1 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0301525 | holds
+   blk | S0 | mn2 | ctx 66 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0052481 | holds
+   blk | S0 | ms0 | ctx 66 | n 6 | dc 1.57e-14 | rmin 1.0000 / 1.0000 | dgeo 5.61e-14 / 5.61e-14 | slack +0.0231055 | holds
+   blk | S0 | ms1 | ctx 66 | n 6 | dc 1.57e-14 | rmin 1.0000 / 1.0000 | dgeo 5.61e-14 / 5.61e-14 | slack +0.0264191 | holds
+   blk | S0 | ms2 | ctx 66 | n 6 | dc 1.57e-14 | rmin 1.0000 / 1.0000 | dgeo 5.61e-14 / 5.61e-14 | slack +0.0225379 | holds
+   blk | S0 | mw0 | ctx 66 | n 7 | dc 1.22e-14 | rmin 1.0000 / 1.0000 | dgeo 5.08e-14 / 5.08e-14 | slack +0.0379293 | holds
+   blk | S0 | mw1 | ctx 66 | n 8 | dc 1.22e-14 | rmin 1.0000 / 1.0000 | dgeo 5.81e-14 / 5.81e-14 | slack +0.0130419 | holds
+   blk | S0 | mw2 | ctx 66 | n 9 | dc 1.16e-14 | rmin 1.0000 / 1.0000 | dgeo 6.20e-14 / 6.20e-14 | slack +0.0294387 | holds
+   blk | S1 | Xu0 | ctx 68 | n 47 | dc 5.43e-14 | rmin 0.9958 / 0.7998 | dgeo 1.54e-12 / 3.70e-12 | slack +0.0255445 | holds
+   blk | S1 | Xu1 | ctx 68 | n 45 | dc 5.43e-14 | rmin 0.8604 / 0.7998 | dgeo 2.65e-12 / 3.55e-12 | slack +0.0142930 | holds
+   blk | S1 | Xu2 | ctx 68 | n 44 | dc 5.43e-14 | rmin 0.8006 / 0.7998 | dgeo 3.45e-12 / 3.47e-12 | slack +0.0116943 | holds
+   blk | S1 | Xu3 | ctx 68 | n 39 | dc 5.43e-14 | rmin 0.8462 / 0.7998 | dgeo 2.45e-12 / 3.07e-12 | slack +0.0021304 | holds
+   blk | S1 | Xu4 | ctx 68 | n 39 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.26e-12 / 3.07e-12 | slack +0.0068108 | holds
+   blk | S1 | Xuin0 | ctx 68 | n 36 | dc 5.43e-14 | rmin 0.9563 / 0.7998 | dgeo 1.39e-12 / 2.84e-12 | slack +0.0294887 | holds
+   blk | S1 | Xuin1 | ctx 68 | n 47 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.52e-12 / 3.70e-12 | slack +0.0425184 | holds
+   blk | S1 | Xuout0 | ctx 68 | n 41 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.32e-12 / 3.23e-12 | slack +0.0426113 | holds
+   blk | S1 | Xuout1 | ctx 68 | n 36 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.16e-12 / 2.84e-12 | slack +0.0294093 | holds
+   blk | S1 | Xuout2 | ctx 68 | n 34 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.10e-12 / 2.68e-12 | slack +0.0415694 | holds
+   blk | S1 | Xv0 | ctx 68 | n 45 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.45e-12 / 3.55e-12 | slack +0.0395167 | holds
+   blk | S1 | Xv1 | ctx 68 | n 40 | dc 5.43e-14 | rmin 0.7998 / 0.7998 | dgeo 3.15e-12 / 3.15e-12 | slack +0.0114584 | holds
+   blk | S1 | Xv2 | ctx 68 | n 40 | dc 5.43e-14 | rmin 0.7998 / 0.7998 | dgeo 3.15e-12 / 3.15e-12 | slack +0.0061326 | holds
+   blk | S1 | Xv3 | ctx 68 | n 41 | dc 5.43e-14 | rmin 0.8006 / 0.7998 | dgeo 3.22e-12 / 3.23e-12 | slack +0.0017035 | holds
+   blk | S1 | Xv4 | ctx 68 | n 45 | dc 5.43e-14 | rmin 0.9806 / 0.7998 | dgeo 1.57e-12 / 3.55e-12 | slack +0.0354833 | holds
+   blk | S1 | Xvin0 | ctx 68 | n 33 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.06e-12 / 2.60e-12 | slack +0.0356915 | holds
+   blk | S1 | Xvin1 | ctx 68 | n 43 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.39e-12 / 3.39e-12 | slack +0.0234431 | holds
+   blk | S1 | Xvout0 | ctx 68 | n 45 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.45e-12 / 3.55e-12 | slack +0.0204619 | holds
+   blk | S1 | Xvout1 | ctx 68 | n 43 | dc 5.43e-14 | rmin 0.9990 / 0.7998 | dgeo 1.39e-12 / 3.39e-12 | slack +0.0415458 | holds
+   blk | S1 | Xvout2 | ctx 68 | n 43 | dc 5.43e-14 | rmin 0.9990 / 0.7998 | dgeo 1.39e-12 / 3.39e-12 | slack +0.0447776 | holds
+   blk | S1 | au0 | ctx 68 | n 8 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 9.67e-15 / 9.67e-15 | slack +0.0170849 | holds
+   blk | S1 | au1 | ctx 68 | n 9 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0329031 | holds
+   blk | S1 | au10 | ctx 68 | n 7 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 8.46e-15 / 8.46e-15 | slack +0.0222031 | holds
+   blk | S1 | au11 | ctx 68 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0194072 | holds
+   blk | S1 | au12 | ctx 68 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0267508 | holds
+   blk | S1 | au13 | ctx 68 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0144898 | holds
+   blk | S1 | au14 | ctx 68 | n 9 | dc 5.37e-14 | rmin 1.0000 / 0.9563 | dgeo 2.87e-13 / 3.43e-13 | slack +0.0110123 | holds
+   blk | S1 | au15 | ctx 68 | n 15 | dc 5.37e-14 | rmin 1.0000 / 0.8604 | dgeo 4.78e-13 / 8.73e-13 | slack +0.0186140 | holds
+   blk | S1 | au16 | ctx 68 | n 16 | dc 5.37e-14 | rmin 1.0000 / 0.8604 | dgeo 5.10e-13 / 9.31e-13 | slack +0.0144740 | holds
+   blk | S1 | au17 | ctx 68 | n 28 | dc 5.37e-14 | rmin 0.9563 / 0.7998 | dgeo 1.07e-12 / 2.18e-12 | slack +0.0410230 | holds
+   blk | S1 | au2 | ctx 68 | n 15 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 3.88e-14 / 3.88e-14 | slack +0.0151830 | holds
+   blk | S1 | au3 | ctx 68 | n 13 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 3.36e-14 / 3.36e-14 | slack +0.0397295 | holds
+   blk | S1 | au4 | ctx 68 | n 13 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 2.47e-14 / 2.47e-14 | slack +0.0264616 | holds
+   blk | S1 | au5 | ctx 68 | n 12 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 1.45e-14 / 1.45e-14 | slack +0.0396051 | holds
+   blk | S1 | au6 | ctx 68 | n 7 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 8.46e-15 / 8.46e-15 | slack +0.0198306 | holds
+   blk | S1 | au7 | ctx 68 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0368285 | holds
+   blk | S1 | au8 | ctx 68 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0377223 | holds
+   blk | S1 | au9 | ctx 68 | n 7 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 8.46e-15 / 8.46e-15 | slack +0.0248759 | holds
+   blk | S1 | av0 | ctx 68 | n 11 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.85e-14 / 2.85e-14 | slack +0.0357923 | holds
+   blk | S1 | av1 | ctx 68 | n 11 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.85e-14 / 2.85e-14 | slack +0.0236410 | holds
+   blk | S1 | av10 | ctx 68 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0387961 | holds
+   blk | S1 | av11 | ctx 68 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0233758 | holds
+   blk | S1 | av12 | ctx 68 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0388964 | holds
+   blk | S1 | av13 | ctx 68 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0236351 | holds
+   blk | S1 | av14 | ctx 68 | n 10 | dc 5.36e-14 | rmin 1.0000 / 1.0000 | dgeo 3.18e-13 / 3.18e-13 | slack +0.0413603 | holds
+   blk | S1 | av15 | ctx 68 | n 13 | dc 5.36e-14 | rmin 1.0000 / 1.0000 | dgeo 4.14e-13 / 4.14e-13 | slack +0.0173831 | holds
+   blk | S1 | av16 | ctx 68 | n 14 | dc 5.36e-14 | rmin 1.0000 / 1.0000 | dgeo 4.46e-13 / 4.46e-13 | slack +0.0369335 | holds
+   blk | S1 | av17 | ctx 68 | n 24 | dc 5.37e-14 | rmin 1.0000 / 0.7998 | dgeo 7.65e-13 / 1.87e-12 | slack +0.0402264 | holds
+   blk | S1 | av2 | ctx 68 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0104450 | holds
+   blk | S1 | av3 | ctx 68 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0182480 | holds
+   blk | S1 | av4 | ctx 68 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0154451 | holds
+   blk | S1 | av5 | ctx 68 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0376371 | holds
+   blk | S1 | av6 | ctx 68 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0205628 | holds
+   blk | S1 | av7 | ctx 68 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0384784 | holds
+   blk | S1 | av8 | ctx 68 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0193832 | holds
+   blk | S1 | av9 | ctx 68 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0371217 | holds
+   blk | S1 | bu0 | ctx 68 | n 32 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.03e-12 / 2.52e-12 | slack +0.0340001 | holds
+   blk | S1 | bu1 | ctx 68 | n 30 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 9.67e-13 / 2.36e-12 | slack +0.0314099 | holds
+   blk | S1 | bu10 | ctx 68 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0323676 | holds
+   blk | S1 | bu11 | ctx 68 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0277789 | holds
+   blk | S1 | bu12 | ctx 68 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0248118 | holds
+   blk | S1 | bu13 | ctx 68 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0290366 | holds
+   blk | S1 | bu14 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0261540 | holds
+   blk | S1 | bu15 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0245183 | holds
+   blk | S1 | bu16 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0417383 | holds
+   blk | S1 | bu2 | ctx 68 | n 20 | dc 5.43e-14 | rmin 1.0000 / 0.8462 | dgeo 6.45e-13 / 1.26e-12 | slack +0.0265529 | holds
+   blk | S1 | bu3 | ctx 68 | n 14 | dc 5.43e-14 | rmin 1.0000 / 1.0000 | dgeo 4.51e-13 / 4.51e-13 | slack +0.0329256 | holds
+   blk | S1 | bu4 | ctx 68 | n 10 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 2.46e-14 / 2.46e-14 | slack +0.0179081 | holds
+   blk | S1 | bu5 | ctx 68 | n 8 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.97e-14 / 1.97e-14 | slack +0.0272321 | holds
+   blk | S1 | bu6 | ctx 68 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0222129 | holds
+   blk | S1 | bu7 | ctx 68 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0404991 | holds
+   blk | S1 | bu8 | ctx 68 | n 10 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.59e-14 / 2.59e-14 | slack +0.0444033 | holds
+   blk | S1 | bu9 | ctx 68 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0267348 | holds
+   blk | S1 | bv0 | ctx 68 | n 42 | dc 5.43e-14 | rmin 1.0000 / 0.7998 | dgeo 1.35e-12 / 3.31e-12 | slack +0.0243316 | holds
+   blk | S1 | bv1 | ctx 68 | n 32 | dc 5.43e-14 | rmin 1.0000 / 0.8006 | dgeo 1.03e-12 / 2.51e-12 | slack +0.0420025 | holds
+   blk | S1 | bv10 | ctx 68 | n 24 | dc 5.27e-14 | rmin 1.0000 / 0.9990 | dgeo 7.51e-13 / 7.54e-13 | slack +0.0198687 | holds
+   blk | S1 | bv11 | ctx 68 | n 15 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 4.71e-14 / 4.71e-14 | slack +0.0282508 | holds
+   blk | S1 | bv12 | ctx 68 | n 9 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 2.21e-14 / 2.21e-14 | slack +0.0341911 | holds
+   blk | S1 | bv13 | ctx 68 | n 9 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 2.21e-14 / 2.21e-14 | slack +0.0360302 | holds
+   blk | S1 | bv14 | ctx 68 | n 11 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 2.71e-14 / 2.71e-14 | slack +0.0284528 | holds
+   blk | S1 | bv15 | ctx 68 | n 13 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 3.20e-14 / 3.20e-14 | slack +0.0158055 | holds
+   blk | S1 | bv16 | ctx 68 | n 13 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 6.78e-14 / 6.78e-14 | slack +0.0399797 | holds
+   blk | S1 | bv17 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0377354 | holds
+   blk | S1 | bv18 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0160342 | holds
+   blk | S1 | bv19 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0368932 | holds
+   blk | S1 | bv2 | ctx 68 | n 15 | dc 5.27e-14 | rmin 1.0000 / 0.9990 | dgeo 4.70e-13 / 4.71e-13 | slack +0.0421440 | holds
+   blk | S1 | bv3 | ctx 68 | n 12 | dc 5.27e-14 | rmin 1.0000 / 0.9990 | dgeo 3.76e-13 / 3.77e-13 | slack +0.0253216 | holds
+   blk | S1 | bv4 | ctx 68 | n 9 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 2.83e-14 / 2.83e-14 | slack +0.0396903 | holds
+   blk | S1 | bv5 | ctx 68 | n 8 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 2.51e-14 / 2.51e-14 | slack +0.0234351 | holds
+   blk | S1 | bv6 | ctx 68 | n 11 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 3.45e-14 / 3.45e-14 | slack +0.0381870 | holds
+   blk | S1 | bv7 | ctx 68 | n 15 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 4.71e-14 / 4.71e-14 | slack +0.0247173 | holds
+   blk | S1 | bv8 | ctx 68 | n 19 | dc 5.29e-15 | rmin 1.0000 / 1.0000 | dgeo 5.96e-14 / 5.96e-14 | slack +0.0286736 | holds
+   blk | S1 | bv9 | ctx 68 | n 23 | dc 5.27e-14 | rmin 1.0000 / 0.9990 | dgeo 7.20e-13 / 7.23e-13 | slack +0.0241215 | holds
+   blk | S1 | me0 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0403059 | holds
+   blk | S1 | me1 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0188970 | holds
+   blk | S1 | me2 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0094305 | holds
+   blk | S1 | mn0 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0259988 | holds
+   blk | S1 | mn1 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0272102 | holds
+   blk | S1 | mn2 | ctx 68 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0077595 | holds
+   blk | S1 | ms0 | ctx 68 | n 6 | dc 1.57e-14 | rmin 1.0000 / 1.0000 | dgeo 5.61e-14 / 5.61e-14 | slack +0.0220652 | holds
+   blk | S1 | ms1 | ctx 68 | n 6 | dc 1.57e-14 | rmin 1.0000 / 1.0000 | dgeo 5.61e-14 / 5.61e-14 | slack +0.0264191 | holds
+   blk | S1 | ms2 | ctx 68 | n 6 | dc 1.57e-14 | rmin 1.0000 / 1.0000 | dgeo 5.61e-14 / 5.61e-14 | slack +0.0225379 | holds
+   blk | S1 | mw0 | ctx 68 | n 7 | dc 1.22e-14 | rmin 1.0000 / 1.0000 | dgeo 5.08e-14 / 5.08e-14 | slack +0.0379293 | holds
+   blk | S1 | mw1 | ctx 68 | n 8 | dc 1.22e-14 | rmin 1.0000 / 1.0000 | dgeo 5.81e-14 / 5.81e-14 | slack +0.0130419 | holds
+   blk | S1 | mw2 | ctx 68 | n 9 | dc 1.16e-14 | rmin 1.0000 / 1.0000 | dgeo 6.20e-14 / 6.20e-14 | slack +0.0294387 | holds
+   cat | NAND | g | ctx 25 | n 12 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 3.10e-14 / 3.10e-14 | slack +0.0073608 | holds
+   cat | NAND | ie0 | ctx 25 | n 6 | dc 3.93e-15 | rmin 1.0000 / 1.0000 | dgeo 1.40e-14 / 1.40e-14 | slack +0.0356053 | holds
+   cat | NAND | ie1 | ctx 25 | n 6 | dc 3.93e-15 | rmin 1.0000 / 1.0000 | dgeo 1.40e-14 / 1.40e-14 | slack +0.0205909 | holds
+   cat | NAND | ie2 | ctx 25 | n 11 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.85e-14 / 2.85e-14 | slack +0.0350574 | holds
+   cat | NAND | ie3 | ctx 25 | n 11 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.85e-14 / 2.85e-14 | slack +0.0249415 | holds
+   cat | NAND | il0 | ctx 25 | n 9 | dc 3.93e-15 | rmin 1.0000 / 1.0000 | dgeo 2.10e-14 / 2.10e-14 | slack +0.0319733 | holds
+   cat | NAND | il1 | ctx 25 | n 10 | dc 3.93e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0182671 | holds
+   cat | NAND | il2 | ctx 25 | n 7 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.32e-14 / 1.32e-14 | slack +0.0360694 | holds
+   cat | NAND | il3 | ctx 25 | n 8 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.51e-14 / 1.51e-14 | slack +0.0270250 | holds
+   cat | NAND | il4 | ctx 25 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0108237 | holds
+   cat | NAND | il5 | ctx 25 | n 7 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.32e-14 / 1.32e-14 | slack +0.0217801 | holds
+   cat | NAND | il6 | ctx 25 | n 9 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 2.21e-14 / 2.21e-14 | slack +0.0251947 | holds
+   cat | NAND | il7 | ctx 25 | n 8 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.97e-14 / 1.97e-14 | slack +0.0367575 | holds
+   cat | NAND | il8 | ctx 25 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0192072 | holds
+   cat | NAND | il9 | ctx 25 | n 12 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 3.10e-14 / 3.10e-14 | slack +0.0355032 | holds
+   cat | NAND | me0 | ctx 25 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0348158 | holds
+   cat | NAND | me1 | ctx 25 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0237625 | holds
+   cat | NAND | me2 | ctx 25 | n 6 | dc 3.93e-15 | rmin 1.0000 / 1.0000 | dgeo 1.40e-14 / 1.40e-14 | slack +0.0353555 | holds
+   cat | NAND | ml0 | ctx 25 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0150906 | holds
+   cat | NAND | ml1 | ctx 25 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0355351 | holds
+   cat | NAND | ml2 | ctx 25 | n 7 | dc 8.62e-15 | rmin 1.0000 / 1.0000 | dgeo 3.59e-14 / 3.59e-14 | slack +0.0170142 | holds
+   cat | NAND | mo0 | ctx 25 | n 6 | dc 4.07e-15 | rmin 1.0000 / 1.0000 | dgeo 1.21e-14 / 1.21e-14 | slack +0.0236336 | holds
+   cat | NAND | mo1 | ctx 25 | n 6 | dc 4.07e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0254265 | holds
+   cat | NAND | mo2 | ctx 25 | n 6 | dc 4.07e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0069564 | holds
+   cat | NAND | o0 | ctx 25 | n 10 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.59e-14 / 2.59e-14 | slack +0.0127747 | holds
+   cat | NAND | o1 | ctx 25 | n 10 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.59e-14 / 2.59e-14 | slack +0.0296649 | holds
+   cat | NAND | o2 | ctx 25 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0129617 | holds
+   cat | NAND | o3 | ctx 25 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0222067 | holds
+   cat | NAND | o4 | ctx 25 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0162411 | holds
+   cat | NAND | o5 | ctx 25 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0400676 | holds
+   cat | NAND | r | ctx 25 | n 10 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.59e-14 / 2.59e-14 | slack +0.0002783 | holds
+   cat | const one | w0 | ctx 5 | n 4 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 4.83e-15 / 4.83e-15 | slack +0.2300286 | holds
+   cat | const one | w1 | ctx 5 | n 5 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 6.04e-15 / 6.04e-15 | slack +0.2451166 | holds
+   cat | const one | w10 | ctx 5 | n 6 | dc 5.07e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0276921 | holds
+   cat | const one | w11 | ctx 5 | n 6 | dc 5.21e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0265121 | holds
+   cat | const one | w12 | ctx 5 | n 6 | dc 5.21e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0231537 | holds
+   cat | const one | w13 | ctx 5 | n 6 | dc 5.21e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0280258 | holds
+   cat | const one | w14 | ctx 5 | n 6 | dc 5.21e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0055965 | holds
+   cat | const one | w2 | ctx 5 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0301142 | holds
+   cat | const one | w3 | ctx 5 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0258397 | holds
+   cat | const one | w4 | ctx 5 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0288783 | holds
+   cat | const one | w5 | ctx 5 | n 6 | dc 2.75e-15 | rmin 1.0000 / 1.0000 | dgeo 9.80e-15 / 9.80e-15 | slack +0.0265253 | holds
+   cat | const one | w6 | ctx 5 | n 6 | dc 2.75e-15 | rmin 1.0000 / 1.0000 | dgeo 9.80e-15 / 9.80e-15 | slack +0.0241032 | holds
+   cat | const one | w7 | ctx 5 | n 6 | dc 2.75e-15 | rmin 1.0000 / 1.0000 | dgeo 9.80e-15 / 9.80e-15 | slack +0.0288921 | holds
+   cat | const one | w8 | ctx 5 | n 6 | dc 2.75e-15 | rmin 1.0000 / 1.0000 | dgeo 9.80e-15 / 9.80e-15 | slack +0.0264604 | holds
+   cat | const one | w9 | ctx 5 | n 6 | dc 5.07e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0235387 | holds
+   cat | const zero | w0 | ctx 5 | n 4 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 4.83e-15 / 4.83e-15 | slack +0.1236092 | holds
+   cat | const zero | w1 | ctx 5 | n 5 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 6.04e-15 / 6.04e-15 | slack +0.0931740 | holds
+   cat | const zero | w10 | ctx 5 | n 6 | dc 5.07e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0276921 | holds
+   cat | const zero | w11 | ctx 5 | n 6 | dc 5.21e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0265121 | holds
+   cat | const zero | w12 | ctx 5 | n 6 | dc 5.21e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0231537 | holds
+   cat | const zero | w13 | ctx 5 | n 6 | dc 5.21e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0280258 | holds
+   cat | const zero | w14 | ctx 5 | n 6 | dc 5.21e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0055965 | holds
+   cat | const zero | w2 | ctx 5 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0286430 | holds
+   cat | const zero | w3 | ctx 5 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0250411 | holds
+   cat | const zero | w4 | ctx 5 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0288783 | holds
+   cat | const zero | w5 | ctx 5 | n 6 | dc 2.75e-15 | rmin 1.0000 / 1.0000 | dgeo 9.80e-15 / 9.80e-15 | slack +0.0265253 | holds
+   cat | const zero | w6 | ctx 5 | n 6 | dc 2.75e-15 | rmin 1.0000 / 1.0000 | dgeo 9.80e-15 / 9.80e-15 | slack +0.0241032 | holds
+   cat | const zero | w7 | ctx 5 | n 6 | dc 2.75e-15 | rmin 1.0000 / 1.0000 | dgeo 9.80e-15 / 9.80e-15 | slack +0.0288921 | holds
+   cat | const zero | w8 | ctx 5 | n 6 | dc 2.75e-15 | rmin 1.0000 / 1.0000 | dgeo 9.80e-15 / 9.80e-15 | slack +0.0264604 | holds
+   cat | const zero | w9 | ctx 5 | n 6 | dc 5.07e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0235387 | holds
+   cat | delay W->E +1 macro | w0 | ctx 6 | n 7 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.84e-14 / 1.84e-14 | slack +0.0339703 | holds
+   cat | delay W->E +1 macro | w1 | ctx 6 | n 7 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.84e-14 / 1.84e-14 | slack +0.0149462 | holds
+   cat | delay W->E +1 macro | w10 | ctx 6 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0331690 | holds
+   cat | delay W->E +1 macro | w11 | ctx 6 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0356888 | holds
+   cat | delay W->E +1 macro | w12 | ctx 6 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0379702 | holds
+   cat | delay W->E +1 macro | w13 | ctx 6 | n 7 | dc 2.82e-15 | rmin 1.0000 / 1.0000 | dgeo 1.17e-14 / 1.17e-14 | slack +0.0165824 | holds
+   cat | delay W->E +1 macro | w14 | ctx 6 | n 6 | dc 2.82e-15 | rmin 1.0000 / 1.0000 | dgeo 1.01e-14 / 1.01e-14 | slack +0.0372558 | holds
+   cat | delay W->E +1 macro | w15 | ctx 6 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0399265 | holds
+   cat | delay W->E +1 macro | w16 | ctx 6 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0187005 | holds
+   cat | delay W->E +1 macro | w17 | ctx 6 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0092836 | holds
+   cat | delay W->E +1 macro | w2 | ctx 6 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0323226 | holds
+   cat | delay W->E +1 macro | w3 | ctx 6 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0340631 | holds
+   cat | delay W->E +1 macro | w4 | ctx 6 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0373329 | holds
+   cat | delay W->E +1 macro | w5 | ctx 6 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0201444 | holds
+   cat | delay W->E +1 macro | w6 | ctx 6 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0369877 | holds
+   cat | delay W->E +1 macro | w7 | ctx 6 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0222990 | holds
+   cat | delay W->E +1 macro | w8 | ctx 6 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0382562 | holds
+   cat | delay W->E +1 macro | w9 | ctx 6 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0159436 | holds
+   cat | fan-out W->E,N | f0 | ctx 9 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0212331 | holds
+   cat | fan-out W->E,N | f1 | ctx 9 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0115287 | holds
+   cat | fan-out W->E,N | f2 | ctx 9 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0249236 | holds
+   cat | fan-out W->E,N | f3 | ctx 9 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0224184 | holds
+   cat | fan-out W->E,N | f4 | ctx 9 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0209737 | holds
+   cat | fan-out W->E,N | f5 | ctx 9 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0288114 | holds
+   cat | fan-out W->E,N | f6 | ctx 9 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0131593 | holds
+   cat | fan-out W->E,N | f7 | ctx 9 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0196397 | holds
+   cat | fan-out W->E,N | f8 | ctx 9 | n 7 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.27e-14 / 1.27e-14 | slack +0.0148883 | holds
+   cat | fan-out W->E,N | f9 | ctx 9 | n 7 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.27e-14 / 1.27e-14 | slack +0.0191485 | holds
+   cat | fan-out W->E,N | w0 | ctx 9 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0341065 | holds
+   cat | fan-out W->E,N | w1 | ctx 9 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0174092 | holds
+   cat | fan-out W->E,N | w10 | ctx 9 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0162610 | holds
+   cat | fan-out W->E,N | w11 | ctx 9 | n 6 | dc 2.82e-15 | rmin 1.0000 / 1.0000 | dgeo 1.01e-14 / 1.01e-14 | slack +0.0354383 | holds
+   cat | fan-out W->E,N | w12 | ctx 9 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0394544 | holds
+   cat | fan-out W->E,N | w13 | ctx 9 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0182677 | holds
+   cat | fan-out W->E,N | w14 | ctx 9 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0088919 | holds
+   cat | fan-out W->E,N | w2 | ctx 9 | n 6 | dc 2.72e-15 | rmin 1.0000 / 1.0000 | dgeo 9.70e-15 / 9.70e-15 | slack +0.0354629 | holds
+   cat | fan-out W->E,N | w3 | ctx 9 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0366026 | holds
+   cat | fan-out W->E,N | w4 | ctx 9 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0167702 | holds
+   cat | fan-out W->E,N | w5 | ctx 9 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0348793 | holds
+   cat | fan-out W->E,N | w6 | ctx 9 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0303626 | holds
+   cat | fan-out W->E,N | w7 | ctx 9 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0198790 | holds
+   cat | fan-out W->E,N | w8 | ctx 9 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0363133 | holds
+   cat | fan-out W->E,N | w9 | ctx 9 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0430551 | holds
+   cat | parity E->W | w0 | ctx 8 | n 7 | dc 6.46e-15 | rmin 1.0000 / 1.0000 | dgeo 2.26e-14 / 2.26e-14 | slack +0.0340598 | holds
+   cat | parity E->W | w1 | ctx 8 | n 7 | dc 6.46e-15 | rmin 1.0000 / 1.0000 | dgeo 2.30e-14 / 2.30e-14 | slack +0.0149598 | holds
+   cat | parity E->W | w10 | ctx 8 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0190126 | holds
+   cat | parity E->W | w11 | ctx 8 | n 6 | dc 6.75e-15 | rmin 1.0000 / 1.0000 | dgeo 2.40e-14 / 2.40e-14 | slack +0.0346258 | holds
+   cat | parity E->W | w12 | ctx 8 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0201983 | holds
+   cat | parity E->W | w13 | ctx 8 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0342575 | holds
+   cat | parity E->W | w14 | ctx 8 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0205738 | holds
+   cat | parity E->W | w15 | ctx 8 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0242902 | holds
+   cat | parity E->W | w16 | ctx 8 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0211684 | holds
+   cat | parity E->W | w17 | ctx 8 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0153603 | holds
+   cat | parity E->W | w18 | ctx 8 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0355822 | holds
+   cat | parity E->W | w19 | ctx 8 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0268427 | holds
+   cat | parity E->W | w2 | ctx 8 | n 6 | dc 6.46e-15 | rmin 1.0000 / 1.0000 | dgeo 2.30e-14 / 2.30e-14 | slack +0.0321146 | holds
+   cat | parity E->W | w20 | ctx 8 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0227416 | holds
+   cat | parity E->W | w21 | ctx 8 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0140487 | holds
+   cat | parity E->W | w22 | ctx 8 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0312688 | holds
+   cat | parity E->W | w23 | ctx 8 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0365457 | holds
+   cat | parity E->W | w24 | ctx 8 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0364499 | holds
+   cat | parity E->W | w25 | ctx 8 | n 7 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.72e-14 / 1.72e-14 | slack +0.0149638 | holds
+   cat | parity E->W | w26 | ctx 8 | n 6 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.48e-14 / 1.48e-14 | slack +0.0350573 | holds
+   cat | parity E->W | w27 | ctx 8 | n 7 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.27e-14 / 1.27e-14 | slack +0.0368728 | holds
+   cat | parity E->W | w28 | ctx 8 | n 7 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.27e-14 / 1.27e-14 | slack +0.0096132 | holds
+   cat | parity E->W | w29 | ctx 8 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0309877 | holds
+   cat | parity E->W | w3 | ctx 8 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0345776 | holds
+   cat | parity E->W | w30 | ctx 8 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0361047 | holds
+   cat | parity E->W | w31 | ctx 8 | n 7 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.27e-14 / 1.27e-14 | slack +0.0227242 | holds
+   cat | parity E->W | w32 | ctx 8 | n 7 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.27e-14 / 1.27e-14 | slack +0.0189517 | holds
+   cat | parity E->W | w33 | ctx 8 | n 6 | dc 2.82e-15 | rmin 1.0000 / 1.0000 | dgeo 1.01e-14 / 1.01e-14 | slack +0.0186383 | holds
+   cat | parity E->W | w34 | ctx 8 | n 6 | dc 2.82e-15 | rmin 1.0000 / 1.0000 | dgeo 1.01e-14 / 1.01e-14 | slack +0.0233778 | holds
+   cat | parity E->W | w35 | ctx 8 | n 6 | dc 2.72e-15 | rmin 1.0000 / 1.0000 | dgeo 9.70e-15 / 9.70e-15 | slack +0.0213759 | holds
+   cat | parity E->W | w36 | ctx 8 | n 6 | dc 4.28e-15 | rmin 1.0000 / 1.0000 | dgeo 1.53e-14 / 1.53e-14 | slack +0.0181288 | holds
+   cat | parity E->W | w37 | ctx 8 | n 6 | dc 4.28e-15 | rmin 1.0000 / 1.0000 | dgeo 1.53e-14 / 1.53e-14 | slack +0.0356886 | holds
+   cat | parity E->W | w38 | ctx 8 | n 6 | dc 4.28e-15 | rmin 1.0000 / 1.0000 | dgeo 1.53e-14 / 1.53e-14 | slack +0.0206113 | holds
+   cat | parity E->W | w4 | ctx 8 | n 7 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.68e-14 / 3.68e-14 | slack +0.0370274 | holds
+   cat | parity E->W | w5 | ctx 8 | n 7 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.68e-14 / 3.68e-14 | slack +0.0201965 | holds
+   cat | parity E->W | w6 | ctx 8 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0368169 | holds
+   cat | parity E->W | w7 | ctx 8 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0228562 | holds
+   cat | parity E->W | w8 | ctx 8 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0251265 | holds
+   cat | parity E->W | w9 | ctx 8 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0220856 | holds
+   cat | parity N->S | w0 | ctx 10 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0181404 | holds
+   cat | parity N->S | w1 | ctx 10 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0387473 | holds
+   cat | parity N->S | w10 | ctx 10 | n 7 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.68e-14 / 3.68e-14 | slack +0.0295722 | holds
+   cat | parity N->S | w11 | ctx 10 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0129184 | holds
+   cat | parity N->S | w12 | ctx 10 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0218146 | holds
+   cat | parity N->S | w13 | ctx 10 | n 7 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.72e-14 / 2.72e-14 | slack +0.0183925 | holds
+   cat | parity N->S | w14 | ctx 10 | n 7 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.72e-14 / 2.72e-14 | slack +0.0415018 | holds
+   cat | parity N->S | w15 | ctx 10 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0258109 | holds
+   cat | parity N->S | w16 | ctx 10 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0281055 | holds
+   cat | parity N->S | w17 | ctx 10 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0071498 | holds
+   cat | parity N->S | w2 | ctx 10 | n 7 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.68e-14 / 3.68e-14 | slack +0.0269621 | holds
+   cat | parity N->S | w3 | ctx 10 | n 7 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.68e-14 / 3.68e-14 | slack +0.0287325 | holds
+   cat | parity N->S | w4 | ctx 10 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0128438 | holds
+   cat | parity N->S | w5 | ctx 10 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0230303 | holds
+   cat | parity N->S | w6 | ctx 10 | n 7 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.68e-14 / 3.68e-14 | slack +0.0171984 | holds
+   cat | parity N->S | w7 | ctx 10 | n 7 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.68e-14 / 3.68e-14 | slack +0.0281411 | holds
+   cat | parity N->S | w8 | ctx 10 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0241275 | holds
+   cat | parity N->S | w9 | ctx 10 | n 7 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.68e-14 / 3.68e-14 | slack +0.0228595 | holds
+   cat | parity S->N | w0 | ctx 20 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0173191 | holds
+   cat | parity S->N | w1 | ctx 20 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0375724 | holds
+   cat | parity S->N | w10 | ctx 20 | n 7 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.35e-14 / 2.35e-14 | slack +0.0304831 | holds
+   cat | parity S->N | w11 | ctx 20 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0146404 | holds
+   cat | parity S->N | w12 | ctx 20 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0221163 | holds
+   cat | parity S->N | w13 | ctx 20 | n 7 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.35e-14 / 2.35e-14 | slack +0.0181409 | holds
+   cat | parity S->N | w14 | ctx 20 | n 7 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.35e-14 / 2.35e-14 | slack +0.0410403 | holds
+   cat | parity S->N | w15 | ctx 20 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 1.68e-14 / 1.68e-14 | slack +0.0246410 | holds
+   cat | parity S->N | w16 | ctx 20 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 1.34e-14 / 1.34e-14 | slack +0.0265532 | holds
+   cat | parity S->N | w17 | ctx 20 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0051380 | holds
+   cat | parity S->N | w2 | ctx 20 | n 7 | dc 6.39e-15 | rmin 1.0000 / 1.0000 | dgeo 2.66e-14 / 2.66e-14 | slack +0.0263288 | holds
+   cat | parity S->N | w3 | ctx 20 | n 7 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.32e-14 / 1.32e-14 | slack +0.0278851 | holds
+   cat | parity S->N | w4 | ctx 20 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0120467 | holds
+   cat | parity S->N | w5 | ctx 20 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0233566 | holds
+   cat | parity S->N | w6 | ctx 20 | n 7 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.32e-14 / 1.32e-14 | slack +0.0172560 | holds
+   cat | parity S->N | w7 | ctx 20 | n 7 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.32e-14 / 1.32e-14 | slack +0.0285209 | holds
+   cat | parity S->N | w8 | ctx 20 | n 6 | dc 3.25e-15 | rmin 1.0000 / 1.0000 | dgeo 1.16e-14 / 1.16e-14 | slack +0.0257420 | holds
+   cat | parity S->N | w9 | ctx 20 | n 7 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.35e-14 / 2.35e-14 | slack +0.0238400 | holds
+   cat | parity W->E | w0 | ctx 17 | n 7 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.84e-14 / 1.84e-14 | slack +0.0331527 | holds
+   cat | parity W->E | w1 | ctx 17 | n 7 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.84e-14 / 1.84e-14 | slack +0.0133975 | holds
+   cat | parity W->E | w10 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0370835 | holds
+   cat | parity W->E | w11 | ctx 17 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0214422 | holds
+   cat | parity W->E | w12 | ctx 17 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0367004 | holds
+   cat | parity W->E | w13 | ctx 17 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0216848 | holds
+   cat | parity W->E | w14 | ctx 17 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0382638 | holds
+   cat | parity W->E | w15 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0169649 | holds
+   cat | parity W->E | w16 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0351222 | holds
+   cat | parity W->E | w17 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0370231 | holds
+   cat | parity W->E | w18 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0213750 | holds
+   cat | parity W->E | w19 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0353193 | holds
+   cat | parity W->E | w2 | ctx 17 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0300803 | holds
+   cat | parity W->E | w20 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0218751 | holds
+   cat | parity W->E | w21 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0244874 | holds
+   cat | parity W->E | w22 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0206663 | holds
+   cat | parity W->E | w23 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0129064 | holds
+   cat | parity W->E | w24 | ctx 17 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0332523 | holds
+   cat | parity W->E | w25 | ctx 17 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0243723 | holds
+   cat | parity W->E | w26 | ctx 17 | n 7 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.81e-14 / 1.81e-14 | slack +0.0204296 | holds
+   cat | parity W->E | w27 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0149117 | holds
+   cat | parity W->E | w28 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0359166 | holds
+   cat | parity W->E | w29 | ctx 17 | n 6 | dc 5.52e-15 | rmin 1.0000 / 1.0000 | dgeo 1.97e-14 / 1.97e-14 | slack +0.0288873 | holds
+   cat | parity W->E | w3 | ctx 17 | n 9 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0340080 | holds
+   cat | parity W->E | w30 | ctx 17 | n 6 | dc 6.68e-15 | rmin 1.0000 / 1.0000 | dgeo 2.38e-14 / 2.38e-14 | slack +0.0245086 | holds
+   cat | parity W->E | w31 | ctx 17 | n 6 | dc 6.68e-15 | rmin 1.0000 / 1.0000 | dgeo 2.38e-14 / 2.38e-14 | slack +0.0146473 | holds
+   cat | parity W->E | w32 | ctx 17 | n 6 | dc 6.68e-15 | rmin 1.0000 / 1.0000 | dgeo 2.38e-14 / 2.38e-14 | slack +0.0328233 | holds
+   cat | parity W->E | w33 | ctx 17 | n 7 | dc 6.68e-15 | rmin 1.0000 / 1.0000 | dgeo 2.78e-14 / 2.78e-14 | slack +0.0376741 | holds
+   cat | parity W->E | w34 | ctx 17 | n 7 | dc 6.68e-15 | rmin 1.0000 / 1.0000 | dgeo 2.78e-14 / 2.78e-14 | slack +0.0111738 | holds
+   cat | parity W->E | w35 | ctx 17 | n 6 | dc 6.68e-15 | rmin 1.0000 / 1.0000 | dgeo 2.38e-14 / 2.38e-14 | slack +0.0317519 | holds
+   cat | parity W->E | w36 | ctx 17 | n 6 | dc 6.68e-15 | rmin 1.0000 / 1.0000 | dgeo 2.38e-14 / 2.38e-14 | slack +0.0360362 | holds
+   cat | parity W->E | w37 | ctx 17 | n 7 | dc 6.68e-15 | rmin 1.0000 / 1.0000 | dgeo 2.78e-14 / 2.78e-14 | slack +0.0222249 | holds
+   cat | parity W->E | w38 | ctx 17 | n 7 | dc 6.68e-15 | rmin 1.0000 / 1.0000 | dgeo 2.78e-14 / 2.78e-14 | slack +0.0187499 | holds
+   cat | parity W->E | w39 | ctx 17 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0173852 | holds
+   cat | parity W->E | w4 | ctx 17 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0221304 | holds
+   cat | parity W->E | w40 | ctx 17 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0349234 | holds
+   cat | parity W->E | w41 | ctx 17 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0198223 | holds
+   cat | parity W->E | w5 | ctx 17 | n 8 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 2.07e-14 / 2.07e-14 | slack +0.0183051 | holds
+   cat | parity W->E | w6 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0171094 | holds
+   cat | parity W->E | w7 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0356569 | holds
+   cat | parity W->E | w8 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0158283 | holds
+   cat | parity W->E | w9 | ctx 17 | n 6 | dc 4.36e-15 | rmin 1.0000 / 1.0000 | dgeo 1.55e-14 / 1.55e-14 | slack +0.0358984 | holds
+   cat | turn S->E | w0 | ctx 12 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0189855 | holds
+   cat | turn S->E | w1 | ctx 12 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0273670 | holds
+   cat | turn S->E | w10 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0185328 | holds
+   cat | turn S->E | w11 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0376585 | holds
+   cat | turn S->E | w12 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0403154 | holds
+   cat | turn S->E | w13 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0192474 | holds
+   cat | turn S->E | w14 | ctx 12 | n 6 | dc 3.93e-15 | rmin 1.0000 / 1.0000 | dgeo 1.40e-14 / 1.40e-14 | slack +0.0096203 | holds
+   cat | turn S->E | w2 | ctx 12 | n 6 | dc 6.39e-15 | rmin 1.0000 / 1.0000 | dgeo 2.28e-14 / 2.28e-14 | slack +0.0250070 | holds
+   cat | turn S->E | w3 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0201215 | holds
+   cat | turn S->E | w4 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0379355 | holds
+   cat | turn S->E | w5 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0232991 | holds
+   cat | turn S->E | w6 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0399156 | holds
+   cat | turn S->E | w7 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0201585 | holds
+   cat | turn S->E | w8 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0375701 | holds
+   cat | turn S->E | w9 | ctx 12 | n 6 | dc 3.18e-15 | rmin 1.0000 / 1.0000 | dgeo 1.13e-14 / 1.13e-14 | slack +0.0399609 | holds
+   cat | turn W->N | w0 | ctx 14 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0343512 | holds
+   cat | turn W->N | w1 | ctx 14 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0178320 | holds
+   cat | turn W->N | w10 | ctx 14 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0278207 | holds
+   cat | turn W->N | w11 | ctx 14 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0246425 | holds
+   cat | turn W->N | w12 | ctx 14 | n 7 | dc 2.82e-15 | rmin 1.0000 / 1.0000 | dgeo 1.17e-14 / 1.17e-14 | slack +0.0219056 | holds
+   cat | turn W->N | w13 | ctx 14 | n 7 | dc 2.82e-15 | rmin 1.0000 / 1.0000 | dgeo 1.17e-14 / 1.17e-14 | slack +0.0297994 | holds
+   cat | turn W->N | w14 | ctx 14 | n 6 | dc 2.82e-15 | rmin 1.0000 / 1.0000 | dgeo 1.01e-14 / 1.01e-14 | slack +0.0138596 | holds
+   cat | turn W->N | w15 | ctx 14 | n 6 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0200815 | holds
+   cat | turn W->N | w16 | ctx 14 | n 7 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.27e-14 / 1.27e-14 | slack +0.0153876 | holds
+   cat | turn W->N | w17 | ctx 14 | n 7 | dc 3.05e-15 | rmin 1.0000 / 1.0000 | dgeo 1.27e-14 / 1.27e-14 | slack +0.0195140 | holds
+   cat | turn W->N | w2 | ctx 14 | n 6 | dc 2.72e-15 | rmin 1.0000 / 1.0000 | dgeo 9.70e-15 / 9.70e-15 | slack +0.0363567 | holds
+   cat | turn W->N | w3 | ctx 14 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0372319 | holds
+   cat | turn W->N | w4 | ctx 14 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0184640 | holds
+   cat | turn W->N | w5 | ctx 14 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0367560 | holds
+   cat | turn W->N | w6 | ctx 14 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0310027 | holds
+   cat | turn W->N | w7 | ctx 14 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0146590 | holds
+   cat | turn W->N | w8 | ctx 14 | n 6 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.14e-14 / 1.14e-14 | slack +0.0235491 | holds
+   cat | turn W->N | w9 | ctx 14 | n 7 | dc 3.20e-15 | rmin 1.0000 / 1.0000 | dgeo 1.33e-14 / 1.33e-14 | slack +0.0169243 | holds
+   cat | turn W->S | w0 | ctx 6 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0353301 | holds
+   cat | turn W->S | w1 | ctx 6 | n 6 | dc 4.43e-15 | rmin 1.0000 / 1.0000 | dgeo 1.58e-14 / 1.58e-14 | slack +0.0184547 | holds
+   cat | turn W->S | w10 | ctx 6 | n 6 | dc 2.11e-15 | rmin 1.0000 / 1.0000 | dgeo 7.51e-15 / 7.51e-15 | slack +0.0283599 | holds
+   cat | turn W->S | w11 | ctx 6 | n 6 | dc 2.18e-15 | rmin 1.0000 / 1.0000 | dgeo 7.76e-15 / 7.76e-15 | slack +0.0064656 | holds
+   cat | turn W->S | w2 | ctx 6 | n 6 | dc 2.72e-15 | rmin 1.0000 / 1.0000 | dgeo 9.70e-15 / 9.70e-15 | slack +0.0373660 | holds
+   cat | turn W->S | w3 | ctx 6 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0380144 | holds
+   cat | turn W->S | w4 | ctx 6 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0231554 | holds
+   cat | turn W->S | w5 | ctx 6 | n 6 | dc 2.03e-15 | rmin 1.0000 / 1.0000 | dgeo 7.25e-15 / 7.25e-15 | slack +0.0382556 | holds
+   cat | turn W->S | w6 | ctx 6 | n 6 | dc 2.11e-15 | rmin 1.0000 / 1.0000 | dgeo 7.51e-15 / 7.51e-15 | slack +0.0253433 | holds
+   cat | turn W->S | w7 | ctx 6 | n 6 | dc 2.11e-15 | rmin 1.0000 / 1.0000 | dgeo 7.51e-15 / 7.51e-15 | slack +0.0262942 | holds
+   cat | turn W->S | w8 | ctx 6 | n 6 | dc 2.11e-15 | rmin 1.0000 / 1.0000 | dgeo 7.51e-15 / 7.51e-15 | slack +0.0248439 | holds
+   cat | turn W->S | w9 | ctx 6 | n 6 | dc 2.11e-15 | rmin 1.0000 / 1.0000 | dgeo 7.51e-15 / 7.51e-15 | slack +0.0236796 | holds
+   cat | wire E->W | w0 | ctx 20 | n 6 | dc 6.46e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0342740 | holds
+   cat | wire E->W | w1 | ctx 20 | n 6 | dc 6.46e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0181875 | holds
+   cat | wire E->W | w10 | ctx 20 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0176275 | holds
+   cat | wire E->W | w11 | ctx 20 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0375707 | holds
+   cat | wire E->W | w12 | ctx 20 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0398479 | holds
+   cat | wire E->W | w13 | ctx 20 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0187991 | holds
+   cat | wire E->W | w14 | ctx 20 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0101807 | holds
+   cat | wire E->W | w2 | ctx 20 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0369910 | holds
+   cat | wire E->W | w3 | ctx 20 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0382800 | holds
+   cat | wire E->W | w4 | ctx 20 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0184521 | holds
+   cat | wire E->W | w5 | ctx 20 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0370195 | holds
+   cat | wire E->W | w6 | ctx 20 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0395664 | holds
+   cat | wire E->W | w7 | ctx 20 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0186255 | holds
+   cat | wire E->W | w8 | ctx 20 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0371114 | holds
+   cat | wire E->W | w9 | ctx 20 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0392681 | holds
+   cat | wire N->S | w0 | ctx 26 | n 6 | dc 6.46e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0205836 | holds
+   cat | wire N->S | w1 | ctx 26 | n 6 | dc 6.46e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0291508 | holds
+   cat | wire N->S | w10 | ctx 26 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0282228 | holds
+   cat | wire N->S | w11 | ctx 26 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0269245 | holds
+   cat | wire N->S | w12 | ctx 26 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0242375 | holds
+   cat | wire N->S | w13 | ctx 26 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0295085 | holds
+   cat | wire N->S | w14 | ctx 26 | n 6 | dc 5.44e-15 | rmin 1.0000 / 1.0000 | dgeo 1.94e-14 / 1.94e-14 | slack +0.0075790 | holds
+   cat | wire N->S | w2 | ctx 26 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0270044 | holds
+   cat | wire N->S | w3 | ctx 26 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0235578 | holds
+   cat | wire N->S | w4 | ctx 26 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0289037 | holds
+   cat | wire N->S | w5 | ctx 26 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0266513 | holds
+   cat | wire N->S | w6 | ctx 26 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0244114 | holds
+   cat | wire N->S | w7 | ctx 26 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0292033 | holds
+   cat | wire N->S | w8 | ctx 26 | n 6 | dc 8.85e-15 | rmin 1.0000 / 1.0000 | dgeo 3.16e-14 / 3.16e-14 | slack +0.0265144 | holds
+   cat | wire N->S | w9 | ctx 26 | n 6 | dc 6.53e-15 | rmin 1.0000 / 1.0000 | dgeo 2.33e-14 / 2.33e-14 | slack +0.0239876 | holds
+   cat | wire S->N | w0 | ctx 258 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0197212 | holds
+   cat | wire S->N | w1 | ctx 258 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0273897 | holds
+   cat | wire S->N | w10 | ctx 258 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0275073 | holds
+   cat | wire S->N | w11 | ctx 258 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0263911 | holds
+   cat | wire S->N | w12 | ctx 258 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0230676 | holds
+   cat | wire S->N | w13 | ctx 258 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0277945 | holds
+   cat | wire S->N | w14 | ctx 258 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 1.86e-14 / 1.86e-14 | slack +0.0055671 | holds
+   cat | wire S->N | w2 | ctx 258 | n 6 | dc 6.39e-15 | rmin 1.0000 / 1.0000 | dgeo 2.28e-14 / 2.28e-14 | slack +0.0263408 | holds
+   cat | wire S->N | w3 | ctx 258 | n 6 | dc 5.57e-15 | rmin 1.0000 / 1.0000 | dgeo 1.99e-14 / 1.99e-14 | slack +0.0228160 | holds
+   cat | wire S->N | w4 | ctx 258 | n 6 | dc 5.57e-15 | rmin 1.0000 / 1.0000 | dgeo 1.99e-14 / 1.99e-14 | slack +0.0279454 | holds
+   cat | wire S->N | w5 | ctx 258 | n 6 | dc 5.57e-15 | rmin 1.0000 / 1.0000 | dgeo 1.99e-14 / 1.99e-14 | slack +0.0262320 | holds
+   cat | wire S->N | w6 | ctx 258 | n 6 | dc 5.57e-15 | rmin 1.0000 / 1.0000 | dgeo 1.99e-14 / 1.99e-14 | slack +0.0236837 | holds
+   cat | wire S->N | w7 | ctx 258 | n 6 | dc 5.57e-15 | rmin 1.0000 / 1.0000 | dgeo 1.99e-14 / 1.99e-14 | slack +0.0285476 | holds
+   cat | wire S->N | w8 | ctx 258 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0263086 | holds
+   cat | wire S->N | w9 | ctx 258 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0233167 | holds
+   cat | wire W->E | w0 | ctx 286 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0346454 | holds
+   cat | wire W->E | w1 | ctx 286 | n 6 | dc 8.78e-15 | rmin 1.0000 / 1.0000 | dgeo 3.13e-14 / 3.13e-14 | slack +0.0179756 | holds
+   cat | wire W->E | w10 | ctx 286 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0181371 | holds
+   cat | wire W->E | w11 | ctx 286 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0369235 | holds
+   cat | wire W->E | w12 | ctx 286 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 1.68e-14 / 1.68e-14 | slack +0.0388692 | holds
+   cat | wire W->E | w13 | ctx 286 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 1.34e-14 / 1.34e-14 | slack +0.0177610 | holds
+   cat | wire W->E | w14 | ctx 286 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 1.09e-14 / 1.09e-14 | slack +0.0081014 | holds
+   cat | wire W->E | w2 | ctx 286 | n 6 | dc 6.39e-15 | rmin 1.0000 / 1.0000 | dgeo 2.28e-14 / 2.28e-14 | slack +0.0366228 | holds
+   cat | wire W->E | w3 | ctx 286 | n 6 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.48e-14 / 1.48e-14 | slack +0.0383921 | holds
+   cat | wire W->E | w4 | ctx 286 | n 6 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.48e-14 / 1.48e-14 | slack +0.0184039 | holds
+   cat | wire W->E | w5 | ctx 286 | n 6 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.48e-14 / 1.48e-14 | slack +0.0366271 | holds
+   cat | wire W->E | w6 | ctx 286 | n 6 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.48e-14 / 1.48e-14 | slack +0.0398102 | holds
+   cat | wire W->E | w7 | ctx 286 | n 6 | dc 4.14e-15 | rmin 1.0000 / 1.0000 | dgeo 1.48e-14 / 1.48e-14 | slack +0.0191606 | holds
+   cat | wire W->E | w8 | ctx 286 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0369136 | holds
+   cat | wire W->E | w9 | ctx 286 | n 6 | dc 5.64e-15 | rmin 1.0000 / 1.0000 | dgeo 2.01e-14 / 2.01e-14 | slack +0.0395907 | holds
+
+total 161 s

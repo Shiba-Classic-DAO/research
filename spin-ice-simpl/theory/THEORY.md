@@ -18,8 +18,9 @@ proof draft with an explicit gap table (`PROOF.md`), the crossing block certifie
 under a spacer contract, and an XOR with crossings certified at island level with one fixed
 threshold per tile island, an exact far-field bound for every legal layout, and a written
 layout theorem (`PROOF2.md`), the offset plateau proved and computed, and patch coverage
-computed, rounding handled, and a consolidated proof text (`PROOF3.md`). Open: the crossing-block
-offsets between the certified range and the plateau, two argued steps, and a machine check.
+computed, rounding handled, a consolidated proof text (`PROOF3.md`), and the last offset gap and
+argued steps computed (thirteenth round). What remains is outside review and a machine check: the
+proofs are written by hand and the computations are Python.
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -645,6 +646,24 @@ conditional on: NAND-CVP being P-complete (cited); a newly found gap, the crossi
 +51 … +66 and −39 … −45, which lie between the certified range (−36 … +48) and the proved plateau
 (+69 / −48) and are covered by nothing yet; the plateau on junction contexts (argued); the geometry
 term of the rounding (argued); and the finite computations being correct as run.
+
+### Thirteenth round (9 December 2026): the offset gap closed, junctions and geometry computed
+
+**Offset gap and junctions** (`gapclose.md`/`.py`, output `gapclose-2026-12-09.txt`; full run by the
+main loop, 1 h 55 min). The 52 block contexts between the certified range and the plateau (δ = −48 …
+−36 and +48 … +69, all four spacer pairs) hold on every island against the fixed variant thresholds
+and the exact far field (smallest slack +0.00167). The plateau lemma holds on all 36 junction sides.
+Controls fail; one control first looked only at islands already on their plateau and could not
+fire, and was extended before the full run. H5-gap closed, H5-J computed.
+
+**Geometry term** (`geo.md`/`.py`, output `geo-2026-12-09.txt`; run once by its strand, 161 s). Over
+all 246 certified context builds and 536 islands: largest coordinate deviation 5.4e-14, largest
+geometry bound 3.7e-12, each island checked against its own slack, 0 failures. Inflating the
+deviation breaks the check from about 1e-4 on. H6-geo computed.
+
+With this round, Theorem 0 of `PROOF3.md` depends only on NAND-CVP being P-complete (cited, standard)
+and on the finite computations being correct as run (not machine-checked). The written proofs are
+not machine-checked either.
 
 ## Open steps
 
