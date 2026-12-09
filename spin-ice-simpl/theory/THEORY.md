@@ -16,8 +16,9 @@ rules and a far-field sum (float) that holds on the tile grid for the catalogue,
 with real crossing blocks whose XOR certifies at island level with per-instance thresholds, and a
 proof draft with an explicit gap table (`PROOF.md`), the crossing block certified as two tiles
 under a spacer contract, and an XOR with crossings certified at island level with one fixed
-threshold per tile island. Open: a far-field bound for arbitrary layouts with blocks (exact, not
-float), the argued steps computed or proved, and the layout's correctness as a theorem.
+threshold per tile island, an exact far-field bound for every legal layout, and a written
+layout theorem (`PROOF2.md`). Open: the argued steps (patch coverage, offset plateau, mask
+completeness, rounding), and a machine check of the proofs.
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -582,6 +583,28 @@ the variant thresholds, catalogue islands with `certify_local3`'s thresholds, th
 sum (float). 0 failures; smallest slack +0.0052 (crossing), NAND reader +0.0064. The eighth
 round's Xv3 split was an artefact of using r = 3 for block islands. Not run: the half adder at
 island level.
+
+### Tenth round (9 December 2026): exact far field, layout theorem, second proof draft
+
+Two strands; the far-field run was re-run by the main loop with identical output (apart from timings).
+
+**Exact far field** (`farfield_exact.md`/`.py`, output `farfield-exact-2026-12-09.txt`). A written
+lemma bounds the far field of every island by its own tile outside the patch, a per-cell worst case
+over the options rules A0–A5 and KEEP_CLEAR allow in 8 rings, the frozen sources, and a closed-form
+tail. Everything is computed in outward-rounded interval arithmetic and compared in exact fractions.
+(H_far) holds for all 326 catalogue islands and all 105 block islands of both variants; the thinnest
+is the NAND reader at +0.0002783 (equal to the float value to 7 digits), then Xv3 at +0.00167. Four
+controls fail: dropping A0/A1/A5, patch radius 3 in the block, no σ(S) contract, a 4.5L cell pitch.
+Imported, not proved: that the allowed-option masks are complete for every legal layout.
+
+**Second proof draft** (`PROOF2.md`). Fills the crossing and layout placeholders of `PROOF.md`,
+proves the layout theorem for `layout4` (lemmas L0–L10, each checker assertion mapped to a lemma),
+proves the per-island radius (Theorems 3′, 4′), and resolves the 14 listed inconsistencies, adding
+nine new ones. It found a real error: with crossings the read-out polarity depends on the circuit;
+appending NAND(o, o) as the last gate fixes it. Status of the twelve hypotheses: four proved, one
+computed, five argued (coverage of patches, offset plateau up to the offsets of several hundred the
+layout produces, dyadic geometry and rounding of J, constant as late input, a start-state detail),
+one cited (NAND-CVP), and the far field, now closed by the strand above up to the mask completeness.
 
 ## Open steps
 
