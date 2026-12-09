@@ -1,0 +1,42 @@
+coverage.py: H4 and hypothesis (L) by computation for layout procedure 4; 2026-12-09 08:33
+
+== (A) the 3 x 3 bound
+   options 20 (16 catalogue tiles, 4 block quarters); island coordinates in [-2.887e-15, 13.660254037844391]; overhang ov = 5.329e-15
+   block islands: 105; r_k = 3: 45; r_k > 3: 60, of which with d_k <= r_k: none (Lemma 4.6 (ii) holds for all)
+
+== (B) 3 x 3 windows: enumeration from layout4's generation code (mock predicates), then scan
+   mock world: 3 inputs, 12 gates; assignments evaluated 131953, rejected by layout4's own assertions 0; distinct windows (nonempty somewhere) 219  (8 s)
+   windows with a nonempty centre: 81
+   scan: 600 random circuits with the real catalogue: 193 distinct windows (69 with a nonempty centre); not in the enumeration: 0 []
+   scan: 200 random circuits with a random catalogue (latencies): 193 distinct windows; not in the enumeration: 0 []
+   enumerated but not seen in the scan (derivable, unseen): 12 with a nonempty centre  (405 s)
+   windows per centre: CONST one 2, CONST zero 2, COPY_SN 5, FANOUT 2, NAND 2, TURN_SE 2, TURN_WN 2, WIRE_SN 21, WIRE_WE 31, ('X', 0, 0) 4, ('X', 0, 1) 2, ('X', 1, 0) 4, ('X', 1, 1) 2
+
+== (C) H4: patch keys of every centre island of every enumerated window against the certified keys
+   certified side: 112 filed context builds of certify_local3, 134 of certify_cross(2); 1059 distinct (type, island, patch key) entries  (13 s + 107 s)
+   longest hop measured over all networks built: 1.5032; r + hop = 4.5032 < S - 2 ov = 13.6603: True
+   layout side: 479 distinct (type, island, patch key) over 81 windows (spacer choices rejected by the contract 16)  (40 s)
+   covered by a certified key: 479; NOT covered: 0
+   shared padding (WIRE_WE between two blocks): 3 window types [(None, None, 'WIRE_SN', ('X', 1, 0, 0), 'WIRE_WE', ('X', 0, 0, 1), ('X', 1, 1, 0), None, ('X', 0, 1, 1)), (None, None, 'WIRE_SN', ('X', 1, 0, 1), 'WIRE_WE', ('X', 0, 0, 1), ('X', 1, 1, 1), None, ('X', 0, 1, 1))]; their centre keys 30, covered 30; keys touching islands of BOTH blocks: 0 (pad islands within r of islands of both blocks)
+
+== (C') exact LC(k, 3), D = 3, for every uncovered key, on its window network; fixed thresholds of certify_local3 / certify_cross2 by variant; exact far bound Phi_far of farfield_exact
+   0 island certificates over 0 windows, failures 0  (0 s)
+
+== (D) hypothesis (L): the far-field masks of certify_cross.far_x (Rules(A5)) against the enumeration
+   far_x masks recomputed (9 s); options 20
+   mask exclusions 1305; placements excluded in some quarters only (the excluded quarter is adjacent, so the window check sees it): 4 [('block', (-1, 1), ('cross', (1, 0)), 'partial placement'), ('block', (0, 2), ('cross', (1, 0)), 'partial placement')]; exclusions NOT decidable inside one 3 x 3 window: 0 []
+   enumerated windows with an option outside its mask: 6 [((None, 'CONST zero', None, 'WIRE_WE', ('X', 0, 0, 0), ('X', 1, 0, 0), None, ('X', 0, 1, 0), ('X', 1, 1, 0)), [((0, -1), 'CONST zero', (0, -1), 'const zero')]), ((None, 'CONST one', None, 'WIRE_WE', ('X', 0, 0, 0), ('X', 1, 0, 0), None, ('X', 0, 1, 0), ('X', 1, 1, 0)), [((0, -1), 'CONST one', (0, -1), 'const one')])]
+   of these, CONST directly under a block (A5 S side; only the free y0 of the mock produces it; never seen in any scan; excluded in layout4 by s_feed): 4; other: 2
+   CONST-under-block windows seen in real layouts: 0
+   scan, 12 real layouts, every pair out to 8 rings: 2289303 pairs, outside the mask 0
+
+== (E) controls (each must be uncovered / excluded)
+   A0/A1: wire S->N under a const tile: window in enumeration False; centre keys 0, uncovered 0; (L) violations 1
+   A5: CONST under a block (block cell (0, 0) as centre): window in enumeration False; centre keys 42, uncovered 0; (L) violations 2
+   (L): wire S->N at the block's E output port: window in enumeration False; centre keys 13, uncovered 0; (L) violations 1
+   A4: direct inputs at NAND ports (20 circuits): NAND windows outside the enumeration 2; their uncovered centre keys 4
+   mock without the operand order (a, b < n + g): 13 more windows (not producible; e.g. [(None, 'CONST one', None, 'WIRE_WE', 'NAND', None, None, 'COPY_SN', None)])
+   controls detected: 4 of 4
+
+VERDICT: windows 81 (nonempty centre); keys 479, covered 479, newly certified 0/0; (L) FAILS; controls 4/4 -> NOT CLOSED
+total time 638 s

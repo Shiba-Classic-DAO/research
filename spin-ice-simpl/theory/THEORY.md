@@ -17,8 +17,9 @@ with real crossing blocks whose XOR certifies at island level with per-instance 
 proof draft with an explicit gap table (`PROOF.md`), the crossing block certified as two tiles
 under a spacer contract, and an XOR with crossings certified at island level with one fixed
 threshold per tile island, an exact far-field bound for every legal layout, and a written
-layout theorem (`PROOF2.md`). Open: the argued steps (patch coverage, offset plateau, mask
-completeness, rounding), and a machine check of the proofs.
+layout theorem (`PROOF2.md`), the offset plateau proved and computed, and patch coverage
+computed. Open: rounding of coordinates and couplings (H6), the enumeration's representativeness
+argued, a consolidated proof text, and a machine check of the proofs.
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -605,6 +606,27 @@ appending NAND(o, o) as the last gate fixes it. Status of the twelve hypotheses:
 computed, five argued (coverage of patches, offset plateau up to the offsets of several hundred the
 layout produces, dyadic geometry and rounding of J, constant as late input, a start-state detail),
 one cited (NAND-CVP), and the far field, now closed by the strand above up to the mask completeness.
+
+### Eleventh round (9 December 2026): offset plateau proved, patch coverage computed
+
+**Offset plateau** (`plateau.md`/`.py`, output `plateau-2026-12-09.txt`; run once by its strand,
+55 min, after a script bug in the negative-side aggregation was caught by its own check and fixed).
+Lemma 1: the local certificate of an island depends only on a finite window signature. Lemma 2: past
+explicit thresholds an offset step leaves that signature unchanged, so the configuration sets are
+identical as sets. Thresholds: NAND δ ≥ +18; crossing block δ ≥ +69 and δ ≤ −48, all four spacer
+pairs. Exact LC is identical at the thresholds and at the layout's extreme offsets (±273, ±291, and
++285, +300 for the NAND); every too-small threshold shows differing sets. This proves H5 and, by the
+same lemma, H8 (a constant as a late input). Coupling differences of about 1e-13 between offsets
+come from binary64 coordinates and belong to H6.
+
+**Patch coverage** (`coverage.md`/`.py`, output `coverage-2026-12-09.txt`; re-run by the main loop,
+identical counts). An r = 3 patch stays inside a 3×3 cell window. An enumeration driven by layout4's
+own cell code gives 219 window types (81 with a non-empty centre) and 479 island neighbourhood keys;
+all 479 match certified contexts, none needed new certification. 800 random circuits found no
+window outside the enumeration. The shared padding wire between two blocks is covered. The far-field
+masks contain every enumerated option except a constant tile directly under a block, which Lemma L0
+of `PROOF2.md` excludes. Four controls are detected. H4 is computed, up to the claim that the
+enumeration represents every circuit (read off the code), and (L) holds with Lemma L0.
 
 ## Open steps
 

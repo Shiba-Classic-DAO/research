@@ -1,0 +1,61 @@
+plateau.py -- H5: offset plateau of LC(k, r) as a lemma, thresholds from the formula, exact check
+LC = certify_local2.LocalCert2 at D = 3 (shift 3, base shift 0), exact integer bounds; r = 3 for the NAND,
+r_k of certify_cross.RADIUS for the block. W = D + 3, T = D + 6, D = patch depth.
+
+== (1) NAND tile, delta >= -6 (the S cone moves; the gate is late-driven)
+   NAND +: 31 islands; two-cone 14, moving only 13, fixed only 4; D 7..10; d = +18 (at ml2, D 7, |B| 2, two cones); max over two-cone islands +18
+      Phi sweep: 29 offsets -6 .. +498; 651 (island, offset) pairs beyond d, all Phi equal to Phi(d) and sigma labels equal; Phi measured constant from +18 on
+      exact LC at +18, +21, +24, +27, +30, +285, +300: 186 (island, offset) comparisons, configuration sets, and L1 identical to delta = +18; on/off/lower/upper differ by at most 7.4e-14, the near couplings by at most 6.4e-14 (binary64 coordinates of the longer feeder, H6) (L1 fails 0, smallest near window +0.025814 at r)
+      CONTROL wrong d = +3: LC configuration sets differ from the plateau at 3 islands ['il0', 'il1', 'ml2']; Phi differs at 13
+
+   lemma direction on NAND offsets -6 .. +24: 497 (island, pair) with equal Phi, sigma and geometry; LC configuration set and L1 equal on 497, violations 0
+   CONTROL non-uniform shift: at g (3 boundary labels) moving one label alone by +3 changes Phi in 2 of 3 cases
+
+== (2) crossing block, both sides, all four spacer pairs (variants CROSS_S0: sigma(S) 0, CROSS_S1: sigma(S) 1)
+   block sigma W 0 S 0 +: 105 islands; two-cone 42, moving only 30, fixed only 33; D 7..27; d = +69 (at Xuin1, D 27, |B| 4, two cones); max over two-cone islands +69
+      Phi sweep: 29 offsets +3 .. +498; 735 (island, offset) pairs beyond d, all Phi equal to Phi(d) and sigma labels equal; Phi measured constant from +69 on
+      exact LC at +69, +72, +75, +78, +81, +273, +291: 630 (island, offset) comparisons, configuration sets, and L1 identical to delta = +69; on/off/lower/upper differ by at most 6.7e-14, the near couplings by at most 5.7e-14 (binary64 coordinates of the longer feeder, H6) (L1 fails 0, smallest near window +0.015533 at Xu3)
+      CONTROL wrong d = +36: LC configuration sets differ from the plateau at 2 islands ['Xu0', 'Xuin1']; Phi differs at 16
+   block sigma W 0 S 0 -: 105 islands; two-cone 42, moving only 33, fixed only 30; D 7..27; d = -48 (at Xu4, D 21, |B| 3, two cones); max over two-cone islands -48
+      Phi sweep: 29 offsets -498 .. -3; 1470 (island, offset) pairs beyond d, all Phi equal to Phi(d) and sigma labels equal; Phi measured constant from -48 on
+      exact LC at -48, -51, -54, -57, -60, -273, -291: 630 (island, offset) comparisons, configuration sets, and L1 identical to delta = -48; on/off/lower/upper differ by at most 9.7e-14, the near couplings by at most 8.9e-14 (binary64 coordinates of the longer feeder, H6) (L1 fails 0, smallest near window +0.016966 at Xu3)
+      CONTROL wrong d = -24: LC configuration sets differ from the plateau at 2 islands ['Xv0', 'Xvin1']; Phi differs at 14
+   block sigma W 0 S 1 +: 105 islands; two-cone 42, moving only 30, fixed only 33; D 7..27; d = +69 (at Xuin1, D 27, |B| 4, two cones); max over two-cone islands +69
+      Phi sweep: 29 offsets +3 .. +498; 735 (island, offset) pairs beyond d, all Phi equal to Phi(d) and sigma labels equal; Phi measured constant from +69 on
+      exact LC at +69, +72, +75, +78, +81, +273, +291: 630 (island, offset) comparisons, configuration sets, and L1 identical to delta = +69; on/off/lower/upper differ by at most 6.7e-14, the near couplings by at most 5.7e-14 (binary64 coordinates of the longer feeder, H6) (L1 fails 0, smallest near window +0.015488 at Xu3)
+      CONTROL wrong d = +36: LC configuration sets differ from the plateau at 2 islands ['Xu0', 'Xuin1']; Phi differs at 16
+   block sigma W 0 S 1 -: 105 islands; two-cone 42, moving only 33, fixed only 30; D 7..27; d = -48 (at Xu4, D 21, |B| 3, two cones); max over two-cone islands -48
+      Phi sweep: 29 offsets -498 .. -3; 1470 (island, offset) pairs beyond d, all Phi equal to Phi(d) and sigma labels equal; Phi measured constant from -48 on
+      exact LC at -48, -51, -54, -57, -60, -273, -291: 630 (island, offset) comparisons, configuration sets, and L1 identical to delta = -48; on/off/lower/upper differ by at most 9.7e-14, the near couplings by at most 8.9e-14 (binary64 coordinates of the longer feeder, H6) (L1 fails 0, smallest near window +0.020108 at Xv3)
+      CONTROL wrong d = -24: LC configuration sets differ from the plateau at 2 islands ['Xv0', 'Xvin1']; Phi differs at 14
+   block sigma W 1 S 0 +: 105 islands; two-cone 42, moving only 30, fixed only 33; D 7..27; d = +69 (at Xuin1, D 27, |B| 4, two cones); max over two-cone islands +69
+      Phi sweep: 29 offsets +3 .. +498; 735 (island, offset) pairs beyond d, all Phi equal to Phi(d) and sigma labels equal; Phi measured constant from +69 on
+      exact LC at +69, +72, +75, +78, +81, +273, +291: 630 (island, offset) comparisons, configuration sets, and L1 identical to delta = +69; on/off/lower/upper differ by at most 6.7e-14, the near couplings by at most 5.7e-14 (binary64 coordinates of the longer feeder, H6) (L1 fails 0, smallest near window +0.015533 at Xu3)
+      CONTROL wrong d = +36: LC configuration sets differ from the plateau at 2 islands ['Xu0', 'Xuin1']; Phi differs at 16
+   block sigma W 1 S 0 -: 105 islands; two-cone 42, moving only 33, fixed only 30; D 7..27; d = -48 (at Xu4, D 21, |B| 3, two cones); max over two-cone islands -48
+      Phi sweep: 29 offsets -498 .. -3; 1470 (island, offset) pairs beyond d, all Phi equal to Phi(d) and sigma labels equal; Phi measured constant from -48 on
+      exact LC at -48, -51, -54, -57, -60, -273, -291: 630 (island, offset) comparisons, configuration sets, and L1 identical to delta = -48; on/off/lower/upper differ by at most 9.7e-14, the near couplings by at most 8.9e-14 (binary64 coordinates of the longer feeder, H6) (L1 fails 0, smallest near window +0.017893 at Xv3)
+      CONTROL wrong d = -24: LC configuration sets differ from the plateau at 2 islands ['Xv0', 'Xvin1']; Phi differs at 14
+   block sigma W 1 S 1 +: 105 islands; two-cone 42, moving only 30, fixed only 33; D 7..27; d = +69 (at Xuin1, D 27, |B| 4, two cones); max over two-cone islands +69
+      Phi sweep: 29 offsets +3 .. +498; 735 (island, offset) pairs beyond d, all Phi equal to Phi(d) and sigma labels equal; Phi measured constant from +69 on
+      exact LC at +69, +72, +75, +78, +81, +273, +291: 630 (island, offset) comparisons, configuration sets, and L1 identical to delta = +69; on/off/lower/upper differ by at most 6.7e-14, the near couplings by at most 5.7e-14 (binary64 coordinates of the longer feeder, H6) (L1 fails 0, smallest near window +0.015488 at Xu3)
+      CONTROL wrong d = +36: LC configuration sets differ from the plateau at 2 islands ['Xu0', 'Xuin1']; Phi differs at 16
+   block sigma W 1 S 1 -: 105 islands; two-cone 42, moving only 33, fixed only 30; D 7..27; d = -48 (at Xu4, D 21, |B| 3, two cones); max over two-cone islands -48
+      Phi sweep: 29 offsets -498 .. -3; 1470 (island, offset) pairs beyond d, all Phi equal to Phi(d) and sigma labels equal; Phi measured constant from -48 on
+      exact LC at -48, -51, -54, -57, -60, -273, -291: 630 (island, offset) comparisons, configuration sets, and L1 identical to delta = -48; on/off/lower/upper differ by at most 9.7e-14, the near couplings by at most 8.9e-14 (binary64 coordinates of the longer feeder, H6) (L1 fails 0, smallest near window +0.015833 at Xu3)
+      CONTROL wrong d = -24: LC configuration sets differ from the plateau at 2 islands ['Xv0', 'Xvin1']; Phi differs at 14
+   lemma direction on block offsets (sigma 0, 0): 1533 (island, pair) with equal Phi, sigma and geometry; LC configuration set and L1 equal on 1533, violations 0
+
+== horizon: end - max(P labels of B and k) - W over every (island, offset) of the Phi sweeps: min 9 (>= 3 required, so a longer clock adds no window state)
+
+== summary
+   NAND +                       d   +18 (at ml2); Phi constant from +18; Phi pairs 651, LC comparisons 186, control differs at 3 islands  [118 s]
+   block sigma W 0 S 0 +        d   +69 (at Xuin1); Phi constant from +69; Phi pairs 735, LC comparisons 630, control differs at 2 islands  [382 s]
+   block sigma W 0 S 0 -        d   -48 (at Xu4); Phi constant from -48; Phi pairs 1470, LC comparisons 630, control differs at 2 islands  [365 s]
+   block sigma W 0 S 1 +        d   +69 (at Xuin1); Phi constant from +69; Phi pairs 735, LC comparisons 630, control differs at 2 islands  [388 s]
+   block sigma W 0 S 1 -        d   -48 (at Xu4); Phi constant from -48; Phi pairs 1470, LC comparisons 630, control differs at 2 islands  [351 s]
+   block sigma W 1 S 0 +        d   +69 (at Xuin1); Phi constant from +69; Phi pairs 735, LC comparisons 630, control differs at 2 islands  [395 s]
+   block sigma W 1 S 0 -        d   -48 (at Xu4); Phi constant from -48; Phi pairs 1470, LC comparisons 630, control differs at 2 islands  [341 s]
+   block sigma W 1 S 1 +        d   +69 (at Xuin1); Phi constant from +69; Phi pairs 735, LC comparisons 630, control differs at 2 islands  [406 s]
+   block sigma W 1 S 1 -        d   -48 (at Xu4); Phi constant from -48; Phi pairs 1470, LC comparisons 630, control differs at 2 islands  [362 s]
+total 3290 s
