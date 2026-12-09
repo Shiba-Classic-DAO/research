@@ -1,0 +1,151 @@
+layout3.py: CVP (NAND circuits) -> physical grid with the real 2x2 crossing block; checker; 2026-12-09 00:32
+
+== potential, real catalogue + real block (W->E 54 NOT, S->N 51 NOT), ring on (wc 3), wb 2 ==
+  e 6, delta 42, K 92; H 69, V 51, D 0 (growth per gate 3H + 6V = 513 hops)
+== potential, real catalogue + real block (W->E 54 NOT, S->N 51 NOT), ring off (wc 2), wb 2 ==
+  e 6, delta 42, K 92; H 54, V 51, D 0 (growth per gate 3H + 6V = 468 hops)
+
+== hand-written circuits, every input assignment, ring on and off ==
+  ring on  XOR        : n 2, m 4, ok 4/4; physical 34 x 112, 308 cells, 4 blocks, 13 COPY_SN, 3 retimers; min lateness S - W: NAND 6, retimer 285; max P 1789; rule hits none
+  ring on  half adder : n 2, m 5, ok 4/4; physical 43 x 145, 540 cells, 9 blocks, 20 COPY_SN, 4 retimers; min lateness S - W: NAND 6, retimer 285; max P 2305; rule hits none
+  ring on  majority   : n 3, m 6, ok 8/8; physical 52 x 180, 605 cells, 4 blocks, 26 COPY_SN, 3 retimers; min lateness S - W: NAND 6, retimer 225; max P 2815; rule hits none
+  ring off XOR        : n 2, m 4, ok 0/4; physical 23 x 102, 269 cells, 4 blocks, 13 COPY_SN, 3 retimers; min lateness S - W: NAND 6, retimer 279; max P 1609; rule hits {'P': 7}
+  ring off half adder : n 2, m 5, ok 0/4; physical 29 x 132, 474 cells, 9 blocks, 20 COPY_SN, 4 retimers; min lateness S - W: NAND 6, retimer 279; max P 2080; rule hits {'P': 16}
+  ring off majority   : n 3, m 6, ok 0/8; physical 35 x 164, 532 cells, 4 blocks, 26 COPY_SN, 3 retimers; min lateness S - W: NAND 6, retimer 225; max P 2545; rule hits {'P': 4}
+
+== pcell(X, Y) from counters equals the expanded grid (every cell of the bounding box) ==
+  XOR         ring on : 4408 cells compared, 0 differ
+  XOR         ring off: 2862 cells compared, 0 differ
+  half adder  ring on : 7003 cells compared, 0 differ
+  half adder  ring off: 4488 cells compared, 0 differ
+  majority    ring on : 10304 cells compared, 0 differ
+  majority    ring off: 6552 cells compared, 0 differ
+
+== 2000 random circuits (n 2..6, m 5..30, random catalogue and block latencies per seed, random inputs, ring on) ==
+  pass 2000/2000 (failing seeds []); NAND tiles 35253, retimers 30945, blocks 258886; taps behind an odd number of crossings (WIRE_SN padding) 27173; read-outs with flipped polarity 4494
+  min slot lateness S - W: NANDs 0, retimers 30 hops (>= 0 needed); max P 24118
+  largest physical grid 268 x 1541 (n 3, m 30): 27124 non-empty cells, 371 blocks; max P 24118  (751 s)
+
+== ring switch off (wc 2): 300 random circuits, real catalogue; semantics and timing must pass, the placement rule P is reported ==
+  semantics, timing, A0-A4: pass 300/300; placement-rule hits by kind (what faces the block): port neighbour CROSS2 21340, non-port edge CROSS2 21340, port neighbour TURN_WN 2219, port neighbour FANOUT 2145, non-port edge COPY_SN 1703
+
+== mutations (200 random circuits each, random catalogue and block latencies, ring on; each must be detected) ==
+  constant of one retimer = 1 tile                                : detected 200 of 200 applicable
+  one output copy tile -> plain wire                              : detected 161 of 161 applicable
+  block W->E parity flipped in the checker                        : detected 200 of 200 applicable
+  block S->N parity flipped in the checker                        : detected 200 of 200 applicable
+  block S->N 3 hops slower than the layout assumes (a constant crosses): detected 200 of 200 applicable
+  one tap padding of the wrong kind (bus parity ignored)          : detected 200 of 200 applicable
+  read-out polarity without the crossings (odd output bus)        : detected 73 of 73 applicable
+  one constant source spacer flipped                              : detected 200 of 200 applicable
+  a WIRE_WE in an empty ring cell (A5)                            : detected 200 of 200 applicable
+  INFO: same, ring off: caught by A0/P                            : detected 400 of 400 applicable
+  a WIRE_SN in an empty ring cell (A5)                            : detected 200 of 200 applicable
+  block W port fed by a non-straight tile (P)                     : detected 200 of 200 applicable
+  a tile under a constant tile (A1)                               : detected 200 of 200 applicable
+  INFO: one constant one tile shorter                             : detected 0 of 200 applicable
+
+== growth (real catalogue, ring on): input chain gate j = NAND(x_j, g_{j-1}), deep chain gate j = NAND(g_{j-1}, g_{j-2}) ==
+  input chain m   5: physical   43 x   142 =     6106 cells,    422 non-empty, 0 blocks, max P   2242, ok True
+  input chain m  10: physical   88 x   312 =    27456 cells,   1702 non-empty, 0 blocks, max P   4807, ok True
+  input chain m  20: physical  178 x   652 =   116056 cells,   6812 non-empty, 0 blocks, max P   9937, ok True
+  input chain m  40: physical  358 x  1332 =   476856 cells,  27232 non-empty, 0 blocks, max P  20197, ok True
+  deep chain  m   5: physical   43 x   146 =     6278 cells,    497 non-empty, 6 blocks, max P   2302, ok True
+  deep chain  m  10: physical   88 x   316 =    27808 cells,   1902 non-empty, 16 blocks, max P   4867, ok True
+  deep chain  m  20: physical  178 x   656 =   116768 cells,   7262 non-empty, 36 blocks, max P   9997, ok True
+  deep chain  m  40: physical  358 x  1336 =   478288 cells,  28182 non-empty, 76 blocks, max P  20257, ok True
+
+---------------- run: python layout3.py inst lc
+layout3.py: CVP (NAND circuits) -> physical grid with the real 2x2 crossing block; checker; 2026-12-09 00:51
+
+
+== real tiles: interface read back by hop tracing (certify_local3 catalogue + tiles_cross2 block #1) ==
+  WIRE_WE   : {('W', 'E'): (15, 0)}; equals the physical catalogue: True
+  WIRE_SN   : {('S', 'N'): (15, 1)}; equals the physical catalogue: True
+  TURN_WN   : {('W', 'N'): (18, 0)}; equals the physical catalogue: True
+  TURN_SE   : {('S', 'E'): (15, 0)}; equals the physical catalogue: True
+  FANOUT    : {('W', 'E'): (15, 0), ('W', 'N'): (18, 0)}; equals the physical catalogue: True
+  COPY_SN   : {('S', 'N'): (18, 0)}; equals the physical catalogue: True
+  NAND      : {'aW': 7, 'aS': 13, 'gO': 10, 'piW': 0, 'piS': 0, 'piO': 1}; equals the physical catalogue: True
+  CONST one : {('S', 'N'): (15, 1)}, frozen island at the S port; equals the physical catalogue: True
+  CONST zero: {('S', 'N'): (15, 1)}, frozen island at the S port; equals the physical catalogue: True
+  CROSS2    : {('W', 'E'): (54, 1), ('S', 'N'): (51, 1)}, 105 islands, ports ins ['W', 'S'] outs ['E', 'N']; equals BLOCK_WE / BLOCK_SN: True
+
+== XOR at island level (gates [(0, 1), (0, 2), (1, 2), (3, 4)], ring on) ==
+  physical 34 x 112, 308 cells {'WIRE_WE': 40, 'WIRE_SN': 217, 'NAND': 7, 'COPY_SN': 13, 'TURN_SE': 8, 'FANOUT': 1, 'CONST': 3, 'CROSS2': 4, 'PART': 12, 'TURN_WN': 3}; islands 4977, inputs ['n1', 'x0', 'x1'], cycles 600  (build 0 s)
+  ports compared 1228 (all 4 inputs): P mismatches 0, spacer mismatches 0, ideal value mismatches 0; read-out (ideal trace, polarity applied) = XOR for all inputs: True {(0, 0): (0, 0), (0, 1): (1, 1), (1, 0): (1, 1), (1, 1): (0, 0)}; min cross-cell clearance 1.732 ('t33_-51_w13', 't33_-50_w0')  (16 s)
+  block output spacers (E, N) per block, island network: [((15, 4), 1, 1), ((21, 11), 1, 0), ((24, 11), 0, 1), ((27, 18), 1, 0)]
+  block inputs (abstract checker): (15, 4): spacer W 0, S 0, offset P(S) - P(W) = 273; (21, 11): spacer W 0, S 1, offset P(S) - P(W) = -291; (24, 11): spacer W 1, S 0, offset P(S) - P(W) = 204; (27, 18): spacer W 0, S 1, offset P(S) - P(W) = -219
+  picture: layout3-xor.png
+
+== local certificate LC(k, 3), D = 3 (certify_local3) on every island of the XOR layout ==
+  labels: (S) inconsistent none; structural sigma vs compose_sched spacers: 0 disagreements over 4963 islands with a pre-arrival index
+  4970 computed islands, 433 patch-signature classes (18 absolute)  (8 s)
+  every computed island certified directly in 292 s
+  within every signature class the near bounds agree up to 2.35e-14 (field units)
+  LC(k, 3), own thresholds and own far sum, every computed island (4970): smallest window +0.004100 (t24_11_Xv3), smallest margin +0.004100 (t24_11_Xv3), local L1 failures 0
+  fixed hc of certify_local3, own far sum: 4550 catalogue islands checked, failing 0, without a threshold 0 []; smallest slack +0.006350 at t24_14_r (NAND r)
+  block islands: 105 island names x 4 blocks; one hc per block island (midpoint of the intersection of [lower + far, upper - far] over the blocks): empty intersections ['Xv3']; smallest half-width -0.000183 (Xv3)
+    Xv3: block (15, 4): [0.926519, 0.934048], window +0.007529, far 0.010097; block (21, 11): [0.926591, 0.933975], window +0.007383, far 0.010170; block (24, 11): [0.934340, 0.938441], window +0.004100, far 0.010159; block (27, 18): [0.926527, 0.934039], window +0.007512, far 0.010105
+    Xu3: block (15, 4): [0.963895, 0.968239], window +0.004344, far 0.008723; block (21, 11): [0.963963, 0.975627], window +0.011664, far 0.008790; block (24, 11): [0.963958, 0.968176], window +0.004219, far 0.008785; block (27, 18): [0.963901, 0.975689], window +0.011789, far 0.008728
+    Xu4: block (15, 4): [0.932879, 0.948254], window +0.015375, far 0.010309; block (21, 11): [0.937205, 0.950272], window +0.013067, far 0.010371; block (24, 11): [0.930342, 0.948196], window +0.017854, far 0.010367; block (27, 18): [0.937154, 0.950323], window +0.013169, far 0.010320
+    block (15, 4): role ('cross', 2, ('k', 1)); W fed by WIRE_WE at (14, 4), S fed by WIRE_SN at (15, 3); E read by WIRE_WE, N read by WIRE_SN; W wire fed by a block: False
+    block (21, 11): role ('cross', 3, ('b', 2)); W fed by WIRE_WE at (20, 11), S fed by WIRE_SN at (21, 10); E read by WIRE_WE, N read by WIRE_SN; W wire fed by a block: False
+    block (24, 11): role ('cross', 3, ('k', 2)); W fed by WIRE_WE at (23, 11), S fed by WIRE_SN at (24, 10); E read by WIRE_WE, N read by WIRE_SN; W wire fed by a block: True
+    block (27, 18): role ('cross', 4, ('a', 3)); W fed by WIRE_WE at (26, 18), S fed by WIRE_SN at (27, 17); E read by WIRE_WE, N read by WIRE_SN; W wire fed by a block: False
+  (316 s)
+
+---------------- one-off (not in layout3.py): sig3 patch signature of island Xv3 at the four blocks of the XOR,
+                 diffed against block (15, 4). Entry: (relative position, class, fn, inputs, (sigma, P - P(Xv3), start))
+  t15_4 Xv3: patch entries only here 0 , only at t15_4 0
+  t21_11 Xv3: patch entries only here 6 , only at t15_4 6
+    + ((-0.599, 0.847), 'A', 'ID', (('in', (-0.753, -0.272)),), (1, -291, 0))
+    + ((-0.602, -1.119), 'B', 'ID', (('in', (-1.293, -1.836)),), (1, -293, 0))
+    + ((-0.753, -0.272), 'C', 'ID', (('in', (-0.602, -1.119)),), (1, -292, 1))
+    + ((-1.293, -1.836), 'A', 'ID', (('bnd', 1, -295, 'C', 'ID'),), (1, -294, 0))
+    + ((0.161, 1.808), 'B', 'ID', (('in', (-0.599, 0.847)),), (1, -290, 0))
+    + ((0.161, 2.808), 'C', 'ID', (('in', (0.161, 1.808)),), (1, -289, 1))
+    - ((-0.599, 0.847), 'A', 'ID', (('in', (-0.753, -0.272)),), (0, 273, 0))
+    - ((-0.602, -1.119), 'B', 'ID', (('in', (-1.293, -1.836)),), (0, 271, 0))
+    - ((-0.753, -0.272), 'C', 'ID', (('in', (-0.602, -1.119)),), (0, 272, 0))
+    - ((-1.293, -1.836), 'A', 'ID', (('bnd', 0, 269, 'C', 'ID'),), (0, 270, 0))
+    - ((0.161, 1.808), 'B', 'ID', (('in', (-0.599, 0.847)),), (0, 274, 0))
+    - ((0.161, 2.808), 'C', 'ID', (('in', (0.161, 1.808)),), (0, 275, 0))
+  t24_11 Xv3: patch entries only here 12 , only at t15_4 12
+    + ((-0.599, 0.847), 'A', 'ID', (('in', (-0.753, -0.272)),), (0, 204, 0))
+    + ((-0.602, -1.119), 'B', 'ID', (('in', (-1.293, -1.836)),), (0, 202, 0))
+    + ((-0.753, -0.272), 'C', 'ID', (('in', (-0.602, -1.119)),), (0, 203, 0))
+    + ((-1.293, -1.836), 'A', 'ID', (('bnd', 0, 200, 'C', 'ID'),), (0, 201, 0))
+    + ((-1.395, 0.56), 'C', 'NOT', (('in', (-2.194, 0.524)),), (0, -1, 0))
+    + ((-2.194, 0.524), 'B', 'ID', (('bnd', 1, -3, 'A', 'NOT'),), (1, -2, 0))
+    + ((0.0, 0.0), 'A', 'NOT', (('in', (-1.395, 0.56)),), (1, 0, 0))
+    + ((0.161, 1.808), 'B', 'ID', (('in', (-0.599, 0.847)),), (0, 205, 0))
+    + ((0.161, 2.808), 'C', 'ID', (('in', (0.161, 1.808)),), (0, 206, 0))
+    + ((0.931, 0.308), 'B', 'ID', (('in', (0.0, 0.0)),), (1, 1, 0))
+    + ((1.931, 0.308), 'C', 'NOT', (('in', (0.931, 0.308)),), (0, 2, 0))
+    + ((2.797025, -0.192), 'A', 'NOT', (('in', (1.931, 0.308)),), (1, 3, 0))
+    - ((-0.599, 0.847), 'A', 'ID', (('in', (-0.753, -0.272)),), (0, 273, 0))
+    - ((-0.602, -1.119), 'B', 'ID', (('in', (-1.293, -1.836)),), (0, 271, 0))
+    - ((-0.753, -0.272), 'C', 'ID', (('in', (-0.602, -1.119)),), (0, 272, 0))
+    - ((-1.293, -1.836), 'A', 'ID', (('bnd', 0, 269, 'C', 'ID'),), (0, 270, 0))
+    - ((-1.395, 0.56), 'C', 'NOT', (('in', (-2.194, 0.524)),), (1, -1, 1))
+    - ((-2.194, 0.524), 'B', 'ID', (('bnd', 0, -3, 'A', 'NOT'),), (0, -2, 0))
+    - ((0.0, 0.0), 'A', 'NOT', (('in', (-1.395, 0.56)),), (0, 0, 0))
+    - ((0.161, 1.808), 'B', 'ID', (('in', (-0.599, 0.847)),), (0, 274, 0))
+    - ((0.161, 2.808), 'C', 'ID', (('in', (0.161, 1.808)),), (0, 275, 0))
+    - ((0.931, 0.308), 'B', 'ID', (('in', (0.0, 0.0)),), (0, 1, 0))
+    - ((1.931, 0.308), 'C', 'NOT', (('in', (0.931, 0.308)),), (1, 2, 1))
+    - ((2.797025, -0.192), 'A', 'NOT', (('in', (1.931, 0.308)),), (0, 3, 0))
+  t27_18 Xv3: patch entries only here 6 , only at t15_4 6
+    + ((-0.599, 0.847), 'A', 'ID', (('in', (-0.753, -0.272)),), (1, -219, 0))
+    + ((-0.602, -1.119), 'B', 'ID', (('in', (-1.293, -1.836)),), (1, -221, 0))
+    + ((-0.753, -0.272), 'C', 'ID', (('in', (-0.602, -1.119)),), (1, -220, 1))
+    + ((-1.293, -1.836), 'A', 'ID', (('bnd', 1, -223, 'C', 'ID'),), (1, -222, 0))
+    + ((0.161, 1.808), 'B', 'ID', (('in', (-0.599, 0.847)),), (1, -218, 0))
+    + ((0.161, 2.808), 'C', 'ID', (('in', (0.161, 1.808)),), (1, -217, 1))
+    - ((-0.599, 0.847), 'A', 'ID', (('in', (-0.753, -0.272)),), (0, 273, 0))
+    - ((-0.602, -1.119), 'B', 'ID', (('in', (-1.293, -1.836)),), (0, 271, 0))
+    - ((-0.753, -0.272), 'C', 'ID', (('in', (-0.602, -1.119)),), (0, 272, 0))
+    - ((-1.293, -1.836), 'A', 'ID', (('bnd', 0, 269, 'C', 'ID'),), (0, 270, 0))
+    - ((0.161, 1.808), 'B', 'ID', (('in', (-0.599, 0.847)),), (0, 274, 0))
+    - ((0.161, 2.808), 'C', 'ID', (('in', (0.161, 1.808)),), (0, 275, 0))

@@ -1,6 +1,6 @@
 # Theory track: is predicting a spin-ice response P-complete?
 
-**Status, 8 December 2026: work in progress.** Proven: the problem is in P. Not proven: that
+**Status, 9 December 2026: work in progress.** Proven: the problem is in P. Not proven: that
 it is P-hard. What exists for hardness is a proof plan, single gadgets certified in floating point
 and re-checked in exact rational arithmetic (NOT chain, NAND, NOR, NAND with computed inputs), a
 native wire crossing, a readable XOR and a readable two-level NAND tree, a delay schedule with a
@@ -12,9 +12,11 @@ inverter that completes the gate library under (R) (full NAND and 4-NAND XOR cer
 memoryless local certificate with its proofs written out (not machine-checked), snap-together
 wire, turn, delay, fan-out, parity, NAND and inverter tiles (a full NAND assembled only from tiles
 certifies), a 2×2 crossing tile (+0.0096), one fixed threshold per tile island with adjacency
-rules and a far-field sum that holds on the tile grid, and a logspace layout on the real tile
-interface whose crossing-free circuits certify at island level. Crossing tile and layout are not
-yet joined.
+rules and a far-field sum (float) that holds on the tile grid for the catalogue, a logspace layout
+with real crossing blocks whose XOR certifies at island level with per-instance thresholds, and a
+proof draft with an explicit gap table (`PROOF.md`). Open: the crossing block fails the far-field
+condition at one island by 0.0012 (a spacer contract is the candidate fix), so it is not yet a
+certified tile.
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -513,6 +515,50 @@ NAND; area O(m²), clock O(m), every cell from counters (logspace). 2000/2000 ra
 placeholder assuming W→E even and latency ≤ 21; the real block is W→E odd, 54 hops and 2×2, so it
 needs a parity tile and a revised geometry before XOR, half adder or majority can be built.
 
+### Eighth round (9 December 2026): the crossing block in the certificate, layout with crossings, proof draft
+
+Three parallel strands. The main loop re-ran the layout's island-level part (identical apart from
+timings) and the layout's test suite; the 43-minute crossing run was run once, detached, by its
+strand and read by the main loop.
+
+**Crossing block through the local certificate** (`certify_cross.md`/`.py`, output
+`certify-cross-2026-12-09.txt`). At the common patch radius r = 3 the block fails the far-field
+condition: its tightest core island Xu3 has a tolerance of at most 0.0108 but a far field of 0.0123,
+most of it from the block's own dense core, so a keep-clear ring does not help (both are controls
+that fail). The fix is a patch radius per island inside the block, r_k = min(8, max(3, ⌊d_k⌋ − 1)),
+with d_k the distance to the outside of the block; such patches never leave the block (asserted in
+every context), so patch congruence is trivial for them, and Theorem 3 is per island (argued).
+130 contexts certify (all four input spacer pairs, offsets −36 … +48 with the plateau reached on both
+sides, open outputs, downstream NAND, turn and parity), fixed thresholds exist for all 105 islands,
+new rule A5 (every block input is fed by a straight wire). Every catalogue tile still meets the
+far-field condition with the block present; the NAND reader is thinnest at +0.000278. **Verdict:
+NOT CERTIFIED**, because Xu3's tolerance over all contexts is 0.004430 against a far field of
+0.005613 (−0.001183). From the run's own checkpoint the main loop split Xu3's contexts by input
+spacer: fixing σ(W) changes nothing, fixing σ(S) raises the tolerance to 0.0078 for either value,
+which would hold with about +0.0021. A contract σ(S) = const is the next step.
+
+**Layout with the real crossing block** (`layout3.md`/`.py`, output `layout3-2026-12-09.txt`,
+picture `layout3-xor.png`). Layout2's abstract layout is kept; every abstract column becomes three
+physical columns and every bus row two, so each 2×2 block gets a ring of empty cells and straight
+feeders (A5 holds by construction). Every crossing flips the bus; a counter of crossings decides
+the padding tile at each tap and the read-out polarity. Closed-form potentials, 513 hops per gate,
+every cell from counters (logspace). XOR 4/4, half adder 4/4, majority 8/8; 2000/2000 random
+circuits (258 886 blocks); eleven mutation types caught. XOR at island level from real tiles only:
+4977 islands, 4 blocks, 7 NANDs, 0 port mismatches over 1228 comparisons, read-out equals XOR.
+Local certificate at r = 3 on all 4970 computed islands: every island passes with its own
+threshold (smallest +0.0041), and all 4550 catalogue islands pass with the fixed thresholds of
+`certify_local3` (smallest slack +0.0064). The block islands do not share one threshold at r = 3:
+Xv3's windows at the block with σ(W) = 1 and the others are disjoint. The crossing strand's larger
+radius removes that conflict for Xv3, but its Xu3 problem remains; the layout must also fix σ(S)
+at every block, and its certificate must use r_k and the block's fixed thresholds.
+
+**Proof draft** (`PROOF.md`). A paper-style draft: model and decision problem, membership in P,
+the reduction, correctness, the computer-assisted part with a reproduction table, and a gap
+section. P-hardness is stated only as a conditional theorem under hypotheses H1–H11, each marked
+PROVED, COMPUTED, ARGUED, CITING or OPEN; two of them are the open crossing strands. It lists 14
+inconsistencies between the documents (several are fixed in this round's THEORY.md edits; the
+rest stay listed there).
+
 ## Open steps
 
 1. **Rigorous local certificate** in the memoryless form above (enumerate predecessor-class
@@ -522,8 +568,10 @@ needs a parity tile and a revised geometry before XOR, half adder or majority ca
    three logic gaps of `certify()` are closed in `certify_strict.py` (fourth round). The local
    check exists (`certify_local.py`), tile-relative with theorems 1–4 written out
    (`certify_local2.md`, sixth round); fixed thresholds, adjacency rules A0–A4 and offset coverage
-   for the catalogue (`certify_local3.md`, seventh round). Missing: the crossing block run through
-   it, the two coverage arguments computed rather than argued, and a machine check of the proofs.
+   for the catalogue (`certify_local3.md`, seventh round); the crossing block run through it with a
+   per-island radius, not certified by 0.0012 at one island (`certify_cross.md`, eighth round).
+   Missing: the block certified (contract σ(S) = const), the two coverage arguments computed rather
+   than argued, the per-island radius argued in writing, and a machine check of the proofs.
 2. **Far-field bound**: proved for wires at pitch P (`farfield_wires.md`, fourth round). Missing:
    overlapping certified windows in which every island sits deep enough (n0 ≈ 8 to 12), and a
    router that keeps the pitch and the measured κ, κ₀ and b.
@@ -531,9 +579,12 @@ needs a parity tile and a revised geometry before XOR, half adder or majority ca
    sketch and tests to depth 4; fan-out and the crossing work together in one circuit (fourth
    round); the inverter completes the library (fifth round); NAND, inverter and parity tiles and an
    abstract logspace layout exist (sixth round); a 2×2 crossing block and a layout on the real
-   interface exist (seventh round). Missing: the layout using the real crossing block (W→E odd,
-   54 hops, 2×2, plus a parity tile), and a circuit with crossings (XOR) certified at island level.
-4. **Write-up** of the reduction (layout, class alignment by wire length mod 3, induction).
+   interface exist (seventh round); a layout with the real crossing block and an XOR built from
+   real tiles that certifies locally with per-instance thresholds (`layout3.md`, eighth round).
+   Missing: σ(S) fixed at every block, and the XOR certified with one fixed threshold per tile
+   island and the block's radii.
+4. **Write-up** of the reduction: a draft with a gap table exists (`PROOF.md`, eighth round).
+   Missing: closing its hypotheses, and the inconsistencies it lists.
 5. **Lean**: the certificate is finite rational interval arithmetic. Lean can check it, and the
    induction can be formalised; then nobody has to trust the Python.
 6. Extensions: the Stoner–Wohlfarth astroid (perpendicular field lowers the threshold), square

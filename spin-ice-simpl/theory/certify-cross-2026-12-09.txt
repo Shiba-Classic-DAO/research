@@ -1,0 +1,386 @@
+certify_cross.py -- the 2 x 2 crossing block of tiles_cross2.py through certify_local3's machinery
+alpha 0.03, E 1, R 1.4; cell S = 5L = 13.6603; LC(k, r_k) of certify_local2 at D = 3, exact integer bounds
+(units 1e-30, shown as floats), near part only; far part as a budget Phi.
+
+== (0) the block and its port contract (computed from the islands)
+   path W->E: 54 hops = 18 cycles, parity NOT (asserted = CONTRACT_CROSS)
+   path S->N: 51 hops = 17 cycles, parity NOT (asserted = CONTRACT_CROSS)
+   105 islands; translation (12.56805080756893, 12.000050807568929); islands per block cell {(0, 0): 48, (1, 0): 30, (0, 1): 18, (1, 1): 9}
+   patch radius r_k (islands per value): {3: 45, 4: 21, 5: 8, 6: 6, 7: 4, 8: 21}
+   r_k at the tightest core islands: Xu3 8, Xv3 8, Xu4 8, Xv2 8
+
+== (P3) collars of the block: its islands within r = 3 of each neighbour cell
+   cell (-1, 0): block side W at block cell (0, 0): in port, NON-STANDARD; 10 islands within r ['mw0', 'mw1', 'mw2', 'av4', 'av5', 'av6', 'av7', 'av8', 'av9', 'av10']; closest island 0.866 from the cell
+   cell (-1, 1): block side W at block cell (0, 1): non-port edge; 4 islands within r ['av7', 'av8', 'av9', 'av10']; closest island 2.449 from the cell
+   cell (0, -1): block side S at block cell (0, 0): in port, standard; 3 islands within r ['ms0', 'ms1', 'ms2']; closest island 0.866 from the cell
+   cell (1, -1): block side S at block cell (1, 0): non-port edge; 0 islands within r []; closest island 4.234 from the cell
+   cell (2, 0): block side E at block cell (1, 0): out port, standard; 4 islands within r ['bv19', 'me0', 'me1', 'me2']; closest island 0.000 from the cell
+   cell (2, 1): block side E at block cell (1, 1): non-port edge; 0 islands within r []; closest island 6.099 from the cell
+   cell (0, 2): block side N at block cell (0, 1): out port, NON-STANDARD; 4 islands within r ['bu16', 'mn0', 'mn1', 'mn2']; closest island 0.000 from the cell
+   cell (1, 2): block side N at block cell (1, 1): non-port edge; 0 islands within r []; closest island 5.513 from the cell
+   diagonal cell (-1, -1) (SW): 0 islands within r []; closest 5.039
+   diagonal cell (2, -1) (SE): 0 islands within r []; closest 5.464
+   diagonal cell (-1, 2) (NW): 0 islands within r []; closest 5.039
+   diagonal cell (2, 2) (NE): 0 islands within r []; closest 13.830
+
+   the block's N output collar equals the N output collar of parity S->N and NAND (asserted): every
+   S-input catalogue tile was certified in certify_local3 with that upstream type
+   KEEP_CLEAR_CROSS asserted; no catalogue tile has islands within r of a non-port E edge, so A1 at the
+   block's W side of cell (0, 1) holds automatically for the catalogue
+
+== (1) contexts: LC(k, r_k) at D = 3; block islands filed by local name; catalogue islands whose
+   patch contains a block island are certified at r = 3 and checked against their EXISTING fixed hc
+   harness | sigma W 0 S 0 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [16 s]
+   harness | sigma W 0 S 1 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.021056 (t11_Xv3)  [16 s]
+   harness | sigma W 1 S 0 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020046 (t11_Xv3)  [16 s]
+   harness | sigma W 1 S 1 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [15 s]
+   two-cone islands (patch + boundary see both inputs): 42; delta*_+ = 43 (Xuin1), delta*_- = 31 (Xvin1)
+   two-cone islands with r_k = 3 (next to the input ports; they see the feeder's collar, rule A5): ['au0', 'au1', 'av0', 'av1', 'av2', 'mw2']
+   catalogue islands in new patches that see both cones: none (so the offset does not change them)
+
+== (2) arrival offsets delta = P(S port) - P(W port) in -36 .. 48 (step 3), every sigma pair,
+   two-cone islands only (the others keep all relative labels: Theorem 2 per cone)
+   offset | sigma W 0 S 0 | delta -36: 267 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [21 s]
+   offset | sigma W 0 S 0 | delta -33: 264 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [23 s]
+   offset | sigma W 0 S 0 | delta -30: 261 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [22 s]
+   offset | sigma W 0 S 0 | delta -27: 258 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [24 s]
+   offset | sigma W 0 S 0 | delta -24: 255 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [19 s]
+   offset | sigma W 0 S 0 | delta -21: 252 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [18 s]
+   offset | sigma W 0 S 0 | delta -18: 249 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [18 s]
+   offset | sigma W 0 S 0 | delta -15: 246 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [19 s]
+   offset | sigma W 0 S 0 | delta -12: 243 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [16 s]
+   offset | sigma W 0 S 0 | delta -9: 240 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [15 s]
+   offset | sigma W 0 S 0 | delta -6: 237 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [16 s]
+   offset | sigma W 0 S 0 | delta -3: 234 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [15 s]
+   offset | sigma W 0 S 0 | delta +3: 234 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [15 s]
+   offset | sigma W 0 S 0 | delta +6: 237 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016661 (t11_Xu3)  [15 s]
+   offset | sigma W 0 S 0 | delta +9: 240 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015669 (t11_Xu3)  [16 s]
+   offset | sigma W 0 S 0 | delta +12: 243 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [16 s]
+   offset | sigma W 0 S 0 | delta +15: 246 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [16 s]
+   offset | sigma W 0 S 0 | delta +18: 249 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [17 s]
+   offset | sigma W 0 S 0 | delta +21: 252 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [17 s]
+   offset | sigma W 0 S 0 | delta +24: 255 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [19 s]
+   offset | sigma W 0 S 0 | delta +27: 258 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [19 s]
+   offset | sigma W 0 S 0 | delta +30: 261 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [23 s]
+   offset | sigma W 0 S 0 | delta +33: 264 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [21 s]
+   offset | sigma W 0 S 0 | delta +36: 267 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [26 s]
+   offset | sigma W 0 S 0 | delta +39: 270 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [23 s]
+   offset | sigma W 0 S 0 | delta +42: 273 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [21 s]
+   offset | sigma W 0 S 0 | delta +45: 276 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [23 s]
+   offset | sigma W 0 S 0 | delta +48: 279 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [24 s]
+   offset | sigma W 0 S 1 | delta -36: 267 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [22 s]
+   offset | sigma W 0 S 1 | delta -33: 264 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [21 s]
+   offset | sigma W 0 S 1 | delta -30: 261 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [20 s]
+   offset | sigma W 0 S 1 | delta -27: 258 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [20 s]
+   offset | sigma W 0 S 1 | delta -24: 255 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [20 s]
+   offset | sigma W 0 S 1 | delta -21: 252 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [19 s]
+   offset | sigma W 0 S 1 | delta -18: 249 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [19 s]
+   offset | sigma W 0 S 1 | delta -15: 246 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [18 s]
+   offset | sigma W 0 S 1 | delta -12: 243 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [17 s]
+   offset | sigma W 0 S 1 | delta -9: 240 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [16 s]
+   offset | sigma W 0 S 1 | delta -6: 237 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020108 (t11_Xv3)  [16 s]
+   offset | sigma W 0 S 1 | delta -3: 234 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020366 (t11_Xv3)  [17 s]
+   offset | sigma W 0 S 1 | delta +3: 234 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016616 (t11_Xu3)  [20 s]
+   offset | sigma W 0 S 1 | delta +6: 237 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015624 (t11_Xu3)  [18 s]
+   offset | sigma W 0 S 1 | delta +9: 240 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [17 s]
+   offset | sigma W 0 S 1 | delta +12: 243 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [18 s]
+   offset | sigma W 0 S 1 | delta +15: 246 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [19 s]
+   offset | sigma W 0 S 1 | delta +18: 249 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [31 s]
+   offset | sigma W 0 S 1 | delta +21: 252 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [23 s]
+   offset | sigma W 0 S 1 | delta +24: 255 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [19 s]
+   offset | sigma W 0 S 1 | delta +27: 258 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [19 s]
+   offset | sigma W 0 S 1 | delta +30: 261 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [19 s]
+   offset | sigma W 0 S 1 | delta +33: 264 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [20 s]
+   offset | sigma W 0 S 1 | delta +36: 267 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [20 s]
+   offset | sigma W 0 S 1 | delta +39: 270 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [21 s]
+   offset | sigma W 0 S 1 | delta +42: 273 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [21 s]
+   offset | sigma W 0 S 1 | delta +45: 276 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [21 s]
+   offset | sigma W 0 S 1 | delta +48: 279 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [23 s]
+   offset | sigma W 1 S 0 | delta -36: 267 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [22 s]
+   offset | sigma W 1 S 0 | delta -33: 264 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [21 s]
+   offset | sigma W 1 S 0 | delta -30: 261 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [19 s]
+   offset | sigma W 1 S 0 | delta -27: 258 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [19 s]
+   offset | sigma W 1 S 0 | delta -24: 255 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [20 s]
+   offset | sigma W 1 S 0 | delta -21: 252 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [20 s]
+   offset | sigma W 1 S 0 | delta -18: 249 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [19 s]
+   offset | sigma W 1 S 0 | delta -15: 246 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [17 s]
+   offset | sigma W 1 S 0 | delta -12: 243 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [17 s]
+   offset | sigma W 1 S 0 | delta -9: 240 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [16 s]
+   offset | sigma W 1 S 0 | delta -6: 237 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.017893 (t11_Xv3)  [18 s]
+   offset | sigma W 1 S 0 | delta -3: 234 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.018311 (t11_Xv3)  [17 s]
+   offset | sigma W 1 S 0 | delta +3: 234 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016176 (t11_Xu3)  [16 s]
+   offset | sigma W 1 S 0 | delta +6: 237 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015669 (t11_Xu3)  [16 s]
+   offset | sigma W 1 S 0 | delta +9: 240 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [16 s]
+   offset | sigma W 1 S 0 | delta +12: 243 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [17 s]
+   offset | sigma W 1 S 0 | delta +15: 246 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [17 s]
+   offset | sigma W 1 S 0 | delta +18: 249 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [16 s]
+   offset | sigma W 1 S 0 | delta +21: 252 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [18 s]
+   offset | sigma W 1 S 0 | delta +24: 255 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [18 s]
+   offset | sigma W 1 S 0 | delta +27: 258 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [18 s]
+   offset | sigma W 1 S 0 | delta +30: 261 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [18 s]
+   offset | sigma W 1 S 0 | delta +33: 264 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [19 s]
+   offset | sigma W 1 S 0 | delta +36: 267 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [19 s]
+   offset | sigma W 1 S 0 | delta +39: 270 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [19 s]
+   offset | sigma W 1 S 0 | delta +42: 273 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [20 s]
+   offset | sigma W 1 S 0 | delta +45: 276 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [20 s]
+   offset | sigma W 1 S 0 | delta +48: 279 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015533 (t11_Xu3)  [20 s]
+   offset | sigma W 1 S 1 | delta -36: 267 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [20 s]
+   offset | sigma W 1 S 1 | delta -33: 264 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [20 s]
+   offset | sigma W 1 S 1 | delta -30: 261 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [19 s]
+   offset | sigma W 1 S 1 | delta -27: 258 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [19 s]
+   offset | sigma W 1 S 1 | delta -24: 255 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [19 s]
+   offset | sigma W 1 S 1 | delta -21: 252 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [18 s]
+   offset | sigma W 1 S 1 | delta -18: 249 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [16 s]
+   offset | sigma W 1 S 1 | delta -15: 246 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [16 s]
+   offset | sigma W 1 S 1 | delta -12: 243 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [17 s]
+   offset | sigma W 1 S 1 | delta -9: 240 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [17 s]
+   offset | sigma W 1 S 1 | delta -6: 237 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [16 s]
+   offset | sigma W 1 S 1 | delta -3: 234 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [15 s]
+   offset | sigma W 1 S 1 | delta +3: 234 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [15 s]
+   offset | sigma W 1 S 1 | delta +6: 237 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [16 s]
+   offset | sigma W 1 S 1 | delta +9: 240 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [16 s]
+   offset | sigma W 1 S 1 | delta +12: 243 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015624 (t11_Xu3)  [17 s]
+   offset | sigma W 1 S 1 | delta +15: 246 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [17 s]
+   offset | sigma W 1 S 1 | delta +18: 249 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [17 s]
+   offset | sigma W 1 S 1 | delta +21: 252 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [17 s]
+   offset | sigma W 1 S 1 | delta +24: 255 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [19 s]
+   offset | sigma W 1 S 1 | delta +27: 258 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [19 s]
+   offset | sigma W 1 S 1 | delta +30: 261 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [19 s]
+   offset | sigma W 1 S 1 | delta +33: 264 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [20 s]
+   offset | sigma W 1 S 1 | delta +36: 267 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [20 s]
+   offset | sigma W 1 S 1 | delta +39: 270 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [21 s]
+   offset | sigma W 1 S 1 | delta +42: 273 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [23 s]
+   offset | sigma W 1 S 1 | delta +45: 276 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [20 s]
+   offset | sigma W 1 S 1 | delta +48: 279 islands, block islands 42, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015488 (t11_Xu3)  [20 s]
+
+   configuration sets of the two-cone islands per offset:
+   sigma (0, 0): islands with a different set between neighbouring offsets: -27->-24: 2, -24->-21: 6, -21->-18: 10, -18->-15: 15, -15->-12: 21, -12->-9: 23, -9->-6: 28, -6->-3: 34, -3->+0: 36, +0->+3: 36, +3->+6: 27, +6->+9: 26, +9->+12: 25, +12->+15: 24, +15->+18: 23, +18->+21: 23, +21->+24: 24, +24->+27: 22, +27->+30: 18, +30->+33: 8, +33->+36: 5, +36->+39: 2; equal for every delta >= +39 and for every delta <= -27 (plateau thresholds +43 / -31; measured to +48 / -36) -> plateau reached on both sides
+   sigma (0, 1): islands with a different set between neighbouring offsets: -27->-24: 2, -24->-21: 6, -21->-18: 10, -18->-15: 15, -15->-12: 21, -12->-9: 23, -9->-6: 28, -6->-3: 34, -3->+0: 36, +0->+3: 36, +3->+6: 27, +6->+9: 26, +9->+12: 25, +12->+15: 24, +15->+18: 23, +18->+21: 23, +21->+24: 24, +24->+27: 22, +27->+30: 18, +30->+33: 8, +33->+36: 5, +36->+39: 2; equal for every delta >= +39 and for every delta <= -27 (plateau thresholds +43 / -31; measured to +48 / -36) -> plateau reached on both sides
+   sigma (1, 0): islands with a different set between neighbouring offsets: -27->-24: 2, -24->-21: 6, -21->-18: 10, -18->-15: 15, -15->-12: 21, -12->-9: 23, -9->-6: 28, -6->-3: 34, -3->+0: 36, +0->+3: 36, +3->+6: 27, +6->+9: 26, +9->+12: 25, +12->+15: 24, +15->+18: 23, +18->+21: 23, +21->+24: 24, +24->+27: 22, +27->+30: 18, +30->+33: 8, +33->+36: 5, +36->+39: 2; equal for every delta >= +39 and for every delta <= -27 (plateau thresholds +43 / -31; measured to +48 / -36) -> plateau reached on both sides
+   sigma (1, 1): islands with a different set between neighbouring offsets: -27->-24: 2, -24->-21: 6, -21->-18: 10, -18->-15: 15, -15->-12: 21, -12->-9: 23, -9->-6: 28, -6->-3: 34, -3->+0: 36, +0->+3: 36, +3->+6: 27, +6->+9: 26, +9->+12: 25, +12->+15: 24, +15->+18: 23, +18->+21: 23, +21->+24: 24, +24->+27: 22, +27->+30: 18, +30->+33: 8, +33->+36: 5, +36->+39: 2; equal for every delta >= +39 and for every delta <= -27 (plateau thresholds +43 / -31; measured to +48 / -36) -> plateau reached on both sides
+
+== (3) junctions (A5: the inputs are always fed by straight wires, so only the outputs vary)
+   downstream NAND at N (S slot, collar of NAND) | sigma W 0 S 0: not a legal context (port spacers contradict the contract: ('seed conflict', 't10_w14'))
+   downstream NAND at N (S slot, collar of NAND) | sigma W 0 S 1 | delta +0: 248 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.021056 (t11_Xv3)  [18 s]
+   downstream NAND at N (S slot, collar of NAND) | sigma W 1 S 0: not a legal context (port spacers contradict the contract: ('seed conflict', 't10_w14'))
+   downstream NAND at N (S slot, collar of NAND) | sigma W 1 S 1 | delta +0: 248 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [18 s]
+   open output E | sigma W 0 S 0 | delta +0: 216 islands, block islands 105, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [14 s]
+   open output N | sigma W 0 S 0 | delta +0: 216 islands, block islands 105, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [13 s]
+   open output E | sigma W 0 S 1 | delta +0: 216 islands, block islands 105, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.021056 (t11_Xv3)  [13 s]
+   open output N | sigma W 0 S 1 | delta +0: 216 islands, block islands 105, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.021056 (t11_Xv3)  [12 s]
+   open output E | sigma W 1 S 0 | delta +0: 216 islands, block islands 105, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020046 (t11_Xv3)  [12 s]
+   open output N | sigma W 1 S 0 | delta +0: 216 islands, block islands 105, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020046 (t11_Xv3)  [12 s]
+   open output E | sigma W 1 S 1 | delta +0: 216 islands, block islands 105, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [12 s]
+   open output N | sigma W 1 S 1 | delta +0: 216 islands, block islands 105, catalogue islands in new patches 9, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [13 s]
+   downstream turn S->E at N | sigma W 0 S 0 | delta +0: 230 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [14 s]
+   downstream turn S->E at N | sigma W 0 S 1 | delta +0: 230 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.021056 (t11_Xv3)  [14 s]
+   downstream parity S->N at N | sigma W 0 S 0 | delta +0: 234 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [15 s]
+   downstream parity S->N at N | sigma W 0 S 1 | delta +0: 234 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.021056 (t11_Xv3)  [15 s]
+
+   contexts certified: 130; with (S) inconsistent, L1 failures or a patch leaving the block: none
+
+== (4) one fixed threshold per block island (midpoint of the intersection over all filed contexts)
+   105 islands, contexts per island 18..130, empty intersections none, L1 failures 0
+   smallest Phi_tol: Xu3 0.004430 (r 8, width 0.008860), Xv3 0.007271 (r 8, width 0.014541), Xu4 0.011284 (r 8, width 0.022568), Xv2 0.011627 (r 8, width 0.023253), Xv1 0.013300 (r 8, width 0.026600), Xu2 0.014177 (r 8, width 0.028355)
+
+== (5) catalogue islands in patches that contain block islands, against their EXISTING fixed hc
+   NAND         ml0 : old Phi_tol 0.028371, slack of the old hc in the new patches 0.028371 -> Phi_tol 0.028371
+   NAND         ml1 : old Phi_tol 0.050109, slack of the old hc in the new patches 0.050109 -> Phi_tol 0.050109
+   NAND         ml2 : old Phi_tol 0.031615, slack of the old hc in the new patches 0.031615 -> Phi_tol 0.031615
+   parity S->N  w0  : old Phi_tol 0.027331, slack of the old hc in the new patches 0.027331 -> Phi_tol 0.027331
+   parity S->N  w1  : old Phi_tol 0.047598, slack of the old hc in the new patches 0.047598 -> Phi_tol 0.047598
+   parity S->N  w2  : old Phi_tol 0.035230, slack of the old hc in the new patches 0.035230 -> Phi_tol 0.035230
+   turn S->E    w0  : old Phi_tol 0.029474, slack of the old hc in the new patches 0.029474 -> Phi_tol 0.029474
+   turn S->E    w1  : old Phi_tol 0.037615, slack of the old hc in the new patches 0.038719 -> Phi_tol 0.037615
+   turn S->E    w2  : old Phi_tol 0.034989, slack of the old hc in the new patches 0.034989 -> Phi_tol 0.034989
+   wire S->N    w0  : old Phi_tol 0.029474, slack of the old hc in the new patches 0.029474 -> Phi_tol 0.029474
+   wire S->N    w1  : old Phi_tol 0.037615, slack of the old hc in the new patches 0.038719 -> Phi_tol 0.037615
+   wire S->N    w12 : old Phi_tol 0.033701, slack of the old hc in the new patches 0.033701 -> Phi_tol 0.033701
+   wire S->N    w13 : old Phi_tol 0.038719, slack of the old hc in the new patches 0.038719 -> Phi_tol 0.038719
+   wire S->N    w14 : old Phi_tol 0.016023, slack of the old hc in the new patches 0.016023 -> Phi_tol 0.016023
+   wire S->N    w2  : old Phi_tol 0.034989, slack of the old hc in the new patches 0.034989 -> Phi_tol 0.034989
+   wire W->E    w0  : old Phi_tol 0.045676, slack of the old hc in the new patches 0.045676 -> Phi_tol 0.045676
+   wire W->E    w1  : old Phi_tol 0.029364, slack of the old hc in the new patches 0.029364 -> Phi_tol 0.029364
+   wire W->E    w12 : old Phi_tol 0.050908, slack of the old hc in the new patches 0.050908 -> Phi_tol 0.050908
+   wire W->E    w13 : old Phi_tol 0.029915, slack of the old hc in the new patches 0.029915 -> Phi_tol 0.029915
+   wire W->E    w14 : old Phi_tol 0.021316, slack of the old hc in the new patches 0.021316 -> Phi_tol 0.021316
+   wire W->E    w2  : old Phi_tol 0.048517, slack of the old hc in the new patches 0.048517 -> Phi_tol 0.048517
+
+== (6) far field with the block in the catalogue (worst catalogue tile or block quarter per cell)
+   NAND                 tightest r     : Phi_far 0.012629 (without the block 0.012311) vs Phi_tol 0.012907 -> slack +0.000278 holds
+   const one            tightest w14   : Phi_far 0.010427 (without the block 0.010104) vs Phi_tol 0.016023 -> slack +0.005597 holds
+   const zero           tightest w14   : Phi_far 0.010427 (without the block 0.010104) vs Phi_tol 0.016023 -> slack +0.005597 holds
+   delay W->E +1 macro  tightest w17   : Phi_far 0.012033 (without the block 0.011735) vs Phi_tol 0.021316 -> slack +0.009284 holds
+   fan-out W->E,N       tightest w14   : Phi_far 0.012424 (without the block 0.012127) vs Phi_tol 0.021316 -> slack +0.008892 holds
+   parity E->W          tightest w28   : Phi_far 0.016552 (without the block 0.016262) vs Phi_tol 0.026165 -> slack +0.009613 holds
+   parity N->S          tightest w17   : Phi_far 0.008873 (without the block 0.008547) vs Phi_tol 0.016023 -> slack +0.007150 holds
+   parity S->N          tightest w17   : Phi_far 0.010885 (without the block 0.010564) vs Phi_tol 0.016023 -> slack +0.005138 holds
+   parity W->E          tightest w34   : Phi_far 0.014992 (without the block 0.014652) vs Phi_tol 0.026165 -> slack +0.011174 holds
+   turn S->E            tightest w14   : Phi_far 0.011696 (without the block 0.011388) vs Phi_tol 0.021316 -> slack +0.009620 holds
+   turn W->N            tightest w14   : Phi_far 0.010227 (without the block 0.009875) vs Phi_tol 0.024086 -> slack +0.013860 holds
+   turn W->S            tightest w11   : Phi_far 0.009558 (without the block 0.009257) vs Phi_tol 0.016023 -> slack +0.006466 holds
+   wire E->W            tightest w14   : Phi_far 0.011136 (without the block 0.010819) vs Phi_tol 0.021316 -> slack +0.010181 holds
+   wire N->S            tightest w14   : Phi_far 0.008444 (without the block 0.008118) vs Phi_tol 0.016023 -> slack +0.007579 holds
+   wire S->N            tightest w14   : Phi_far 0.010456 (without the block 0.010135) vs Phi_tol 0.016023 -> slack +0.005567 holds
+   wire W->E            tightest w14   : Phi_far 0.013215 (without the block 0.011592) vs Phi_tol 0.021316 -> slack +0.008101 holds
+   block Xu3     (r 8): Phi_far 0.005613 (own block 0.001744, neighbour cells 0.002213, sources 0.000278) vs Phi_tol 0.004430 -> slack -0.001183 FAILS
+   block Xv3     (r 8): Phi_far 0.005599 (own block 0.001709, neighbour cells 0.002233, sources 0.000279) vs Phi_tol 0.007271 -> slack +0.001671 holds
+   block mn2     (r 3): Phi_far 0.010775 (own block 0.001941, neighbour cells 0.006995, sources 0.000460) vs Phi_tol 0.016023 -> slack +0.005248 holds
+   block Xu4     (r 8): Phi_far 0.005479 (own block 0.001576, neighbour cells 0.002245, sources 0.000279) vs Phi_tol 0.011284 -> slack +0.005806 holds
+   block Xv2     (r 8): Phi_far 0.005729 (own block 0.001772, neighbour cells 0.002299, sources 0.000280) vs Phi_tol 0.011627 -> slack +0.005898 holds
+   [r_k, A0 to A5 (the verdict)] block islands failing: 1/105; (H_far) FAILS; tails 0.001337 / 0.001378, N_max 50  (7 s)
+   harness at r = 3 for every block island (control, not filed) | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.021637 (t11_Xu3)  [14 s]
+   CONTROL r = 3 for every block island, Phi_tol from the harness alone (an upper bound):
+   block Xu3     (r 3): Phi_far 0.012255 (own block 0.008385, neighbour cells 0.002213, sources 0.000278) vs Phi_tol 0.010818 -> slack -0.001436 FAILS
+   block Xv3     (r 3): Phi_far 0.013648 (own block 0.009757, neighbour cells 0.002233, sources 0.000279) vs Phi_tol 0.013862 -> slack +0.000214 holds
+   block Xu4     (r 3): Phi_far 0.013877 (own block 0.009974, neighbour cells 0.002245, sources 0.000279) vs Phi_tol 0.017996 -> slack +0.004120 holds
+   block Xv1     (r 3): Phi_far 0.012752 (own block 0.008829, neighbour cells 0.002261, sources 0.000284) vs Phi_tol 0.017129 -> slack +0.004376 holds
+   block Xv2     (r 3): Phi_far 0.011871 (own block 0.007913, neighbour cells 0.002299, sources 0.000280) vs Phi_tol 0.016860 -> slack +0.004989 holds
+   [r = 3, A0 to A5] block islands failing: 1/105; (H_far) FAILS; tails 0.001337 / 0.001378, N_max 50  (7 s)
+   CONTROL r = 3 for every block island, with a keep-clear ring (non-port edge cells and diagonal cells empty):
+   block Xu3     (r 3): Phi_far 0.011471 (own block 0.008385, neighbour cells 0.001514, sources 0.000194) vs Phi_tol 0.010818 -> slack -0.000653 FAILS
+   block Xv3     (r 3): Phi_far 0.012855 (own block 0.009757, neighbour cells 0.001524, sources 0.000196) vs Phi_tol 0.013862 -> slack +0.001006 holds
+   block Xu4     (r 3): Phi_far 0.013047 (own block 0.009974, neighbour cells 0.001507, sources 0.000187) vs Phi_tol 0.017996 -> slack +0.004950 holds
+   block Xv1     (r 3): Phi_far 0.011972 (own block 0.008829, neighbour cells 0.001559, sources 0.000206) vs Phi_tol 0.017129 -> slack +0.005156 holds
+   block Xv2     (r 3): Phi_far 0.011012 (own block 0.007913, neighbour cells 0.001521, sources 0.000200) vs Phi_tol 0.016860 -> slack +0.005848 holds
+   [r = 3, A0 to A5 + ring] block islands failing: 1/105; (H_far) FAILS; tails 0.001337 / 0.001378, N_max 50  (7 s)
+
+== (7) controls (must fail)
+   CONTROL block with Xv2 moved 0.2 towards the other wire | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window -0.113520 (t11_Xv2)  [15 s]
+   Xv2 moved 0.2: LC with own thresholds FAILS (window -0.117824 at t11_Xv2, margin -0.117824 at t11_Xv2); fixed hc with own far sum fails at 4 islands ['t11_Xv1', 't11_Xv2', 't11_Xu2', 't11_Xu3'] -> FAILS (as required)
+   CONTROL block with Xu2 moved 0.2 towards the other wire | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window -0.083927 (t11_Xv3)  [16 s]
+   Xu2 moved 0.2: LC with own thresholds FAILS (window -0.088112 at t11_Xv3, margin -0.088112 at t11_Xv3); fixed hc with own far sum fails at 4 islands ['t11_Xv2', 't11_Xv3', 't11_Xu1', 't11_Xu2'] -> FAILS (as required)
+   offset control: the configuration sets DO change with the offset (section 2), so the sweep is not vacuous
+   r = 3 control and ring control above: both fail (as required)
+
+== verdict
+   fixed thresholds nonempty for every block island: True; offsets: plateau on both sides: True;
+   contexts clean: True; (H_far) for every island of every tile and of the block: False;
+   controls fail: True  ->  NOT CERTIFIED
+
+== exported contract (from certify_cross import CONTRACT_CROSS, KEEP_CLEAR_CROSS, A5, RULES_CROSS, RADIUS)
+   cells: (2, 2)
+   port_cells: {'W': (0, 0), 'E': (1, 0), 'S': (0, 0), 'N': (0, 1)}
+   ins: ['W', 'S']
+   outs: {'E': {'src': 'W', 'hops': 54, 'parity': 1}, 'N': {'src': 'S', 'hops': 51, 'parity': 1}}
+   port_class: A
+   sigma_rule: sigma(E) = sigma(W) XOR 1, sigma(N) = sigma(S) XOR 1; all four (sigma(W), sigma(S)) certified
+   delta: delta = P(S port) - P(W port): every multiple of 3 (certified -36 .. +48, plateau beyond)
+   collar: {'in': {'W': 'nonstd'}, 'out': {'N': 'nonstd (equal to the parity S->N / NAND N type)'}}
+   open_output: True
+   radius: r_k = min(8, max(3, floor(d_k) - 1)), d_k = distance to the outside of the block (RADIUS)
+   KEEP_CLEAR_CROSS: {'cross': {'edges': [('W', (0, 1))], 'corner': []}}
+   A5: {(-1, 0): ('wire W->E',), (0, -1): ('wire S->N',)}
+   A5: every block input is fed by a straight wire tile (wire W->E at W, wire S->N at S)
+   A0_block: ports face matching ports (block W/S inputs, E/N outputs at their port cells); the block's four non-port edge cells face non-port edges or empty cells
+   A1_block: the non-port W edge of block cell (0, 1) faces an empty collar (automatic for the catalogue)
+   no_overlap: a block's four cells hold nothing else
+
+[total 2564 s]
+
+== fixed thresholds of the block (field units): local | r_k | hc | interval | Phi_tol | Phi_far | contexts
+cross | mw0 | r 3 | hc 1.0461757164502261 | interval [0.995084, 1.097268] | Phi_tol 0.051091958895610246 | Phi_far 0.013163 | contexts 18 (absolute 0)
+cross | mw1 | r 3 | hc 1.051786290411672 | interval [1.025621, 1.077952] | Phi_tol 0.026165335842554732 | Phi_far 0.013123 | contexts 18 (absolute 0)
+cross | mw2 | r 3 | hc 0.9420340100923414 | interval [0.900423, 0.983645] | Phi_tol 0.04161084989245712 | Phi_far 0.012172 | contexts 130 (absolute 0)
+cross | av0 | r 3 | hc 0.951303957261621 | interval [0.902419, 1.000189] | Phi_tol 0.04888524414016039 | Phi_far 0.013461 | contexts 130 (absolute 0)
+cross | av1 | r 3 | hc 0.9542466419427766 | interval [0.919634, 0.988860] | Phi_tol 0.034613031655801235 | Phi_far 0.012063 | contexts 130 (absolute 0)
+cross | av2 | r 3 | hc 1.0375507969809656 | interval [1.013820, 1.061282] | Phi_tol 0.02373081744837632 | Phi_far 0.013286 | contexts 130 (absolute 0)
+cross | av3 | r 3 | hc 1.0273963702891815 | interval [0.994247, 1.060546] | Phi_tol 0.03314967255501048 | Phi_far 0.014902 | contexts 18 (absolute 0)
+cross | av4 | r 3 | hc 1.0596613433702189 | interval [1.030984, 1.088338] | Phi_tol 0.028677146432258955 | Phi_far 0.013232 | contexts 18 (absolute 0)
+cross | av5 | r 3 | hc 1.0364597446881845 | interval [0.986610, 1.086310] | Phi_tol 0.04984986882720415 | Phi_far 0.012213 | contexts 18 (absolute 0)
+cross | av6 | r 3 | hc 0.9475 | interval [0.914413, 0.980587] | Phi_tol 0.03308657048910056 | Phi_far 0.012524 | contexts 18 (absolute 0)
+cross | av7 | r 3 | hc 0.9628677857925753 | interval [0.913310, 1.012425] | Phi_tol 0.04955771365940053 | Phi_far 0.011079 | contexts 18 (absolute 0)
+cross | av8 | r 3 | hc 0.9482986736510592 | interval [0.918016, 0.978582] | Phi_tol 0.030283121635129338 | Phi_far 0.0109 | contexts 18 (absolute 0)
+cross | av9 | r 3 | hc 0.9435174583475853 | interval [0.895000, 0.992035] | Phi_tol 0.04851745834758545 | Phi_far 0.011396 | contexts 18 (absolute 0)
+cross | av10 | r 3 | hc 0.9552831216351295 | interval [0.905662, 1.004904] | Phi_tol 0.0496208157253101 | Phi_far 0.010825 | contexts 18 (absolute 0)
+cross | av11 | r 3 | hc 0.9464597446881846 | interval [0.913310, 0.979609] | Phi_tol 0.03314967255501048 | Phi_far 0.009774 | contexts 18 (absolute 0)
+cross | av12 | r 3 | hc 1.0354194893763695 | interval [0.987333, 1.083506] | Phi_tol 0.048086570489100935 | Phi_far 0.00919 | contexts 18 (absolute 0)
+cross | av13 | r 3 | hc 1.0545805106236301 | interval [1.021494, 1.087667] | Phi_tol 0.03308657048910078 | Phi_far 0.009451 | contexts 18 (absolute 0)
+cross | av14 | r 4 | hc 1.0346323107869393 | interval [0.985075, 1.084190] | Phi_tol 0.0495577136594002 | Phi_far 0.008197 | contexts 18 (absolute 0)
+cross | av15 | r 5 | hc 0.9497580318394395 | interval [0.924337, 0.975179] | Phi_tol 0.025420835655510194 | Phi_far 0.008038 | contexts 18 (absolute 0)
+cross | av16 | r 5 | hc 1.0530242014329059 | interval [1.007750, 1.098299] | Phi_tol 0.04527466761341087 | Phi_far 0.008341 | contexts 18 (absolute 0)
+cross | av17 | r 6 | hc 0.9578575345722102 | interval [0.910218, 1.005497] | Phi_tol 0.04763925396408414 | Phi_far 0.007413 | contexts 130 (absolute 0)
+cross | Xvin0 | r 7 | hc 1.0479548238522742 | interval [1.006365, 1.089545] | Phi_tol 0.04158981315485931 | Phi_far 0.006297 | contexts 130 (absolute 0)
+cross | Xvin1 | r 8 | hc 1.0561054163278234 | interval [1.027479, 1.084732] | Phi_tol 0.028626400666349625 | Phi_far 0.005594 | contexts 130 (absolute 0)
+cross | Xv0 | r 8 | hc 0.9604581084032421 | interval [0.915714, 1.005203] | Phi_tol 0.04474444994426178 | Phi_far 0.005565 | contexts 130 (absolute 0)
+cross | Xv1 | r 8 | hc 1.0804431309610867 | interval [1.067143, 1.093743] | Phi_tol 0.013300089763211263 | Phi_far 0.005813 | contexts 130 (absolute 0)
+cross | Xv2 | r 8 | hc 1.0162409659622627 | interval [1.004614, 1.027868] | Phi_tol 0.011626708253833865 | Phi_far 0.005729 | contexts 130 (absolute 0)
+cross | Xv3 | r 8 | hc 0.9326227705882074 | interval [0.925352, 0.939893] | Phi_tol 0.007270563150450918 | Phi_far 0.005599 | contexts 130 (absolute 0)
+cross | Xv4 | r 8 | hc 1.0428593821285879 | interval [1.002051, 1.083668] | Phi_tol 0.04080885399887628 | Phi_far 0.005326 | contexts 130 (absolute 0)
+cross | Xvout0 | r 8 | hc 1.0584198978769437 | interval [1.033417, 1.083423] | Phi_tol 0.025002675616740272 | Phi_far 0.005256 | contexts 130 (absolute 0)
+cross | Xvout1 | r 8 | hc 0.9416328851571911 | interval [0.895571, 0.987695] | Phi_tol 0.046061689887530975 | Phi_far 0.005222 | contexts 130 (absolute 0)
+cross | Xvout2 | r 8 | hc 1.0461032861491144 | interval [0.996505, 1.095701] | Phi_tol 0.04959782371058347 | Phi_far 0.005193 | contexts 130 (absolute 0)
+cross | bv0 | r 8 | hc 1.0544742144915085 | interval [1.024952, 1.083997] | Phi_tol 0.029522673890730475 | Phi_far 0.005238 | contexts 130 (absolute 0)
+cross | bv1 | r 7 | hc 0.943531173475976 | interval [0.895684, 0.991379] | Phi_tol 0.04784760924491914 | Phi_far 0.005971 | contexts 130 (absolute 0)
+cross | bv2 | r 6 | hc 1.043672895661534 | interval [0.994274, 1.093072] | Phi_tol 0.049398693214713615 | Phi_far 0.007255 | contexts 18 (absolute 0)
+cross | bv3 | r 5 | hc 1.053392808015844 | interval [1.020532, 1.086254] | Phi_tol 0.03286110425800772 | Phi_far 0.007539 | contexts 18 (absolute 0)
+cross | bv4 | r 4 | hc 1.0353275724240087 | interval [0.987241, 1.083414] | Phi_tol 0.0480865704891014 | Phi_far 0.008396 | contexts 18 (absolute 0)
+cross | bv5 | r 4 | hc 0.9475 | interval [0.914413, 0.980587] | Phi_tol 0.03308657048910089 | Phi_far 0.009651 | contexts 18 (absolute 0)
+cross | bv6 | r 4 | hc 0.9618992369432864 | interval [0.914073, 1.009726] | Phi_tol 0.04782650666114696 | Phi_far 0.009639 | contexts 18 (absolute 0)
+cross | bv7 | r 4 | hc 0.9476067195358397 | interval [0.914473, 0.980740] | Phi_tol 0.03313328518513968 | Phi_far 0.008416 | contexts 18 (absolute 0)
+cross | bv8 | r 5 | hc 1.0273048749188847 | interval [0.991673, 1.062937] | Phi_tol 0.03563216723150816 | Phi_far 0.006959 | contexts 18 (absolute 0)
+cross | bv9 | r 6 | hc 0.9598538296328444 | interval [0.928854, 0.990853] | Phi_tol 0.030999601867343306 | Phi_far 0.006878 | contexts 130 (absolute 0)
+cross | bv10 | r 6 | hc 0.9432211263587773 | interval [0.916083, 0.970359] | Phi_tol 0.02713803921045769 | Phi_far 0.007269 | contexts 130 (absolute 0)
+cross | bv11 | r 5 | hc 0.9478042682722423 | interval [0.910188, 0.985421] | Phi_tol 0.037616291674917736 | Phi_far 0.009365 | contexts 130 (absolute 0)
+cross | bv12 | r 4 | hc 1.0469183947408058 | interval [1.002203, 1.091634] | Phi_tol 0.04471513861445385 | Phi_far 0.010524 | contexts 130 (absolute 0)
+cross | bv13 | r 4 | hc 0.9552297744113183 | interval [0.909422, 1.001037] | Phi_tol 0.045807713659400416 | Phi_far 0.009777 | contexts 18 (absolute 0)
+cross | bv14 | r 4 | hc 1.0417660273647045 | interval [1.004021, 1.079511] | Phi_tol 0.03774460945886038 | Phi_far 0.009292 | contexts 18 (absolute 0)
+cross | bv15 | r 4 | hc 1.0543766752319284 | interval [1.029485, 1.079269] | Phi_tol 0.024891947979147785 | Phi_far 0.009086 | contexts 18 (absolute 0)
+cross | bv16 | r 4 | hc 0.9439554626928257 | interval [0.895261, 0.992650] | Phi_tol 0.04869432884059757 | Phi_far 0.008715 | contexts 18 (absolute 0)
+cross | bv17 | r 3 | hc 1.0450846641574452 | interval [0.993993, 1.096177] | Phi_tol 0.05109195889560952 | Phi_far 0.013356 | contexts 18 (absolute 0)
+cross | bv18 | r 3 | hc 1.0539080411043908 | interval [1.023993, 1.083823] | Phi_tol 0.029915335842554628 | Phi_far 0.013881 | contexts 18 (absolute 0)
+cross | bv19 | r 3 | hc 0.9435174583475846 | interval [0.895000, 0.992035] | Phi_tol 0.04851745834758594 | Phi_far 0.011624 | contexts 18 (absolute 0)
+cross | me0 | r 3 | hc 1.044900771261158 | interval [0.993993, 1.095809] | Phi_tol 0.050908065999323016 | Phi_far 0.010602 | contexts 18 (absolute 0)
+cross | me1 | r 3 | hc 1.0539080411043897 | interval [1.023993, 1.083823] | Phi_tol 0.029915335842554888 | Phi_far 0.011018 | contexts 18 (absolute 0)
+cross | me2 | r 3 | hc 0.9707184738619781 | interval [0.949402, 0.992035] | Phi_tol 0.021316442833193495 | Phi_far 0.011886 | contexts 18 (absolute 0)
+cross | ms0 | r 3 | hc 0.9363561149773663 | interval [0.902534, 0.970178] | Phi_tol 0.03382214207425071 | Phi_far 0.011757 | contexts 18 (absolute 0)
+cross | ms1 | r 3 | hc 0.9635402553118153 | interval [0.924822, 1.002259] | Phi_tol 0.03871851236343217 | Phi_far 0.012299 | contexts 18 (absolute 0)
+cross | ms2 | r 3 | hc 1.0379308878584845 | interval [1.002942, 1.072919] | Phi_tol 0.03498860151788497 | Phi_far 0.013491 | contexts 18 (absolute 0)
+cross | au0 | r 3 | hc 0.9373963702891815 | interval [0.907177, 0.967616] | Phi_tol 0.030219691299355013 | Phi_far 0.014175 | contexts 130 (absolute 0)
+cross | au1 | r 3 | hc 0.9672125270544876 | interval [0.923045, 1.011380] | Phi_tol 0.04416713090259568 | Phi_far 0.013775 | contexts 130 (absolute 0)
+cross | au2 | r 4 | hc 0.9474118560610754 | interval [0.923233, 0.971590] | Phi_tol 0.02417863399491793 | Phi_far 0.010091 | contexts 130 (absolute 0)
+cross | au3 | r 4 | hc 1.0368935348224102 | interval [0.990728, 1.083059] | Phi_tol 0.04616581717807328 | Phi_far 0.01065 | contexts 130 (absolute 0)
+cross | au4 | r 4 | hc 1.055712263264301 | interval [1.023347, 1.088077] | Phi_tol 0.03236514974659426 | Phi_far 0.010117 | contexts 130 (absolute 0)
+cross | au5 | r 4 | hc 1.0343980883266526 | interval [0.985776, 1.083020] | Phi_tol 0.04862198418660662 | Phi_far 0.012067 | contexts 18 (absolute 0)
+cross | au6 | r 3 | hc 0.9490219401512653 | interval [0.922489, 0.975555] | Phi_tol 0.02653312163512979 | Phi_far 0.013919 | contexts 18 (absolute 0)
+cross | au7 | r 3 | hc 1.0509657547637907 | interval [1.005683, 1.096249] | Phi_tol 0.045283121635129694 | Phi_far 0.012729 | contexts 18 (absolute 0)
+cross | au8 | r 3 | hc 0.9536766230530555 | interval [0.903383, 1.003970] | Phi_tol 0.05029328524455055 | Phi_far 0.013611 | contexts 18 (absolute 0)
+cross | au9 | r 3 | hc 1.045807930657651 | interval [1.009000, 1.082615] | Phi_tol 0.03680744132630654 | Phi_far 0.011932 | contexts 18 (absolute 0)
+cross | au10 | r 3 | hc 0.9635402553118151 | interval [0.930010, 0.997070] | Phi_tol 0.033529763432529315 | Phi_far 0.012367 | contexts 18 (absolute 0)
+cross | au11 | r 3 | hc 0.9356961740169876 | interval [0.904884, 0.966508] | Phi_tol 0.03081199770005382 | Phi_far 0.011405 | contexts 18 (absolute 0)
+cross | au12 | r 3 | hc 1.0188561149773663 | interval [0.980878, 1.056834] | Phi_tol 0.037978184810594603 | Phi_far 0.011227 | contexts 18 (absolute 0)
+cross | au13 | r 3 | hc 0.957740451584009 | interval [0.931815, 0.983666] | Phi_tol 0.025925227118881768 | Phi_far 0.011435 | contexts 18 (absolute 0)
+cross | au14 | r 4 | hc 1.0279263964545975 | interval [1.005162, 1.050690] | Phi_tol 0.022763935649512262 | Phi_far 0.011752 | contexts 130 (absolute 0)
+cross | au15 | r 5 | hc 1.0262321555841614 | interval [0.997988, 1.054476] | Phi_tol 0.028244247121310056 | Phi_far 0.00963 | contexts 130 (absolute 0)
+cross | au16 | r 5 | hc 1.0524932065246015 | interval [1.030405, 1.074581] | Phi_tol 0.02208779153522167 | Phi_far 0.009216 | contexts 18 (absolute 0)
+cross | au17 | r 6 | hc 1.0432747659986583 | interval [0.995320, 1.091229] | Phi_tol 0.04795427669092829 | Phi_far 0.007519 | contexts 130 (absolute 0)
+cross | Xuin0 | r 7 | hc 0.9424604648819425 | interval [0.906701, 0.978220] | Phi_tol 0.03575995634255861 | Phi_far 0.006271 | contexts 130 (absolute 0)
+cross | Xuin1 | r 8 | hc 0.9585449953762346 | interval [0.913283, 1.003807] | Phi_tol 0.04526179588913611 | Phi_far 0.005512 | contexts 130 (absolute 0)
+cross | Xu0 | r 8 | hc 0.9555023749056831 | interval [0.930142, 0.980862] | Phi_tol 0.025360100266066027 | Phi_far 0.005531 | contexts 130 (absolute 0)
+cross | Xu1 | r 8 | hc 0.909818811385334 | interval [0.891680, 0.927958] | Phi_tol 0.018139259994147977 | Phi_far 0.005536 | contexts 130 (absolute 0)
+cross | Xu2 | r 8 | hc 0.9782345583640822 | interval [0.964057, 0.992412] | Phi_tol 0.01417727862923 | Phi_far 0.005482 | contexts 130 (absolute 0)
+cross | Xu3 | r 8 | hc 0.9694384299321591 | interval [0.965008, 0.973868] | Phi_tol 0.00443000675479672 | Phi_far 0.005613 | contexts 130 (absolute 0)
+cross | Xu4 | r 8 | hc 0.9411563407856667 | interval [0.929872, 0.952440] | Phi_tol 0.011284039902594635 | Phi_far 0.005479 | contexts 130 (absolute 0)
+cross | Xuout0 | r 8 | hc 0.9552343255632688 | interval [0.908249, 1.002220] | Phi_tol 0.04698540008563119 | Phi_far 0.005373 | contexts 130 (absolute 0)
+cross | Xuout1 | r 8 | hc 0.9488518699303288 | interval [0.920655, 0.977049] | Phi_tol 0.028197175958284505 | Phi_far 0.005331 | contexts 130 (absolute 0)
+cross | Xuout2 | r 8 | hc 0.9432959800225362 | interval [0.900394, 0.986198] | Phi_tol 0.042901685771573835 | Phi_far 0.00538 | contexts 130 (absolute 0)
+cross | bu0 | r 8 | hc 0.9540418630446685 | interval [0.915818, 0.992266] | Phi_tol 0.038224014536583896 | Phi_far 0.005392 | contexts 130 (absolute 0)
+cross | bu1 | r 8 | hc 1.0372892186721945 | interval [1.003174, 1.071405] | Phi_tol 0.03411536878592015 | Phi_far 0.005323 | contexts 130 (absolute 0)
+cross | bu2 | r 7 | hc 0.9339915368872743 | interval [0.902256, 0.965728] | Phi_tol 0.03173599481008767 | Phi_far 0.006026 | contexts 130 (absolute 0)
+cross | bu3 | r 6 | hc 0.9577718023214906 | interval [0.919041, 0.996502] | Phi_tol 0.03873046257254065 | Phi_far 0.006522 | contexts 18 (absolute 0)
+cross | bu4 | r 5 | hc 1.0368379653656785 | interval [1.013291, 1.060385] | Phi_tol 0.023546647226855226 | Phi_far 0.006593 | contexts 18 (absolute 0)
+cross | bu5 | r 4 | hc 1.028485576824263 | interval [0.994382, 1.062590] | Phi_tol 0.03410402530624476 | Phi_far 0.007544 | contexts 18 (absolute 0)
+cross | bu6 | r 4 | hc 1.0586110001521896 | interval [1.028611, 1.088611] | Phi_tol 0.029999999999999978 | Phi_far 0.007787 | contexts 18 (absolute 0)
+cross | bu7 | r 4 | hc 0.9463210272422121 | interval [0.898602, 0.994040] | Phi_tol 0.047718784696526025 | Phi_far 0.00722 | contexts 18 (absolute 0)
+cross | bu8 | r 4 | hc 1.0459948438108613 | interval [0.996574, 1.095415] | Phi_tol 0.04942061849720897 | Phi_far 0.007113 | contexts 18 (absolute 0)
+cross | bu9 | r 4 | hc 1.0542314097820153 | interval [1.018938, 1.089525] | Phi_tol 0.035293285244550394 | Phi_far 0.008558 | contexts 18 (absolute 0)
+cross | bu10 | r 4 | hc 1.0369765351072497 | interval [1.000191, 1.073762] | Phi_tol 0.036785453967460725 | Phi_far 0.00819 | contexts 18 (absolute 0)
+cross | bu11 | r 3 | hc 1.0379308878584845 | interval [1.002942, 1.072919] | Phi_tol 0.0349886015178848 | Phi_far 0.00825 | contexts 18 (absolute 0)
+cross | bu12 | r 3 | hc 1.0615633743990034 | interval [1.027741, 1.095386] | Phi_tol 0.033822142074250654 | Phi_far 0.010051 | contexts 18 (absolute 0)
+cross | bu13 | r 3 | hc 1.0364597446881851 | interval [0.997741, 1.075178] | Phi_tol 0.03871851236343231 | Phi_far 0.009682 | contexts 18 (absolute 0)
+cross | bu14 | r 3 | hc 1.0379308878584845 | interval [1.002942, 1.072919] | Phi_tol 0.03498860151788549 | Phi_far 0.009875 | contexts 18 (absolute 0)
+cross | bu15 | r 3 | hc 1.0626036297108186 | interval [1.030925, 1.094282] | Phi_tol 0.03167852938471062 | Phi_far 0.011143 | contexts 18 (absolute 0)
+cross | bu16 | r 3 | hc 1.0364597446881851 | interval [0.988310, 1.084609] | Phi_tol 0.04814967255501049 | Phi_far 0.008923 | contexts 18 (absolute 0)
+cross | mn0 | r 3 | hc 0.9465805355185627 | interval [0.911471, 0.981690] | Phi_tol 0.03510939234826339 | Phi_far 0.009662 | contexts 18 (absolute 0)
+cross | mn1 | r 3 | hc 0.9635402553118154 | interval [0.925925, 1.001155] | Phi_tol 0.03761515498570761 | Phi_far 0.010405 | contexts 18 (absolute 0)
+cross | mn2 | r 3 | hc 1.0189654439292417 | interval [1.002942, 1.034989] | Phi_tol 0.016023157588643026 | Phi_far 0.010775 | contexts 18 (absolute 0)
