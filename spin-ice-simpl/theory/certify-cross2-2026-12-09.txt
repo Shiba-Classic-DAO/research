@@ -1,0 +1,343 @@
+certify_cross2.py -- the crossing block of certify_cross.py as two tiles with a contract on sigma(S)
+mode: cached contexts of certify_cross + anchors
+CROSS_S0: sigma(S) = 0, sigma(W) free;  CROSS_S1: sigma(S) = 1, sigma(W) free. Same islands, same RADIUS.
+
+== (1) contexts: 130 cached contexts of certify_cross loaded
+
+== (1a) anchor: the four harness contexts recomputed and compared with the cached results
+   ANCHOR harness | sigma W 0 S 0 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.016966 (t11_Xu3)  [16 s]
+   sigma (0, 0): 105 block islands compared, differing none
+   ANCHOR harness | sigma W 0 S 1 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.021056 (t11_Xv3)  [14 s]
+   sigma (0, 1): 105 block islands compared, differing none
+   ANCHOR harness | sigma W 1 S 0 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020046 (t11_Xv3)  [14 s]
+   sigma (1, 0): 105 block islands compared, differing none
+   ANCHOR harness | sigma W 1 S 1 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [14 s]
+   sigma (1, 1): 105 block islands compared, differing none
+   anchor HOLDS
+
+== (1b) contexts certify_cross did not run: downstream turn S->E / parity S->N at N with sigma(W) = 1
+   downstream turn S->E at N | sigma W 1 S 0 | delta +0: 230 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020046 (t11_Xv3)  [14 s]
+   downstream turn S->E at N | sigma W 1 S 1 | delta +0: 230 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [14 s]
+   downstream parity S->N at N | sigma W 1 S 0 | delta +0: 234 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.020046 (t11_Xv3)  [14 s]
+   downstream parity S->N at N | sigma W 1 S 1 | delta +0: 234 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window +0.015833 (t11_Xu3)  [14 s]
+
+== (1c) anchor: thresholds over certify_cross's 130 contexts reproduce every hc of certify-cross-2026-12-09.txt: yes (105/105)
+
+== (2) thresholds per variant (midpoint of the intersection over the variant's contexts only)
+   S0: 66 contexts {'harness': 2, 'offset': 56, 'open output E': 2, 'open output N': 2, 'downstream turn S->E at N': 2, 'downstream parity S->N at N': 2}
+       contexts per island 10..66, empty intersections none, unclean contexts none
+       smallest Phi_tol: Xv3 0.007271 (all contexts 0.007271), Xu3 0.007766 (all contexts 0.004430), Xv2 0.012253 (all contexts 0.011627), Xu4 0.012878 (all contexts 0.011284), Xv1 0.014961 (all contexts 0.013300), mn2 0.016023 (all contexts 0.016023)
+   S1: 68 contexts {'harness': 2, 'offset': 56, 'downstream NAND at N (S slot, collar of NAND)': 2, 'open output E': 2, 'open output N': 2, 'downstream turn S->E at N': 2, 'downstream parity S->N at N': 2}
+       contexts per island 12..68, empty intersections none, unclean contexts none
+       smallest Phi_tol: Xv3 0.007303 (all contexts 0.007271), Xu3 0.007744 (all contexts 0.004430), Xv2 0.011862 (all contexts 0.011627), Xu4 0.012289 (all contexts 0.011284), Xu2 0.017176 (all contexts 0.014177), Xv1 0.017272 (all contexts 0.013300)
+
+== (3) catalogue islands in patches with block islands: 21 islands, checked against their EXISTING hc over the contexts of BOTH variants; smallest slack 0.016023
+
+== (4) far field, rules A0 to A5 and KEEP_CLEAR (certify_cross.Rules(A5)); one far sum for both variants
+   [A0 to A5] catalogue tiles (worst island per type):
+   NAND                 tightest r     : Phi_far 0.012629 (certify_local3 without the block 0.012311) vs Phi_tol 0.012907 -> slack +0.000278 holds
+   const one            tightest w14   : Phi_far 0.010427 (certify_local3 without the block 0.010104) vs Phi_tol 0.016023 -> slack +0.005597 holds
+   const zero           tightest w14   : Phi_far 0.010427 (certify_local3 without the block 0.010104) vs Phi_tol 0.016023 -> slack +0.005597 holds
+   delay W->E +1 macro  tightest w17   : Phi_far 0.012033 (certify_local3 without the block 0.011735) vs Phi_tol 0.021316 -> slack +0.009284 holds
+   fan-out W->E,N       tightest w14   : Phi_far 0.012424 (certify_local3 without the block 0.012127) vs Phi_tol 0.021316 -> slack +0.008892 holds
+   parity E->W          tightest w28   : Phi_far 0.016552 (certify_local3 without the block 0.016262) vs Phi_tol 0.026165 -> slack +0.009613 holds
+   parity N->S          tightest w17   : Phi_far 0.008873 (certify_local3 without the block 0.008547) vs Phi_tol 0.016023 -> slack +0.007150 holds
+   parity S->N          tightest w17   : Phi_far 0.010885 (certify_local3 without the block 0.010564) vs Phi_tol 0.016023 -> slack +0.005138 holds
+   parity W->E          tightest w34   : Phi_far 0.014992 (certify_local3 without the block 0.014652) vs Phi_tol 0.026165 -> slack +0.011174 holds
+   turn S->E            tightest w14   : Phi_far 0.011696 (certify_local3 without the block 0.011388) vs Phi_tol 0.021316 -> slack +0.009620 holds
+   turn W->N            tightest w14   : Phi_far 0.010227 (certify_local3 without the block 0.009875) vs Phi_tol 0.024086 -> slack +0.013860 holds
+   turn W->S            tightest w11   : Phi_far 0.009558 (certify_local3 without the block 0.009257) vs Phi_tol 0.016023 -> slack +0.006466 holds
+   wire E->W            tightest w14   : Phi_far 0.011136 (certify_local3 without the block 0.010819) vs Phi_tol 0.021316 -> slack +0.010181 holds
+   wire N->S            tightest w14   : Phi_far 0.008444 (certify_local3 without the block 0.008118) vs Phi_tol 0.016023 -> slack +0.007579 holds
+   wire S->N            tightest w14   : Phi_far 0.010456 (certify_local3 without the block 0.010135) vs Phi_tol 0.016023 -> slack +0.005567 holds
+   wire W->E            tightest w14   : Phi_far 0.013215 (certify_local3 without the block 0.011592) vs Phi_tol 0.021316 -> slack +0.008101 holds
+   [A0 to A5] block S0: islands failing 0/105; tightest:
+      Xv3     (r 8): Phi_far 0.005599 (own block 0.001709, neighbour cells 0.002233, sources 0.000279) vs Phi_tol 0.007271 -> slack +0.001671 holds
+      Xu3     (r 8): Phi_far 0.005613 (own block 0.001744, neighbour cells 0.002213, sources 0.000278) vs Phi_tol 0.007766 -> slack +0.002153 holds
+      mn2     (r 3): Phi_far 0.010775 (own block 0.001941, neighbour cells 0.006995, sources 0.000460) vs Phi_tol 0.016023 -> slack +0.005248 holds
+      Xv2     (r 8): Phi_far 0.005729 (own block 0.001772, neighbour cells 0.002299, sources 0.000280) vs Phi_tol 0.012253 -> slack +0.006524 holds
+      Xu4     (r 8): Phi_far 0.005479 (own block 0.001576, neighbour cells 0.002245, sources 0.000279) vs Phi_tol 0.012878 -> slack +0.007400 holds
+      Xv1     (r 8): Phi_far 0.005813 (own block 0.001890, neighbour cells 0.002261, sources 0.000284) vs Phi_tol 0.014961 -> slack +0.009148 holds
+   [A0 to A5] block S1: islands failing 0/105; tightest:
+      Xv3     (r 8): Phi_far 0.005599 (own block 0.001709, neighbour cells 0.002233, sources 0.000279) vs Phi_tol 0.007303 -> slack +0.001704 holds
+      Xu3     (r 8): Phi_far 0.005613 (own block 0.001744, neighbour cells 0.002213, sources 0.000278) vs Phi_tol 0.007744 -> slack +0.002130 holds
+      Xv2     (r 8): Phi_far 0.005729 (own block 0.001772, neighbour cells 0.002299, sources 0.000280) vs Phi_tol 0.011862 -> slack +0.006133 holds
+      Xu4     (r 8): Phi_far 0.005479 (own block 0.001576, neighbour cells 0.002245, sources 0.000279) vs Phi_tol 0.012289 -> slack +0.006811 holds
+      mn2     (r 3): Phi_far 0.010775 (own block 0.001941, neighbour cells 0.006995, sources 0.000460) vs Phi_tol 0.018535 -> slack +0.007760 holds
+      me2     (r 3): Phi_far 0.011886 (own block 0.002953, neighbour cells 0.007094, sources 0.000460) vs Phi_tol 0.021316 -> slack +0.009431 holds
+   tails 0.001337 / 0.001378, N_max 50  (6 s)
+
+== (5) controls (must fail)
+   all-contexts thresholds (certify_cross): 1 island(s) fail, tightest Xu3 Phi_tol 0.004430 vs Phi_far 0.005613 -> slack -0.001183 (FAILS as before)
+   thresholds of S0 in the contexts of the other variant (sigma(S) = 1): fail at 1 islands ['Xu3'] in 50 contexts; worst Xu3 -0.004520 (FAILS: the contract is load-bearing)
+   thresholds of S1 in the contexts of the other variant (sigma(S) = 0): fail at 1 islands ['Xu3'] in 49 contexts; worst Xu3 -0.004497 (FAILS: the contract is load-bearing)
+   CONTROL S0: block with Xv2 moved 0.2 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window -0.113520 (t11_Xv2)  [14 s]
+   S0, Xv2 moved 0.2: own LC FAILS (window -0.117824 at t11_Xv2); S0 thresholds fail at 4 islands ['t11_Xv1', 't11_Xv2', 't11_Xu2', 't11_Xu3'] -> FAILS (as required)
+   CONTROL S0: block with Xu2 moved 0.2 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window -0.083927 (t11_Xv3)  [15 s]
+   S0, Xu2 moved 0.2: own LC FAILS (window -0.088112 at t11_Xv3); S0 thresholds fail at 4 islands ['t11_Xv2', 't11_Xv3', 't11_Xu1', 't11_Xu2'] -> FAILS (as required)
+   CONTROL S1: block with Xv2 moved 0.2 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window -0.114861 (t11_Xv2)  [14 s]
+   S1, Xv2 moved 0.2: own LC FAILS (window -0.119166 at t11_Xv2); S1 thresholds fail at 4 islands ['t11_Xv1', 't11_Xv2', 't11_Xu2', 't11_Xu3'] -> FAILS (as required)
+   CONTROL S1: block with Xu2 moved 0.2 | delta +0: 231 islands, block islands 105, catalogue islands in new patches 12, (S) inconsistent none, sigma disagreements 0, L1 fails 0, smallest near window -0.078793 (t11_Xu2)  [15 s]
+   S1, Xu2 moved 0.2: own LC FAILS (window -0.082959 at t11_Xu2); S1 thresholds fail at 4 islands ['t11_Xv2', 't11_Xv3', 't11_Xu1', 't11_Xu2'] -> FAILS (as required)
+
+== (6) the NAND reader (the thinnest catalogue slack), per neighbour cell
+   NAND r: Phi_far 0.012629 (own tile 0.005475, sources 0.001043); catalogue only (no block anywhere) 0.012471; Phi_tol 0.012907
+   cells where a block quarter is the worst option: 270; their extra over the worst catalogue tile:
+      cell (1, 1): 0.000220 (('cross', (0, 0))) vs catalogue 0.000199 (parity W->E) -> +0.000021
+      cell (-2, 0): 0.000094 (('cross', (0, 0))) vs catalogue 0.000084 (parity W->E) -> +0.000010
+      cell (0, -2): 0.000057 (('cross', (0, 0))) vs catalogue 0.000048 (parity E->W) -> +0.000008
+      cell (-2, -2): 0.000029 (('cross', (0, 0))) vs catalogue 0.000022 (parity W->E) -> +0.000007
+      cell (2, 1): 0.000062 (('cross', (0, 0))) vs catalogue 0.000056 (parity E->W) -> +0.000007
+      cell (1, -2): 0.000050 (('cross', (0, 0))) vs catalogue 0.000045 (parity E->W) -> +0.000005
+      cell (-3, -1): 0.000022 (('cross', (0, 0))) vs catalogue 0.000018 (parity W->E) -> +0.000004
+      cell (2, -2): 0.000030 (('cross', (0, 0))) vs catalogue 0.000027 (parity E->W) -> +0.000003
+   largest cells overall: (-1, 0) 0.000739 (parity W->E); (1, 0) 0.000562 (parity N->S); (0, -1) 0.000377 (fan-out W->E,N); (0, 1) 0.000373 (NAND); (1, -1) 0.000355 (parity E->W); (-1, 1) 0.000261 (parity W->E)
+   with the empty ring of layout3.py (optional rule, NOT part of the verdict): NAND r Phi_far 0.012577 -> slack +0.000330 (A0 to A5: +0.000278, catalogue only +0.000436)
+      cells where a block quarter is still the worst option: 265; (2, 1) +0.000007 (('cross', (0, 0))); (-3, -1) +0.000004 (('cross', (0, 0))); (2, -2) +0.000003 (('cross', (0, 0))); (-1, -3) +0.000003 (('cross', (0, 0)))
+   whole table with the ring:
+   [A0 to A5 + ring] catalogue tiles (worst island per type):
+   NAND                 tightest r     : Phi_far 0.012577 (certify_local3 without the block 0.012311) vs Phi_tol 0.012907 -> slack +0.000330 holds
+   const one            tightest w14   : Phi_far 0.010367 (certify_local3 without the block 0.010104) vs Phi_tol 0.016023 -> slack +0.005656 holds
+   const zero           tightest w14   : Phi_far 0.010367 (certify_local3 without the block 0.010104) vs Phi_tol 0.016023 -> slack +0.005656 holds
+   delay W->E +1 macro  tightest w17   : Phi_far 0.012005 (certify_local3 without the block 0.011735) vs Phi_tol 0.021316 -> slack +0.009311 holds
+   fan-out W->E,N       tightest w14   : Phi_far 0.012397 (certify_local3 without the block 0.012127) vs Phi_tol 0.021316 -> slack +0.008919 holds
+   parity E->W          tightest w28   : Phi_far 0.016530 (certify_local3 without the block 0.016262) vs Phi_tol 0.026165 -> slack +0.009635 holds
+   parity N->S          tightest w17   : Phi_far 0.008824 (certify_local3 without the block 0.008547) vs Phi_tol 0.016023 -> slack +0.007199 holds
+   parity S->N          tightest w17   : Phi_far 0.010827 (certify_local3 without the block 0.010564) vs Phi_tol 0.016023 -> slack +0.005196 holds
+   parity W->E          tightest w34   : Phi_far 0.014933 (certify_local3 without the block 0.014652) vs Phi_tol 0.026165 -> slack +0.011232 holds
+   turn S->E            tightest w14   : Phi_far 0.011659 (certify_local3 without the block 0.011388) vs Phi_tol 0.021316 -> slack +0.009658 holds
+   turn W->N            tightest w14   : Phi_far 0.010135 (certify_local3 without the block 0.009875) vs Phi_tol 0.024086 -> slack +0.013951 holds
+   turn W->S            tightest w11   : Phi_far 0.009535 (certify_local3 without the block 0.009257) vs Phi_tol 0.016023 -> slack +0.006488 holds
+   wire E->W            tightest w14   : Phi_far 0.011093 (certify_local3 without the block 0.010819) vs Phi_tol 0.021316 -> slack +0.010224 holds
+   wire N->S            tightest w14   : Phi_far 0.008395 (certify_local3 without the block 0.008118) vs Phi_tol 0.016023 -> slack +0.007628 holds
+   wire S->N            tightest w14   : Phi_far 0.010403 (certify_local3 without the block 0.010135) vs Phi_tol 0.016023 -> slack +0.005621 holds
+   wire W->E            tightest w14   : Phi_far 0.013192 (certify_local3 without the block 0.011592) vs Phi_tol 0.021316 -> slack +0.008125 holds
+   [A0 to A5 + ring] block S0: islands failing 0/105; tightest:
+      Xv3     (r 8): Phi_far 0.004677 (own block 0.001709, neighbour cells 0.001395, sources 0.000196) vs Phi_tol 0.007271 -> slack +0.002593 holds
+      Xu3     (r 8): Phi_far 0.004705 (own block 0.001744, neighbour cells 0.001389, sources 0.000194) vs Phi_tol 0.007766 -> slack +0.003061 holds
+      Xv2     (r 8): Phi_far 0.004751 (own block 0.001772, neighbour cells 0.001401, sources 0.000200) vs Phi_tol 0.012253 -> slack +0.007502 holds
+   [A0 to A5 + ring] block S1: islands failing 0/105; tightest:
+      Xv3     (r 8): Phi_far 0.004677 (own block 0.001709, neighbour cells 0.001395, sources 0.000196) vs Phi_tol 0.007303 -> slack +0.002626 holds
+      Xu3     (r 8): Phi_far 0.004705 (own block 0.001744, neighbour cells 0.001389, sources 0.000194) vs Phi_tol 0.007744 -> slack +0.003039 holds
+      Xv2     (r 8): Phi_far 0.004751 (own block 0.001772, neighbour cells 0.001401, sources 0.000200) vs Phi_tol 0.011862 -> slack +0.007111 holds
+
+== verdict
+   S0: contexts clean True, offsets plateau True, (H_far) catalogue True, (H_far) block True (tightest Xv3 slack +0.001671), controls fail True, anchors True
+   S1: contexts clean True, offsets plateau True, (H_far) catalogue True, (H_far) block True (tightest Xv3 slack +0.001704), controls fail True, anchors True
+VERDICT S0: CERTIFIED; contexts 66
+VERDICT S1: CERTIFIED; contexts 68
+
+   protected files unchanged (sha256 before = after): certify-cross-2026-12-09.txt, tiles-cross2-2026-12-09.txt, certify-local3-2026-12-09.txt
+[total 213 s]
+
+== fixed thresholds per variant (field units): variant | local | r_k | hc | hc_exact (1e-30) | interval | Phi_tol | Phi_far (A0 to A5) | contexts
+S0 | mw0 | r 3 | hc 1.0461757164502261 | hc_exact 1046175716450226071517292013691 | interval [0.995084, 1.097268] | Phi_tol 0.051091958895610246 | Phi_far 0.013163 | contexts 10
+S0 | mw1 | r 3 | hc 1.051786290411672 | hc_exact 1051786290411671961320265715666 | interval [1.025621, 1.077952] | Phi_tol 0.026165335842554732 | Phi_far 0.013123 | contexts 10
+S0 | mw2 | r 3 | hc 0.9420340100923414 | hc_exact 942034010092341396124734294732 | interval [0.900423, 0.983645] | Phi_tol 0.04161084989245712 | Phi_far 0.012172 | contexts 66
+S0 | av0 | r 3 | hc 0.951303957261621 | hc_exact 951303957261620955614070251665 | interval [0.902419, 1.000189] | Phi_tol 0.04888524414016039 | Phi_far 0.013461 | contexts 66
+S0 | av1 | r 3 | hc 0.9542466419427766 | hc_exact 954246641942776616780942708759 | interval [0.919634, 0.988860] | Phi_tol 0.034613031655801235 | Phi_far 0.012063 | contexts 66
+S0 | av2 | r 3 | hc 1.0375507969809656 | hc_exact 1037550796980965671306881700039 | interval [1.013820, 1.061282] | Phi_tol 0.02373081744837632 | Phi_far 0.013286 | contexts 66
+S0 | av3 | r 3 | hc 1.0273963702891815 | hc_exact 1027396370289181508507144295644 | interval [0.994247, 1.060546] | Phi_tol 0.03314967255501048 | Phi_far 0.014902 | contexts 10
+S0 | av4 | r 3 | hc 1.0596613433702189 | hc_exact 1059661343370218906496291088369 | interval [1.030984, 1.088338] | Phi_tol 0.028677146432258955 | Phi_far 0.013232 | contexts 10
+S0 | av5 | r 3 | hc 1.0364597446881845 | hc_exact 1036459744688184545413157476850 | interval [0.986610, 1.086310] | Phi_tol 0.04984986882720415 | Phi_far 0.012213 | contexts 10
+S0 | av6 | r 3 | hc 0.9475 | hc_exact 947499999999999997930523844386 | interval [0.914413, 0.980587] | Phi_tol 0.03308657048910056 | Phi_far 0.012524 | contexts 10
+S0 | av7 | r 3 | hc 0.9628677857925753 | hc_exact 962867785792575253472108301442 | interval [0.913310, 1.012425] | Phi_tol 0.04955771365940053 | Phi_far 0.011079 | contexts 10
+S0 | av8 | r 3 | hc 0.9482986736510592 | hc_exact 948298673651059285058113249111 | interval [0.918016, 0.978582] | Phi_tol 0.030283121635129338 | Phi_far 0.0109 | contexts 10
+S0 | av9 | r 3 | hc 0.9435174583475853 | hc_exact 943517458347585303360221242534 | interval [0.895000, 0.992035] | Phi_tol 0.04851745834758545 | Phi_far 0.011396 | contexts 10
+S0 | av10 | r 3 | hc 0.9552831216351295 | hc_exact 955283121635129557636010446154 | interval [0.905662, 1.004904] | Phi_tol 0.0496208157253101 | Phi_far 0.010825 | contexts 10
+S0 | av11 | r 3 | hc 0.9464597446881846 | hc_exact 946459744688184616531791437464 | interval [0.913310, 0.979609] | Phi_tol 0.03314967255501048 | Phi_far 0.009774 | contexts 10
+S0 | av12 | r 3 | hc 1.0354194893763695 | hc_exact 1035419489376369554201613295670 | interval [0.987333, 1.083506] | Phi_tol 0.048086570489100935 | Phi_far 0.00919 | contexts 10
+S0 | av13 | r 3 | hc 1.0545805106236301 | hc_exact 1054580510623630098800004465153 | interval [1.021494, 1.087667] | Phi_tol 0.03308657048910078 | Phi_far 0.009451 | contexts 10
+S0 | av14 | r 4 | hc 1.0346323107869393 | hc_exact 1034632310786939230561412957095 | interval [0.985075, 1.084190] | Phi_tol 0.0495577136594002 | Phi_far 0.008197 | contexts 10
+S0 | av15 | r 5 | hc 0.9497580318394395 | hc_exact 949758031839439553155493577180 | interval [0.924337, 0.975179] | Phi_tol 0.025420835655510194 | Phi_far 0.008038 | contexts 10
+S0 | av16 | r 5 | hc 1.0530242014329059 | hc_exact 1053024201432905937722447901591 | interval [1.007750, 1.098299] | Phi_tol 0.04527466761341087 | Phi_far 0.008341 | contexts 10
+S0 | av17 | r 6 | hc 0.9578098087277549 | hc_exact 957809808727754847342723958309 | interval [0.910123, 1.005497] | Phi_tol 0.04768697980853953 | Phi_far 0.007413 | contexts 66
+S0 | Xvin0 | r 7 | hc 1.0478899563569748 | hc_exact 1047889956356974709970862848074 | interval [1.006235, 1.089545] | Phi_tol 0.041654680650158836 | Phi_far 0.006297 | contexts 66
+S0 | Xvin1 | r 8 | hc 1.0563218669190984 | hc_exact 1056321866919098296119673784591 | interval [1.027479, 1.085165] | Phi_tol 0.02884285125762456 | Phi_far 0.005594 | contexts 66
+S0 | Xv0 | r 8 | hc 0.9601164131383934 | hc_exact 960116413138393385992051194258 | interval [0.915030, 1.005203] | Phi_tol 0.04508614520911043 | Phi_far 0.005565 | contexts 66
+S0 | Xv1 | r 8 | hc 1.0787819617622822 | hc_exact 1078781961762282186444963497520 | interval [1.063821, 1.093743] | Phi_tol 0.014961258962015675 | Phi_far 0.005813 | contexts 66
+S0 | Xv2 | r 8 | hc 1.016867140910593 | hc_exact 1016867140910592876677054388670 | interval [1.004614, 1.029120] | Phi_tol 0.012252883202164057 | Phi_far 0.005729 | contexts 66
+S0 | Xv3 | r 8 | hc 0.9326227705882074 | hc_exact 932622770588207444614739703750 | interval [0.925352, 0.939893] | Phi_tol 0.007270563150450918 | Phi_far 0.005599 | contexts 66
+S0 | Xv4 | r 8 | hc 1.0433997815809806 | hc_exact 1043399781580980672198907634513 | interval [1.001337, 1.085462] | Phi_tol 0.04206255122087902 | Phi_far 0.005326 | contexts 66
+S0 | Xvout0 | r 8 | hc 1.0577963730352256 | hc_exact 1057796373035225597956932765008 | interval [1.032170, 1.083423] | Phi_tol 0.02562620045845833 | Phi_far 0.005256 | contexts 66
+S0 | Xvout1 | r 8 | hc 0.9419092613953726 | hc_exact 941909261395372544347494743070 | interval [0.895571, 0.988247] | Phi_tol 0.04633806612571241 | Phi_far 0.005222 | contexts 66
+S0 | Xvout2 | r 8 | hc 1.0463539508832391 | hc_exact 1046353950883239153477206408087 | interval [0.996505, 1.096202] | Phi_tol 0.049848488444708114 | Phi_far 0.005193 | contexts 66
+S0 | bv0 | r 8 | hc 1.0542802616136997 | hc_exact 1054280261613699785815623873810 | interval [1.024564, 1.083997] | Phi_tol 0.029716626768539152 | Phi_far 0.005238 | contexts 66
+S0 | bv1 | r 7 | hc 0.943531173475976 | hc_exact 943531173475975991275040644555 | interval [0.895684, 0.991379] | Phi_tol 0.04784760924491914 | Phi_far 0.005971 | contexts 66
+S0 | bv2 | r 6 | hc 1.043672895661534 | hc_exact 1043672895661533873508991837766 | interval [0.994274, 1.093072] | Phi_tol 0.049398693214713615 | Phi_far 0.007255 | contexts 10
+S0 | bv3 | r 5 | hc 1.053392808015844 | hc_exact 1053392808015843852953701249580 | interval [1.020532, 1.086254] | Phi_tol 0.03286110425800772 | Phi_far 0.007539 | contexts 10
+S0 | bv4 | r 4 | hc 1.0353275724240087 | hc_exact 1035327572424008722938377671747 | interval [0.987241, 1.083414] | Phi_tol 0.0480865704891014 | Phi_far 0.008396 | contexts 10
+S0 | bv5 | r 4 | hc 0.9475 | hc_exact 947499999999999966163645187318 | interval [0.914413, 0.980587] | Phi_tol 0.03308657048910089 | Phi_far 0.009651 | contexts 10
+S0 | bv6 | r 4 | hc 0.9618992369432864 | hc_exact 961899236943286361466418930281 | interval [0.914073, 1.009726] | Phi_tol 0.04782650666114696 | Phi_far 0.009639 | contexts 10
+S0 | bv7 | r 4 | hc 0.9476067195358397 | hc_exact 947606719535839697981273104494 | interval [0.914473, 0.980740] | Phi_tol 0.03313328518513968 | Phi_far 0.008416 | contexts 10
+S0 | bv8 | r 5 | hc 1.0273048749188847 | hc_exact 1027304874918884659356499512772 | interval [0.991673, 1.062937] | Phi_tol 0.03563216723150816 | Phi_far 0.006959 | contexts 10
+S0 | bv9 | r 6 | hc 0.9598538296328444 | hc_exact 959853829632844398010324049987 | interval [0.928854, 0.990853] | Phi_tol 0.030999601867343306 | Phi_far 0.006878 | contexts 66
+S0 | bv10 | r 6 | hc 0.9432211263587773 | hc_exact 943221126358777252494718528189 | interval [0.916083, 0.970359] | Phi_tol 0.02713803921045769 | Phi_far 0.007269 | contexts 66
+S0 | bv11 | r 5 | hc 0.9478042682722423 | hc_exact 947804268272242242873797438324 | interval [0.910188, 0.985421] | Phi_tol 0.037616291674917736 | Phi_far 0.009365 | contexts 66
+S0 | bv12 | r 4 | hc 1.0469183947408058 | hc_exact 1046918394740805803263346969657 | interval [1.002203, 1.091634] | Phi_tol 0.04471513861445385 | Phi_far 0.010524 | contexts 66
+S0 | bv13 | r 4 | hc 0.9552297744113183 | hc_exact 955229774411318236911613938814 | interval [0.909422, 1.001037] | Phi_tol 0.045807713659400416 | Phi_far 0.009777 | contexts 10
+S0 | bv14 | r 4 | hc 1.0417660273647045 | hc_exact 1041766027364704484845872150480 | interval [1.004021, 1.079511] | Phi_tol 0.03774460945886038 | Phi_far 0.009292 | contexts 10
+S0 | bv15 | r 4 | hc 1.0543766752319284 | hc_exact 1054376675231928391032938140008 | interval [1.029485, 1.079269] | Phi_tol 0.024891947979147785 | Phi_far 0.009086 | contexts 10
+S0 | bv16 | r 4 | hc 0.9439554626928257 | hc_exact 943955462692825676395566571848 | interval [0.895261, 0.992650] | Phi_tol 0.04869432884059757 | Phi_far 0.008715 | contexts 10
+S0 | bv17 | r 3 | hc 1.0450846641574452 | hc_exact 1045084664157445200831420460042 | interval [0.993993, 1.096177] | Phi_tol 0.05109195889560952 | Phi_far 0.013356 | contexts 10
+S0 | bv18 | r 3 | hc 1.0539080411043908 | hc_exact 1053908041104390803154422717348 | interval [1.023993, 1.083823] | Phi_tol 0.029915335842554628 | Phi_far 0.013881 | contexts 10
+S0 | bv19 | r 3 | hc 0.9435174583475846 | hc_exact 943517458347584650517645995815 | interval [0.895000, 0.992035] | Phi_tol 0.04851745834758594 | Phi_far 0.011624 | contexts 10
+S0 | me0 | r 3 | hc 1.044900771261158 | hc_exact 1044900771261157904871272887137 | interval [0.993993, 1.095809] | Phi_tol 0.050908065999323016 | Phi_far 0.010602 | contexts 10
+S0 | me1 | r 3 | hc 1.0539080411043897 | hc_exact 1053908041104389824576478409789 | interval [1.023993, 1.083823] | Phi_tol 0.029915335842554888 | Phi_far 0.011018 | contexts 10
+S0 | me2 | r 3 | hc 0.9707184738619781 | hc_exact 970718473861978083406594178930 | interval [0.949402, 0.992035] | Phi_tol 0.021316442833193495 | Phi_far 0.011886 | contexts 10
+S0 | ms0 | r 3 | hc 0.9373963702891814 | hc_exact 937396370289181477420899606140 | interval [0.902534, 0.972259] | Phi_tol 0.03486239738606593 | Phi_far 0.011757 | contexts 10
+S0 | ms1 | r 3 | hc 0.9635402553118153 | hc_exact 963540255311815338065674804249 | interval [0.924822, 1.002259] | Phi_tol 0.03871851236343217 | Phi_far 0.012299 | contexts 10
+S0 | ms2 | r 3 | hc 1.0389711431703 | hc_exact 1038971143170299861651181132228 | interval [1.002942, 1.075000] | Phi_tol 0.036028856829700195 | Phi_far 0.013491 | contexts 10
+S0 | au0 | r 3 | hc 0.9334138286367668 | hc_exact 933413828636766836811448196603 | interval [0.899212, 0.967616] | Phi_tol 0.03420223295176972 | Phi_far 0.014175 | contexts 66
+S0 | au1 | r 3 | hc 0.9661722717426724 | hc_exact 966172271742672353673941563923 | interval [0.920965, 1.011380] | Phi_tol 0.04520738621441088 | Phi_far 0.013775 | contexts 66
+S0 | au2 | r 4 | hc 0.9424193253691515 | hc_exact 942419325369151500064250555298 | interval [0.913248, 0.971590] | Phi_tol 0.029171164686841757 | Phi_far 0.010091 | contexts 66
+S0 | au3 | r 4 | hc 1.0368935348224102 | hc_exact 1036893534822410111713868139439 | interval [0.990728, 1.083059] | Phi_tol 0.04616581717807328 | Phi_far 0.01065 | contexts 66
+S0 | au4 | r 4 | hc 1.055712263264301 | hc_exact 1055712263264301072816770791789 | interval [1.023347, 1.088077] | Phi_tol 0.03236514974659426 | Phi_far 0.010117 | contexts 66
+S0 | au5 | r 4 | hc 1.0343980883266526 | hc_exact 1034398088326652497971264971683 | interval [0.985776, 1.083020] | Phi_tol 0.04862198418660662 | Phi_far 0.012067 | contexts 10
+S0 | au6 | r 3 | hc 0.9585176753458359 | hc_exact 958517675345835883290447129065 | interval [0.922489, 0.994547] | Phi_tol 0.03602885682970037 | Phi_far 0.013919 | contexts 10
+S0 | au7 | r 3 | hc 1.0578148473360862 | hc_exact 1057814847336086206795541250468 | interval [1.005683, 1.109947] | Phi_tol 0.052132214207425066 | Phi_far 0.012729 | contexts 10
+S0 | au8 | r 3 | hc 0.9536766230530555 | hc_exact 953676623053055433910562792509 | interval [0.903383, 1.003970] | Phi_tol 0.05029328524455055 | Phi_far 0.013611 | contexts 10
+S0 | au9 | r 3 | hc 1.0484668783648703 | hc_exact 1048466878364870300656253831478 | interval [1.009000, 1.087933] | Phi_tol 0.039466389033525756 | Phi_far 0.011932 | contexts 10
+S0 | au10 | r 3 | hc 0.9660516537939301 | hc_exact 966051653793930074408287711165 | interval [0.930010, 1.002093] | Phi_tol 0.03604116191464428 | Phi_far 0.012367 | contexts 10
+S0 | au11 | r 3 | hc 0.9356961740169876 | hc_exact 935696174016987520708015933886 | interval [0.904884, 0.966508] | Phi_tol 0.03081199770005382 | Phi_far 0.011405 | contexts 10
+S0 | au12 | r 3 | hc 1.0188561149773663 | hc_exact 1018856114977366261805430559854 | interval [0.980878, 1.056834] | Phi_tol 0.037978184810594603 | Phi_far 0.011227 | contexts 10
+S0 | au13 | r 3 | hc 0.9592115947543087 | hc_exact 959211594754308687290960530443 | interval [0.931815, 0.986608] | Phi_tol 0.02739637028918151 | Phi_far 0.011435 | contexts 10
+S0 | au14 | r 4 | hc 1.0279263964545975 | hc_exact 1027926396454597534734082514159 | interval [1.005162, 1.050690] | Phi_tol 0.022763935649512262 | Phi_far 0.011752 | contexts 66
+S0 | au15 | r 5 | hc 1.0207974254037397 | hc_exact 1020797425403739695451605131258 | interval [0.983870, 1.057725] | Phi_tol 0.03692719699490817 | Phi_far 0.00963 | contexts 66
+S0 | au16 | r 5 | hc 1.0473773734580694 | hc_exact 1047377373458069429687808217830 | interval [1.020174, 1.074581] | Phi_tol 0.027203624601753774 | Phi_far 0.009216 | contexts 10
+S0 | au17 | r 6 | hc 1.0446381308281947 | hc_exact 1044638130828194723348233580226 | interval [0.995320, 1.093956] | Phi_tol 0.0493176415204647 | Phi_far 0.007519 | contexts 66
+S0 | Xuin0 | r 7 | hc 0.9414555646879349 | hc_exact 941455564687934851326517212056 | interval [0.901816, 0.981095] | Phi_tol 0.03963931363806571 | Phi_far 0.006271 | contexts 66
+S0 | Xuin1 | r 8 | hc 0.9581221952201913 | hc_exact 958122195220191211879579507118 | interval [0.912438, 1.003807] | Phi_tol 0.0456845960451795 | Phi_far 0.005512 | contexts 66
+S0 | Xu0 | r 8 | hc 0.9476345738275613 | hc_exact 947634573827561330053530863912 | interval [0.914407, 0.980862] | Phi_tol 0.03322790134418781 | Phi_far 0.005531 | contexts 66
+S0 | Xu1 | r 8 | hc 0.909818811385334 | hc_exact 909818811385334099258394787264 | interval [0.891680, 0.927958] | Phi_tol 0.018139259994147977 | Phi_far 0.005536 | contexts 66
+S0 | Xu2 | r 8 | hc 0.9754808304596226 | hc_exact 975480830459622692838458791826 | interval [0.958550, 0.992412] | Phi_tol 0.01693100653368955 | Phi_far 0.005482 | contexts 66
+S0 | Xu3 | r 8 | hc 0.9661019979646908 | hc_exact 966101997964690779146503939349 | interval [0.958336, 0.973868] | Phi_tol 0.007766438722265043 | Phi_far 0.005613 | contexts 66
+S0 | Xu4 | r 8 | hc 0.9395620405054875 | hc_exact 939562040505487540651384479923 | interval [0.926684, 0.952440] | Phi_tol 0.012878340182773791 | Phi_far 0.005479 | contexts 66
+S0 | Xuout0 | r 8 | hc 0.9557472745802222 | hc_exact 955747274580222294586083720741 | interval [0.908249, 1.003246] | Phi_tol 0.04749834910258464 | Phi_far 0.005373 | contexts 66
+S0 | Xuout1 | r 8 | hc 0.9425872514590291 | hc_exact 942587251459029131657490749171 | interval [0.908125, 0.977049] | Phi_tol 0.03446179442958416 | Phi_far 0.005331 | contexts 66
+S0 | Xuout2 | r 8 | hc 0.9432959800225362 | hc_exact 943295980022536248891058350948 | interval [0.900394, 0.986198] | Phi_tol 0.042901685771573835 | Phi_far 0.00538 | contexts 66
+S0 | bu0 | r 8 | hc 0.9540418630446685 | hc_exact 954041863044668563434307470809 | interval [0.915818, 0.992266] | Phi_tol 0.038224014536583896 | Phi_far 0.005392 | contexts 66
+S0 | bu1 | r 8 | hc 1.0363763239871606 | hc_exact 1036376323987160556780667232969 | interval [1.001348, 1.071405] | Phi_tol 0.03502826347095404 | Phi_far 0.005323 | contexts 66
+S0 | bu2 | r 7 | hc 0.9361905163148999 | hc_exact 936190516314899956318569232311 | interval [0.902256, 0.970125] | Phi_tol 0.033934974237713335 | Phi_far 0.006026 | contexts 66
+S0 | bu3 | r 6 | hc 0.9580550726025742 | hc_exact 958055072602574149746131796531 | interval [0.919041, 0.997069] | Phi_tol 0.039013732853624195 | Phi_far 0.006522 | contexts 10
+S0 | bu4 | r 5 | hc 1.0368379653656785 | hc_exact 1036837965365678486005480188862 | interval [1.013291, 1.060385] | Phi_tol 0.023546647226855226 | Phi_far 0.006593 | contexts 10
+S0 | bu5 | r 4 | hc 1.0274453215124477 | hc_exact 1027445321512447743152438074151 | interval [0.992301, 1.062590] | Phi_tol 0.03514428061805998 | Phi_far 0.007544 | contexts 10
+S0 | bu6 | r 4 | hc 1.0617765785449675 | hc_exact 1061776578544967574814642195321 | interval [1.024644, 1.098909] | Phi_tol 0.03713221420742507 | Phi_far 0.007787 | contexts 10
+S0 | bu7 | r 4 | hc 0.9429984265501761 | hc_exact 942998426550176127416784104290 | interval [0.890637, 0.995360] | Phi_tol 0.05236126730931935 | Phi_far 0.00722 | contexts 10
+S0 | bu8 | r 4 | hc 1.044954588499046 | hc_exact 1044954588499046119648678634240 | interval [0.994494, 1.095415] | Phi_tol 0.05046087380902419 | Phi_far 0.007113 | contexts 10
+S0 | bu9 | r 4 | hc 1.0541966094013924 | hc_exact 1054196609401392437510292398875 | interval [1.017495, 1.090898] | Phi_tol 0.03670132634894055 | Phi_far 0.008558 | contexts 10
+S0 | bu10 | r 4 | hc 1.037806236125496 | hc_exact 1037806236125496038533339348648 | interval [1.000191, 1.075421] | Phi_tol 0.03761515498570711 | Phi_far 0.00819 | contexts 10
+S0 | bu11 | r 3 | hc 1.0389711431702997 | hc_exact 1038971143170299749869997144346 | interval [1.002942, 1.075000] | Phi_tol 0.036028856829700036 | Phi_far 0.00825 | contexts 10
+S0 | bu12 | r 3 | hc 1.0615633743990034 | hc_exact 1061563374399003376307231135587 | interval [1.027741, 1.095386] | Phi_tol 0.033822142074250654 | Phi_far 0.010051 | contexts 10
+S0 | bu13 | r 3 | hc 1.0364597446881851 | hc_exact 1036459744688185237878730642766 | interval [0.997741, 1.075178] | Phi_tol 0.03871851236343231 | Phi_far 0.009682 | contexts 10
+S0 | bu14 | r 3 | hc 1.0368906325466694 | hc_exact 1036890632546669311308813916570 | interval [1.000862, 1.072919] | Phi_tol 0.036028856829700716 | Phi_far 0.009875 | contexts 10
+S0 | bu15 | r 3 | hc 1.063643885022634 | hc_exact 1063643885022633862311939615181 | interval [1.030925, 1.096363] | Phi_tol 0.03271878469652583 | Phi_far 0.011143 | contexts 10
+S0 | bu16 | r 3 | hc 1.03541948937637 | hc_exact 1035419489376370001202510988928 | interval [0.986230, 1.084609] | Phi_tol 0.04918992786682573 | Phi_far 0.008923 | contexts 10
+S0 | mn0 | r 3 | hc 0.9465805355185627 | hc_exact 946580535518562676854183107776 | interval [0.911471, 0.981690] | Phi_tol 0.03510939234826339 | Phi_far 0.009662 | contexts 10
+S0 | mn1 | r 3 | hc 0.960597968971216 | hc_exact 960597968971215976483795803273 | interval [0.920041, 1.001155] | Phi_tol 0.040557441326307106 | Phi_far 0.010405 | contexts 10
+S0 | mn2 | r 3 | hc 1.0189654439292417 | hc_exact 1018965443929241784677104692314 | interval [1.002942, 1.034989] | Phi_tol 0.016023157588643026 | Phi_far 0.010775 | contexts 10
+S1 | mw0 | r 3 | hc 1.0461757164502261 | hc_exact 1046175716450226071517292013691 | interval [0.995084, 1.097268] | Phi_tol 0.051091958895610246 | Phi_far 0.013163 | contexts 12
+S1 | mw1 | r 3 | hc 1.051786290411672 | hc_exact 1051786290411671961320265715666 | interval [1.025621, 1.077952] | Phi_tol 0.026165335842554732 | Phi_far 0.013123 | contexts 12
+S1 | mw2 | r 3 | hc 0.9420340100923414 | hc_exact 942034010092341396124734294732 | interval [0.900423, 0.983645] | Phi_tol 0.04161084989245712 | Phi_far 0.012172 | contexts 68
+S1 | av0 | r 3 | hc 0.9516717430541959 | hc_exact 951671743054195890436124066705 | interval [0.902419, 1.000925] | Phi_tol 0.04925302993273532 | Phi_far 0.013461 | contexts 68
+S1 | av1 | r 3 | hc 0.9531555896499958 | hc_exact 953155589649995832707512784522 | interval [0.917452, 0.988860] | Phi_tol 0.03570408394858202 | Phi_far 0.012063 | contexts 68
+S1 | av2 | r 3 | hc 1.0375507969809656 | hc_exact 1037550796980965671306881700039 | interval [1.013820, 1.061282] | Phi_tol 0.02373081744837632 | Phi_far 0.013286 | contexts 68
+S1 | av3 | r 3 | hc 1.0273963702891815 | hc_exact 1027396370289181508507144295644 | interval [0.994247, 1.060546] | Phi_tol 0.03314967255501048 | Phi_far 0.014902 | contexts 12
+S1 | av4 | r 3 | hc 1.0596613433702189 | hc_exact 1059661343370218906496291088369 | interval [1.030984, 1.088338] | Phi_tol 0.028677146432258955 | Phi_far 0.013232 | contexts 12
+S1 | av5 | r 3 | hc 1.0364597446881845 | hc_exact 1036459744688184545413157476850 | interval [0.986610, 1.086310] | Phi_tol 0.04984986882720415 | Phi_far 0.012213 | contexts 12
+S1 | av6 | r 3 | hc 0.9475 | hc_exact 947499999999999997930523844386 | interval [0.914413, 0.980587] | Phi_tol 0.03308657048910056 | Phi_far 0.012524 | contexts 12
+S1 | av7 | r 3 | hc 0.9628677857925753 | hc_exact 962867785792575253472108301442 | interval [0.913310, 1.012425] | Phi_tol 0.04955771365940053 | Phi_far 0.011079 | contexts 12
+S1 | av8 | r 3 | hc 0.9482986736510592 | hc_exact 948298673651059285058113249111 | interval [0.918016, 0.978582] | Phi_tol 0.030283121635129338 | Phi_far 0.0109 | contexts 12
+S1 | av9 | r 3 | hc 0.9435174583475853 | hc_exact 943517458347585303360221242534 | interval [0.895000, 0.992035] | Phi_tol 0.04851745834758545 | Phi_far 0.011396 | contexts 12
+S1 | av10 | r 3 | hc 0.9552831216351295 | hc_exact 955283121635129557636010446154 | interval [0.905662, 1.004904] | Phi_tol 0.0496208157253101 | Phi_far 0.010825 | contexts 12
+S1 | av11 | r 3 | hc 0.9464597446881846 | hc_exact 946459744688184616531791437464 | interval [0.913310, 0.979609] | Phi_tol 0.03314967255501048 | Phi_far 0.009774 | contexts 12
+S1 | av12 | r 3 | hc 1.0354194893763695 | hc_exact 1035419489376369554201613295670 | interval [0.987333, 1.083506] | Phi_tol 0.048086570489100935 | Phi_far 0.00919 | contexts 12
+S1 | av13 | r 3 | hc 1.0545805106236301 | hc_exact 1054580510623630098800004465153 | interval [1.021494, 1.087667] | Phi_tol 0.03308657048910078 | Phi_far 0.009451 | contexts 12
+S1 | av14 | r 4 | hc 1.0346323107869393 | hc_exact 1034632310786939230561412957095 | interval [0.985075, 1.084190] | Phi_tol 0.0495577136594002 | Phi_far 0.008197 | contexts 12
+S1 | av15 | r 5 | hc 0.9497580318394395 | hc_exact 949758031839439553155493577180 | interval [0.924337, 0.975179] | Phi_tol 0.025420835655510194 | Phi_far 0.008038 | contexts 12
+S1 | av16 | r 5 | hc 1.0530242014329059 | hc_exact 1053024201432905937722447901591 | interval [1.007750, 1.098299] | Phi_tol 0.04527466761341087 | Phi_far 0.008341 | contexts 12
+S1 | av17 | r 6 | hc 0.9578575345722102 | hc_exact 957857534572210235141977004946 | interval [0.910218, 1.005497] | Phi_tol 0.04763925396408414 | Phi_far 0.007413 | contexts 68
+S1 | Xvin0 | r 7 | hc 1.0483531793108576 | hc_exact 1048353179310857531613216563689 | interval [1.006365, 1.090341] | Phi_tol 0.04198816861344261 | Phi_far 0.006297 | contexts 68
+S1 | Xvin1 | r 8 | hc 1.0556946208008962 | hc_exact 1055694620800896119644362073519 | interval [1.026657, 1.084732] | Phi_tol 0.029037196193276864 | Phi_far 0.005594 | contexts 68
+S1 | Xv0 | r 8 | hc 0.9607954969991839 | hc_exact 960795496999183860163288428275 | interval [0.915714, 1.005877] | Phi_tol 0.0450818385402036 | Phi_far 0.005565 | contexts 68
+S1 | Xv1 | r 8 | hc 1.0844148403183826 | hc_exact 1084414840318382683613951883601 | interval [1.067143, 1.101687] | Phi_tol 0.017271799120507348 | Phi_far 0.005813 | contexts 68
+S1 | Xv2 | r 8 | hc 1.0160059490057107 | hc_exact 1016005949005710797768368498231 | interval [1.004144, 1.027868] | Phi_tol 0.01186172521038575 | Phi_far 0.005729 | contexts 68
+S1 | Xv3 | r 8 | hc 0.9326551033433832 | hc_exact 932655103343383208787943078046 | interval [0.925352, 0.939958] | Phi_tol 0.007302895905626682 | Phi_far 0.005599 | contexts 68
+S1 | Xv4 | r 8 | hc 1.0428593821285879 | hc_exact 1042859382128587917750260855608 | interval [1.002051, 1.083668] | Phi_tol 0.04080885399887628 | Phi_far 0.005326 | contexts 68
+S1 | Xvout0 | r 8 | hc 1.0591348777863536 | hc_exact 1059134877786353724702837483369 | interval [1.033417, 1.084853] | Phi_tol 0.025717655526150345 | Phi_far 0.005256 | contexts 68
+S1 | Xvout1 | r 8 | hc 0.9409263979063375 | hc_exact 940926397906337461536056903049 | interval [0.894158, 0.987695] | Phi_tol 0.046768177138384624 | Phi_far 0.005222 | contexts 68
+S1 | Xvout2 | r 8 | hc 1.0457300318710405 | hc_exact 1045730031871040446927696483779 | interval [0.995759, 1.095701] | Phi_tol 0.04997107798865754 | Phi_far 0.005193 | contexts 68
+S1 | bv0 | r 8 | hc 1.0545211588725842 | hc_exact 1054521158872584172608634737428 | interval [1.024952, 1.084091] | Phi_tol 0.029569618271806188 | Phi_far 0.005238 | contexts 68
+S1 | bv1 | r 7 | hc 0.9434054021947537 | hc_exact 943405402194753681499905291860 | interval [0.895432, 0.991379] | Phi_tol 0.04797338052614145 | Phi_far 0.005971 | contexts 68
+S1 | bv2 | r 6 | hc 1.043672895661534 | hc_exact 1043672895661533873508991837766 | interval [0.994274, 1.093072] | Phi_tol 0.049398693214713615 | Phi_far 0.007255 | contexts 12
+S1 | bv3 | r 5 | hc 1.053392808015844 | hc_exact 1053392808015843852953701249580 | interval [1.020532, 1.086254] | Phi_tol 0.03286110425800772 | Phi_far 0.007539 | contexts 12
+S1 | bv4 | r 4 | hc 1.0353275724240087 | hc_exact 1035327572424008722938377671747 | interval [0.987241, 1.083414] | Phi_tol 0.0480865704891014 | Phi_far 0.008396 | contexts 12
+S1 | bv5 | r 4 | hc 0.9475 | hc_exact 947499999999999966163645187318 | interval [0.914413, 0.980587] | Phi_tol 0.03308657048910089 | Phi_far 0.009651 | contexts 12
+S1 | bv6 | r 4 | hc 0.9618992369432864 | hc_exact 961899236943286361466418930281 | interval [0.914073, 1.009726] | Phi_tol 0.04782650666114696 | Phi_far 0.009639 | contexts 12
+S1 | bv7 | r 4 | hc 0.9476067195358397 | hc_exact 947606719535839697981273104494 | interval [0.914473, 0.980740] | Phi_tol 0.03313328518513968 | Phi_far 0.008416 | contexts 12
+S1 | bv8 | r 5 | hc 1.0273048749188847 | hc_exact 1027304874918884659356499512772 | interval [0.991673, 1.062937] | Phi_tol 0.03563216723150816 | Phi_far 0.006959 | contexts 12
+S1 | bv9 | r 6 | hc 0.9598538296328444 | hc_exact 959853829632844398010324049987 | interval [0.928854, 0.990853] | Phi_tol 0.030999601867343306 | Phi_far 0.006878 | contexts 68
+S1 | bv10 | r 6 | hc 0.9432211263587773 | hc_exact 943221126358777252494718528189 | interval [0.916083, 0.970359] | Phi_tol 0.02713803921045769 | Phi_far 0.007269 | contexts 68
+S1 | bv11 | r 5 | hc 0.9478042682722423 | hc_exact 947804268272242242873797438324 | interval [0.910188, 0.985421] | Phi_tol 0.037616291674917736 | Phi_far 0.009365 | contexts 68
+S1 | bv12 | r 4 | hc 1.0469183947408058 | hc_exact 1046918394740805803263346969657 | interval [1.002203, 1.091634] | Phi_tol 0.04471513861445385 | Phi_far 0.010524 | contexts 68
+S1 | bv13 | r 4 | hc 0.9552297744113183 | hc_exact 955229774411318236911613938814 | interval [0.909422, 1.001037] | Phi_tol 0.045807713659400416 | Phi_far 0.009777 | contexts 12
+S1 | bv14 | r 4 | hc 1.0417660273647045 | hc_exact 1041766027364704484845872150480 | interval [1.004021, 1.079511] | Phi_tol 0.03774460945886038 | Phi_far 0.009292 | contexts 12
+S1 | bv15 | r 4 | hc 1.0543766752319284 | hc_exact 1054376675231928391032938140008 | interval [1.029485, 1.079269] | Phi_tol 0.024891947979147785 | Phi_far 0.009086 | contexts 12
+S1 | bv16 | r 4 | hc 0.9439554626928257 | hc_exact 943955462692825676395566571848 | interval [0.895261, 0.992650] | Phi_tol 0.04869432884059757 | Phi_far 0.008715 | contexts 12
+S1 | bv17 | r 3 | hc 1.0450846641574452 | hc_exact 1045084664157445200831420460042 | interval [0.993993, 1.096177] | Phi_tol 0.05109195889560952 | Phi_far 0.013356 | contexts 12
+S1 | bv18 | r 3 | hc 1.0539080411043908 | hc_exact 1053908041104390803154422717348 | interval [1.023993, 1.083823] | Phi_tol 0.029915335842554628 | Phi_far 0.013881 | contexts 12
+S1 | bv19 | r 3 | hc 0.9435174583475846 | hc_exact 943517458347584650517645995815 | interval [0.895000, 0.992035] | Phi_tol 0.04851745834758594 | Phi_far 0.011624 | contexts 12
+S1 | me0 | r 3 | hc 1.044900771261158 | hc_exact 1044900771261157904871272887137 | interval [0.993993, 1.095809] | Phi_tol 0.050908065999323016 | Phi_far 0.010602 | contexts 12
+S1 | me1 | r 3 | hc 1.0539080411043897 | hc_exact 1053908041104389824576478409789 | interval [1.023993, 1.083823] | Phi_tol 0.029915335842554888 | Phi_far 0.011018 | contexts 12
+S1 | me2 | r 3 | hc 0.9707184738619781 | hc_exact 970718473861978083406594178930 | interval [0.949402, 0.992035] | Phi_tol 0.021316442833193495 | Phi_far 0.011886 | contexts 12
+S1 | ms0 | r 3 | hc 0.9363561149773663 | hc_exact 936356114977366257972479896582 | interval [0.902534, 0.970178] | Phi_tol 0.03382214207425071 | Phi_far 0.011757 | contexts 12
+S1 | ms1 | r 3 | hc 0.9635402553118153 | hc_exact 963540255311815338065674804249 | interval [0.924822, 1.002259] | Phi_tol 0.03871851236343217 | Phi_far 0.012299 | contexts 12
+S1 | ms2 | r 3 | hc 1.0368906325466694 | hc_exact 1036890632546669414138717116565 | interval [1.000862, 1.072919] | Phi_tol 0.036028856829700195 | Phi_far 0.013491 | contexts 12
+S1 | au0 | r 3 | hc 0.9384366256009967 | hc_exact 938436625600996764784408676133 | interval [0.907177, 0.969697] | Phi_tol 0.031259946611170236 | Phi_far 0.014175 | contexts 68
+S1 | au1 | r 3 | hc 0.9697239255366025 | hc_exact 969723925536602497968176643877 | interval [0.923045, 1.016402] | Phi_tol 0.04667852938471062 | Phi_far 0.013775 | contexts 68
+S1 | au2 | r 4 | hc 0.9485077476611651 | hc_exact 948507747661165043687443374884 | interval [0.923233, 0.973782] | Phi_tol 0.025274525595007646 | Phi_far 0.010091 | contexts 68
+S1 | au3 | r 4 | hc 1.0377030995038417 | hc_exact 1037703099503841639517358417150 | interval [0.987324, 1.088082] | Phi_tol 0.05037904946087168 | Phi_far 0.01065 | contexts 68
+S1 | au4 | r 4 | hc 1.051813712391721 | hc_exact 1051813712391721144363493273778 | interval [1.015235, 1.088392] | Phi_tol 0.03657838202939266 | Phi_far 0.010117 | contexts 68
+S1 | au5 | r 4 | hc 1.0347130364793873 | hc_exact 1034713036479387358382445649325 | interval [0.983041, 1.086385] | Phi_tol 0.051671953151370596 | Phi_far 0.012067 | contexts 12
+S1 | au6 | r 3 | hc 0.941805061786395 | hc_exact 941805061786394972338924439589 | interval [0.908055, 0.975555] | Phi_tol 0.03375000000000012 | Phi_far 0.013919 | contexts 12
+S1 | au7 | r 3 | hc 1.0466911627395201 | hc_exact 1046691162739520011089377921916 | interval [0.997133, 1.096249] | Phi_tol 0.04955771365940052 | Phi_far 0.012729 | contexts 12
+S1 | au8 | r 3 | hc 0.9547168783648706 | hc_exact 954716878364870655618262742700 | interval [0.903383, 1.006050] | Phi_tol 0.05133354055636577 | Phi_far 0.013611 | contexts 12
+S1 | au9 | r 3 | hc 1.045807930657651 | hc_exact 1045807930657651090100171000877 | interval [1.009000, 1.082615] | Phi_tol 0.03680744132630654 | Phi_far 0.011932 | contexts 12
+S1 | au10 | r 3 | hc 0.9624999999999999 | hc_exact 962499999999999884561878287799 | interval [0.927930, 0.997070] | Phi_tol 0.03457001874434454 | Phi_far 0.012367 | contexts 12
+S1 | au11 | r 3 | hc 0.9356961740169876 | hc_exact 935696174016987520708015933886 | interval [0.904884, 0.966508] | Phi_tol 0.03081199770005382 | Phi_far 0.011405 | contexts 12
+S1 | au12 | r 3 | hc 1.0188561149773663 | hc_exact 1018856114977366261805430559854 | interval [0.980878, 1.056834] | Phi_tol 0.037978184810594603 | Phi_far 0.011227 | contexts 12
+S1 | au13 | r 3 | hc 0.957740451584009 | hc_exact 957740451584008945625924615357 | interval [0.931815, 0.983666] | Phi_tol 0.025925227118881768 | Phi_far 0.011435 | contexts 12
+S1 | au14 | r 4 | hc 1.0279263964545975 | hc_exact 1027926396454597534734082514159 | interval [1.005162, 1.050690] | Phi_tol 0.022763935649512262 | Phi_far 0.011752 | contexts 68
+S1 | au15 | r 5 | hc 1.0262321555841614 | hc_exact 1026232155584161387044821588594 | interval [0.997988, 1.054476] | Phi_tol 0.028244247121310056 | Phi_far 0.00963 | contexts 68
+S1 | au16 | r 5 | hc 1.054095427570168 | hc_exact 1054095427570167930693301867555 | interval [1.030405, 1.077785] | Phi_tol 0.023690012580788067 | Phi_far 0.009216 | contexts 12
+S1 | au17 | r 6 | hc 1.0426874862487947 | hc_exact 1042687486248794721233700833030 | interval [0.994146, 1.091229] | Phi_tol 0.048541556440791875 | Phi_far 0.007519 | contexts 68
+S1 | Xuin0 | r 7 | hc 0.9424604648819425 | hc_exact 942460464881942479383413516165 | interval [0.906701, 0.978220] | Phi_tol 0.03575995634255861 | Phi_far 0.006271 | contexts 68
+S1 | Xuin1 | r 8 | hc 0.9613137928084603 | hc_exact 961313792808460330037178186839 | interval [0.913283, 1.009344] | Phi_tol 0.04803059332136185 | Phi_far 0.005512 | contexts 68
+S1 | Xu0 | r 8 | hc 0.9612180393275033 | hc_exact 961218039327503222268110008941 | interval [0.930142, 0.992294] | Phi_tol 0.03107576468788614 | Phi_far 0.005531 | contexts 68
+S1 | Xu1 | r 8 | hc 0.9082716760747795 | hc_exact 908271676074779514533788189780 | interval [0.888443, 0.928101] | Phi_tol 0.019828958775083273 | Phi_far 0.005536 | contexts 68
+S1 | Xu2 | r 8 | hc 0.9812334329611904 | hc_exact 981233432961190326052446587739 | interval [0.964057, 0.998410] | Phi_tol 0.017176153226338083 | Phi_far 0.005482 | contexts 68
+S1 | Xu3 | r 8 | hc 0.9727522528518786 | hc_exact 972752252851878647924387700968 | interval [0.965008, 0.980496] | Phi_tol 0.007743829674516266 | Phi_far 0.005613 | contexts 68
+S1 | Xu4 | r 8 | hc 0.9421616198431495 | hc_exact 942161619843149539329681013659 | interval [0.929872, 0.954451] | Phi_tol 0.012289318960077476 | Phi_far 0.005479 | contexts 68
+S1 | Xuout0 | r 8 | hc 0.9542348635009846 | hc_exact 954234863500984633998443173513 | interval [0.906250, 1.002220] | Phi_tol 0.047984862147915405 | Phi_far 0.005373 | contexts 68
+S1 | Xuout1 | r 8 | hc 0.9553951184229306 | hc_exact 955395118422930552259766332707 | interval [0.920655, 0.990136] | Phi_tol 0.03474042445088628 | Phi_far 0.005331 | contexts 68
+S1 | Xuout2 | r 8 | hc 0.9397315015343822 | hc_exact 939731501534382199346456311615 | interval [0.892782, 0.986681] | Phi_tol 0.04694940848024515 | Phi_far 0.00538 | contexts 68
+S1 | bu0 | r 8 | hc 0.9532461404527627 | hc_exact 953246140452762732039533789020 | interval [0.913854, 0.992639] | Phi_tol 0.039392360915780064 | Phi_far 0.005392 | contexts 68
+S1 | bu1 | r 8 | hc 1.039906423503067 | hc_exact 1039906423503067129534397795991 | interval [1.003174, 1.076639] | Phi_tol 0.03673257361679283 | Phi_far 0.005323 | contexts 68
+S1 | bu2 | r 7 | hc 0.9331487324328686 | hc_exact 933148732432868544371558635579 | interval [0.900570, 0.965728] | Phi_tol 0.03257879926449342 | Phi_far 0.006026 | contexts 68
+S1 | bu3 | r 6 | hc 0.9570543932838746 | hc_exact 957054393283874659110331020475 | interval [0.917607, 0.996502] | Phi_tol 0.039447871610156594 | Phi_far 0.006522 | contexts 12
+S1 | bu4 | r 5 | hc 1.037792318116913 | hc_exact 1037792318116913125152546854738 | interval [1.013291, 1.062293] | Phi_tol 0.024500999978089865 | Phi_far 0.006593 | contexts 12
+S1 | bu5 | r 4 | hc 1.0291580463435033 | hc_exact 1029158046343503251493239825725 | interval [0.994382, 1.063935] | Phi_tol 0.034776494825485046 | Phi_far 0.007544 | contexts 12
+S1 | bu6 | r 4 | hc 1.0586110001521896 | hc_exact 1058611000152189634878758400852 | interval [1.028611, 1.088611] | Phi_tol 0.029999999999999978 | Phi_far 0.007787 | contexts 12
+S1 | bu7 | r 4 | hc 0.9463210272422121 | hc_exact 946321027242212173600074868593 | interval [0.898602, 0.994040] | Phi_tol 0.047718784696526025 | Phi_far 0.00722 | contexts 12
+S1 | bu8 | r 4 | hc 1.04809064047609 | hc_exact 1048090640476089838285027922828 | interval [0.996574, 1.099607] | Phi_tol 0.05151641516243746 | Phi_far 0.007113 | contexts 12
+S1 | bu9 | r 4 | hc 1.0542314097820153 | hc_exact 1054231409782015330610232000918 | interval [1.018938, 1.089525] | Phi_tol 0.035293285244550394 | Phi_far 0.008558 | contexts 12
+S1 | bu10 | r 4 | hc 1.0332045477484038 | hc_exact 1033204547748403802584803184891 | interval [0.992647, 1.073762] | Phi_tol 0.04055744132630657 | Phi_far 0.00819 | contexts 12
+S1 | bu11 | r 3 | hc 1.0368906325466694 | hc_exact 1036890632546669296541220452084 | interval [1.000862, 1.072919] | Phi_tol 0.03602885682970002 | Phi_far 0.00825 | contexts 12
+S1 | bu12 | r 3 | hc 1.0626036297108186 | hc_exact 1062603629710818588223340685880 | interval [1.027741, 1.097466] | Phi_tol 0.03486239738606587 | Phi_far 0.010051 | contexts 12
+S1 | bu13 | r 3 | hc 1.0364597446881851 | hc_exact 1036459744688185237878730642766 | interval [0.997741, 1.075178] | Phi_tol 0.03871851236343231 | Phi_far 0.009682 | contexts 12
+S1 | bu14 | r 3 | hc 1.0389711431702997 | hc_exact 1038971143170299753928189545629 | interval [1.002942, 1.075000] | Phi_tol 0.036028856829700716 | Phi_far 0.009875 | contexts 12
+S1 | bu15 | r 3 | hc 1.058621088058404 | hc_exact 1058621088058403945209148023243 | interval [1.022960, 1.094282] | Phi_tol 0.035661071037125326 | Phi_far 0.011143 | contexts 12
+S1 | bu16 | r 3 | hc 1.0389711431703001 | hc_exact 1038971143170300217408396539154 | interval [0.988310, 1.089632] | Phi_tol 0.05066107103712547 | Phi_far 0.008923 | contexts 12
+S1 | mn0 | r 3 | hc 0.9468906325466693 | hc_exact 946890632546669318912682002968 | interval [0.911230, 0.982552] | Phi_tol 0.03566107103712581 | Phi_far 0.009662 | contexts 12
+S1 | mn1 | r 3 | hc 0.9635402553118154 | hc_exact 963540255311815469754368294627 | interval [0.925925, 1.001155] | Phi_tol 0.03761515498570761 | Phi_far 0.010405 | contexts 12
+S1 | mn2 | r 3 | hc 1.0193963317877264 | hc_exact 1019396331787726336795131132439 | interval [1.000862, 1.037931] | Phi_tol 0.01853455607075796 | Phi_far 0.010775 | contexts 12

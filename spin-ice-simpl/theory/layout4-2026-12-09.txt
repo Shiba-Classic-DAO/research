@@ -1,0 +1,63 @@
+layout4.py: layout3 with the S-spacer contract of the crossing block; 2026-12-09 06:11
+
+== potential (unchanged from layout3), ring on: H 69, V 51, D 0 (513 hops per gate)
+
+== hand-written circuits, every input assignment, ring on ==
+  XOR        : ok 4/4; 34 x 112, 308 cells; blocks 4 (S0 2, S1 2); S-contract violations 0, non-WIRE_SN S feeders 0
+     blocks (anchor, vertical kind, declared sigma(S)): (15, 4) k S0, (21, 11) b S1, (24, 11) k S0, (27, 18) a S1
+  half adder : ok 4/4; 43 x 145, 540 cells; blocks 9 (S0 5, S1 4); S-contract violations 0, non-WIRE_SN S feeders 0
+     blocks (anchor, vertical kind, declared sigma(S)): (15, 4) k S0, (21, 11) b S1, (24, 4) k S0, (24, 11) k S0, (27, 18) a S1, (33, 4) k S0, (36, 25) a S1, (39, 25) b S1, (42, 25) k S0
+  majority   : ok 8/8; 52 x 180, 605 cells; blocks 4 (S0 2, S1 2); S-contract violations 0, non-WIRE_SN S feeders 0
+     blocks (anchor, vertical kind, declared sigma(S)): (27, 18) a S1, (33, 4) k S0, (42, 4) k S0, (45, 32) a S1
+
+== pcell(X, Y) from counters (with the declared variant) equals the expanded grid ==
+  XOR        : 4408 cells compared, 0 differ
+  half adder : 7003 cells compared, 0 differ
+  majority   : 10304 cells compared, 0 differ
+
+== 1000 random circuits (n 2..6, m 5..30, random catalogue and block latencies, random inputs, ring on); layout3's checks plus the S-spacer contract and the strict S feeder ==
+  pass 1000/1000 (failing []); NAND tiles 17548, retimers 15372, blocks 128115: declared S0 78840, S1 49275; S-contract violations 0; non-WIRE_SN S feeders 0
+  measured sigma(S) by vertical kind: a sigma 1: 32488, b sigma 1: 16787, k sigma 0: 78840  (366 s)
+
+== mutations of the S-spacer contract (200 random circuits each, random catalogue and block latencies); detection is counted on the NEW checks only (s_contract, s_feed) ==
+  two parity tiles around one branch block (sigma(S) flipped only there)  : detected 197 of 197 applicable; also caught by layout3's checks 0
+  checker with the variant table inverted                                 : detected 199 of 199 applicable; also caught by layout3's checks 0
+  layout declares S0 for every block                                      : detected 198 of 198 applicable; also caught by layout3's checks 0
+  CONST directly under a block (A5, S side)                               : detected 199 of 199 applicable
+  CONTROL: unmutated layout passes s_contract and s_feed                  : detected 200 of 200 applicable
+layout4.py: layout3 with the S-spacer contract of the crossing block; 2026-12-09 06:11
+
+
+== island level: gates [(0, 1), (0, 2), (1, 2), (3, 4)], ring on (real catalogue tiles of certify_local3, block #1 of tiles_cross2) ==
+  physical 34 x 112, 308 cells, 4 blocks; islands 4977, inputs ['n1', 'x0', 'x1'], cycles 600  (26 s)
+  ports compared 1228 (all 4 inputs): P mismatches 0, spacer mismatches 0, ideal value mismatches 0; read-out = circuit for all inputs: True; min cross-cell clearance 1.732
+    block (15, 4): vertical ('k', 1), declared sigma(S) 0; island network sigma(W) 0, sigma(S) 0; S feeder ['WIRE_SN']
+    block (21, 11): vertical ('b', 2), declared sigma(S) 1; island network sigma(W) 0, sigma(S) 1; S feeder ['WIRE_SN']
+    block (24, 11): vertical ('k', 2), declared sigma(S) 0; island network sigma(W) 1, sigma(S) 0; S feeder ['WIRE_SN']
+    block (27, 18): vertical ('a', 3), declared sigma(S) 1; island network sigma(W) 0, sigma(S) 1; S feeder ['WIRE_SN']
+  declared variant = measured sigma(S) at 4 of 4 blocks
+  convention: certify_cross.build_x(sig = (sigma W, sigma S)) and this layout give the same spacer to every block island: 0 mismatches over 4 x 105 islands
+  picture: layout4-xor.png
+
+== LC(k, r_k), D = 3, on every island of the XOR layout ==
+  labels: (S) inconsistent none; structural sigma vs compose_sched spacers: 0 disagreements
+  4970 computed islands certified in 355 s; block islands with r_k > 3 whose patch leaves their block: none; dump layout4-lc-XOR.json
+
+== fixed thresholds on the XOR layout: block islands HX_S<variant> (certify_cross2 (its verdicts: S0 certified True, S1 True)), catalogue islands certify_local3's hc; own far sum (float x (1 + 1e-6)) outside N(k, r_k) ==
+  RADIUS of the threshold source equals the radius used here: True
+  NAND            :   217 islands, smallest slack +0.006350 at t24_14_r
+  const one       :    30 islands, smallest slack +0.013945 at t24_-54_w14
+  const zero      :    15 islands, smallest slack +0.016024 at t15_-27_w14
+  cross S0        :   210 islands, smallest slack +0.005287 at t15_4_Xv3
+  cross S1        :   210 islands, smallest slack +0.005181 at t21_11_Xv3
+  fan-out W->E,N  :    25 islands, smallest slack +0.016359 at t12_4_w14
+  parity S->N     :   234 islands, smallest slack +0.012989 at t24_15_w17
+  turn S->E       :   120 islands, smallest slack +0.016951 at t24_18_w14
+  turn W->N       :    54 islands, smallest slack +0.020566 at t27_11_w14
+  wire S->N       :  3255 islands, smallest slack +0.011211 at t21_10_w14
+  wire W->E       :   600 islands, smallest slack +0.013657 at t20_11_w14
+  failures 0 []; islands without a threshold 0 []
+  NAND reader r (7 instances): smallest slack +0.006350 at t24_14_r (own far sum 0.006557); this is the in-layout slack with the actual far sum, not certify_cross's 5L-grid budget slack
+  S0 tightest: Xv3 at (15, 4) (r 8) slack +0.005287, far 0.002049, Phi_tol 0.007271; Xu3 at (24, 11) (r 8) slack +0.005622, far 0.002144, Phi_tol 0.007766; Xu3 at (15, 4) (r 8) slack +0.005685, far 0.002081, Phi_tol 0.007766; Xv3 at (24, 11) (r 8) slack +0.008512, far 0.002110, Phi_tol 0.007271
+  S1 tightest: Xv3 at (21, 11) (r 8) slack +0.005181, far 0.002121, Phi_tol 0.007303; Xv3 at (27, 18) (r 8) slack +0.005246, far 0.002057, Phi_tol 0.007303; Xu3 at (21, 11) (r 8) slack +0.005595, far 0.002149, Phi_tol 0.007744; Xu3 at (27, 18) (r 8) slack +0.005657, far 0.002087, Phi_tol 0.007744
+  own intervals at r_k, one hc per block island over all 4 blocks of this layout: smallest half-width +0.005622 (Xu3)  (layout3 at r = 3: Xv3 -0.000183)

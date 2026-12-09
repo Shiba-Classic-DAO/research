@@ -14,9 +14,10 @@ wire, turn, delay, fan-out, parity, NAND and inverter tiles (a full NAND assembl
 certifies), a 2×2 crossing tile (+0.0096), one fixed threshold per tile island with adjacency
 rules and a far-field sum (float) that holds on the tile grid for the catalogue, a logspace layout
 with real crossing blocks whose XOR certifies at island level with per-instance thresholds, and a
-proof draft with an explicit gap table (`PROOF.md`). Open: the crossing block fails the far-field
-condition at one island by 0.0012 (a spacer contract is the candidate fix), so it is not yet a
-certified tile.
+proof draft with an explicit gap table (`PROOF.md`), the crossing block certified as two tiles
+under a spacer contract, and an XOR with crossings certified at island level with one fixed
+threshold per tile island. Open: a far-field bound for arbitrary layouts with blocks (exact, not
+float), the argued steps computed or proved, and the layout's correctness as a theorem.
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -558,6 +559,29 @@ section. P-hardness is stated only as a conditional theorem under hypotheses H1�
 PROVED, COMPUTED, ARGUED, CITING or OPEN; two of them are the open crossing strands. It lists 14
 inconsistencies between the documents (several are fixed in this round's THEORY.md edits; the
 rest stay listed there).
+
+### Ninth round (9 December 2026): the crossing block certified under a spacer contract, XOR with fixed thresholds
+
+Two strands, both re-run by the main loop with identical results (apart from timings).
+
+**Crossing block as two tiles** (`certify_cross2.md`/`.py`, output `certify-cross2-2026-12-09.txt`).
+The contract fixes the spacer at the block's S input, which gives two tile variants, CROSS_S0 and
+CROSS_S1 (σ(W) free). Fixed thresholds are the intersections over each variant's own contexts
+(66 resp. 68). Both are **CERTIFIED**: tightest island Xv3 at +0.001671 (S0) and +0.001704 (S1),
+Xu3 at +0.00215; every other island at least +0.0052. Controls fail, among them the all-contexts
+version of the eighth round. Exports `CONTRACT_CROSS_S0/S1`, `HX_S0/S1`, `RADIUS`.
+
+**Layout with the contract** (`layout4.md`/`.py`, output `layout4-2026-12-09.txt`, picture
+`layout4-xor.png`). No geometry change: the S spacer at a block is a fixed function of the kind of
+vertical that crosses there (operand branches 1, constant columns 0), proved by a parity count of
+the rows between block and consumer and measured over 128 115 blocks with 0 violations. The checker
+asserts the contract and a straight S feeder; four new mutations are caught only by the new checks.
+1000/1000 random circuits pass. The XOR from real tiles (4977 islands) passes the local
+certificate with **one fixed threshold per tile island**: block islands at their radius r_k with
+the variant thresholds, catalogue islands with `certify_local3`'s thresholds, the design's own far
+sum (float). 0 failures; smallest slack +0.0052 (crossing), NAND reader +0.0064. The eighth
+round's Xv3 split was an artefact of using r = 3 for block islands. Not run: the half adder at
+island level.
 
 ## Open steps
 
