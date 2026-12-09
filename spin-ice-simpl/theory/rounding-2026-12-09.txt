@@ -1,0 +1,99 @@
+rounding.py -- H6: exact lattice geometry and couplings rounded to b bits (9 December 2026)
+far cell (1000000, 1000000); margins: NAND reader 0.00027829, block Xv3 0.0016711
+
+== (1) positions on the lattice (Z/1000 + Z/2 sqrt3)^2
+   uniqueness gap: min over 0 < |2b| <= 1600 of dist(b sqrt3, Z/1000) = 1.613e-07 >> 2 tol = 2e-11
+   S = np.float64(13.660254037844386) snaps to 5 + 5 sqrt3; L = np.float64(2.732050807568877) snaps to 1 + 1 sqrt3
+   874 coordinates (16 tiles, the block, the 4 port positions; tol 1e-11): every one has a UNIQUE lattice point within 1e-11 (asserted); largest |binary64 - lattice| = 5.39e-14; largest |2a|, |2b| = 2689/100
+   NAND r at cell (1, 1): lattice coordinates x = 17/2 + 15/2 sqrt3, y = 15/2 + 15/2 sqrt3 (5 bits per integer); binary64 p + cell*S is off by 3.20e-15
+   NAND r at cell (1000, 1000): lattice coordinates x = 10007/2 + 10005/2 sqrt3, y = 10005/2 + 10005/2 sqrt3 (14 bits per integer); binary64 p + cell*S is off by 4.57e-14
+   NAND r at cell (1000000, 1000000): lattice coordinates x = 10000007/2 + 10000005/2 sqrt3, y = 10000005/2 + 10000005/2 sqrt3 (24 bits per integer); binary64 p + cell*S is off by 2.91e-12
+
+== (2) NAND harness (certify_local3.build, offset +0): 94 islands; 968 pairs recomputed exactly at cell (1000000, 1000000)  [3 s]
+   t11_r (patch r = 3.0, 10 near couplings, sum |J| = 0.150799, smallest distance 1.0000)
+      exact enclosure width at the far cell: 1 x 1e-30; far lattice J vs lattice J at the harness cell (translation): max 0.0e+00
+      far lattice J vs certificate J (binary64 harness coordinates): max 1.13e-16, sum over the patch 4.37e-16  = delta_geo of this island
+      control, binary64 coordinates at the far cell: max |J_float - J| 1.19e-10, sum 2.90e-10
+      LC near bounds: certificate lower +1.055591702432 upper +1.081405939696; far lattice: shift 2.56e-16 (asserted <= delta_geo); configs and L1 identical (43 configurations)
+      harness tolerance with hc = 1.068498821: 0.012907119; Phi_far (exact UB) 0.012628822; harness slack +0.0002783; certified (all contexts) margin +0.0002783
+      rounded J~ in 2^-b Z (patch shift vs bound sum|J~ - J|; harness slack; margin minus bound):
+         b =  3: shift 8.141e-02 <= 1.508e-01; harness slack -0.0811276 (BREAKS); certified margin - patch bound -0.1505207
+         b =  4: shift 1.061e-01 <= 1.133e-01; harness slack -0.0066300 (BREAKS); certified margin - patch bound -0.1130207
+         b =  5: shift 1.891e-02 <= 5.014e-02; harness slack -0.0186276 (BREAKS); certified margin - patch bound -0.0498573
+         b =  6: shift 2.434e-02 <= 3.684e-02; harness slack -0.0186276 (BREAKS); certified margin - patch bound -0.0365634
+         b =  8: shift 4.810e-03 <= 1.243e-02; harness slack +0.0009036 (holds); certified margin - patch bound -0.0121493
+         b = 10: shift 1.328e-03 <= 2.968e-03; harness slack -0.0010495 (BREAKS); certified margin - patch bound -0.0026895
+         b = 13: shift 4.971e-05 <= 2.305e-04; harness slack +0.0002933 (holds); certified margin - patch bound +0.0000478
+         b = 16: shift 2.658e-05 <= 5.670e-05; harness slack +0.0002517 (holds); certified margin - patch bound +0.0002216
+         b = 20: shift 1.788e-06 <= 3.139e-06; harness slack +0.0002765 (holds); certified margin - patch bound +0.0002752
+         b = 24: shift 1.768e-07 <= 2.032e-07; harness slack +0.0002783 (holds); certified margin - patch bound +0.0002781
+
+== (2) wire W->E harness: 78 islands; 518 pairs recomputed exactly at cell (1000000, 1000000)  [2 s]
+   t11_w14 (patch r = 3.0, 6 near couplings, sum |J| = 0.112965, smallest distance 1.0000)
+      exact enclosure width at the far cell: 1 x 1e-30; far lattice J vs lattice J at the harness cell (translation): max 0.0e+00
+      far lattice J vs certificate J (binary64 harness coordinates): max 6.43e-16, sum over the patch 8.13e-16  = delta_geo of this island
+      control, binary64 coordinates at the far cell: max |J_float - J| 8.76e-11, sum 1.79e-10
+      LC near bounds: certificate lower +0.892919489376 upper +0.992034916695; far lattice: shift 8.12e-16 (asserted <= delta_geo); configs and L1 identical (23 configurations)
+      harness tolerance with hc = 0.970718474: 0.021316443; Phi_far (exact UB) 0.013215070; harness slack +0.0081014; certified (all contexts) margin +0.0081014
+      rounded J~ in 2^-b Z (patch shift vs bound sum|J~ - J|; harness slack; margin minus bound):
+         b =  3: shift 1.071e-01 <= 1.130e-01; harness slack -0.0424966 (BREAKS); certified margin - patch bound -0.1048637
+         b =  4: shift 1.792e-02 <= 2.797e-02; harness slack +0.0160665 (holds); certified margin - patch bound -0.0198637
+         b =  5: shift 1.792e-02 <= 2.797e-02; harness slack +0.0160665 (holds); certified margin - patch bound -0.0198637
+         b =  6: shift 1.333e-02 <= 1.922e-02; harness slack +0.0160665 (holds); certified margin - patch bound -0.0111137
+         b =  8: shift 5.518e-03 <= 7.446e-03; harness slack +0.0082540 (holds); certified margin - patch bound +0.0006555
+         b = 10: shift 3.414e-04 <= 6.213e-04; harness slack +0.0082540 (holds); certified margin - patch bound +0.0074801
+         b = 13: shift 9.722e-05 <= 1.615e-04; harness slack +0.0080098 (holds); certified margin - patch bound +0.0079399
+         b = 16: shift 5.671e-06 <= 2.162e-05; harness slack +0.0081014 (holds); certified margin - patch bound +0.0080798
+         b = 20: shift 5.103e-08 <= 1.267e-06; harness slack +0.0081014 (holds); certified margin - patch bound +0.0081001
+         b = 24: shift 6.818e-08 <= 1.127e-07; harness slack +0.0081014 (holds); certified margin - patch bound +0.0081013
+
+== (2) crossing block harness (certify_cross.build_x, sigma W 0, S 0 = CROSS_S0): 231 islands; 9174 pairs recomputed exactly at cell (1000000, 1000000)  [18 s]
+   t11_Xv3 (patch r = 8, 41 near couplings, sum |J| = 0.096381, smallest distance 0.8006)
+      exact enclosure width at the far cell: 1 x 1e-30; far lattice J vs lattice J at the harness cell (translation): max 0.0e+00
+      far lattice J vs certificate J (binary64 harness coordinates): max 4.27e-16, sum over the patch 1.17e-15  = delta_geo of this island
+      control, binary64 coordinates at the far cell: max |J_float - J| 7.43e-11, sum 2.18e-10
+      LC near bounds: certificate lower +0.917301879437 upper +0.939957999249; far lattice: shift 1.08e-15 (asserted <= delta_geo); configs and L1 identical (165 configurations)
+      harness tolerance with hc = 0.932622771: 0.007335229; Phi_far (exact UB) 0.005599437; harness slack +0.0017358; certified (all contexts) margin +0.0016711
+      rounded J~ in 2^-b Z (patch shift vs bound sum|J~ - J|; harness slack; margin minus bound):
+         b =  3: shift 8.270e-02 <= 9.638e-02; harness slack -0.0729767 (BREAKS); certified margin - patch bound -0.0947097
+         b =  4: shift 2.020e-02 <= 5.538e-02; harness slack -0.0104767 (BREAKS); certified margin - patch bound -0.0537042
+         b =  5: shift 2.020e-02 <= 5.538e-02; harness slack -0.0104767 (BREAKS); certified margin - patch bound -0.0537042
+         b =  6: shift 1.317e-02 <= 2.398e-02; harness slack +0.0051483 (holds); certified margin - patch bound -0.0223053
+         b =  8: shift 5.355e-03 <= 1.757e-02; harness slack +0.0070903 (holds); certified margin - patch bound -0.0159036
+         b = 10: shift 1.448e-03 <= 6.749e-03; harness slack +0.0031840 (holds); certified margin - patch bound -0.0050784
+         b = 13: shift 1.786e-04 <= 1.142e-03; harness slack +0.0017192 (holds); certified margin - patch bound +0.0005294
+         b = 16: shift 5.029e-05 <= 1.562e-04; harness slack +0.0017039 (holds); certified margin - patch bound +0.0015149
+         b = 20: shift 1.655e-06 <= 9.665e-06; harness slack +0.0017354 (holds); certified margin - patch bound +0.0016614
+         b = 24: shift 1.926e-07 <= 5.354e-07; harness slack +0.0017359 (holds); certified margin - patch bound +0.0016706
+   t11_Xu3 (patch r = 8, 39 near couplings, sum |J| = 0.068014, smallest distance 0.8462)
+      exact enclosure width at the far cell: 1 x 1e-30; far lattice J vs lattice J at the harness cell (translation): max 0.0e+00
+      far lattice J vs certificate J (binary64 harness coordinates): max 3.30e-16, sum over the patch 8.01e-16  = delta_geo of this island
+      control, binary64 coordinates at the far cell: max |J_float - J| 7.43e-11, sum 2.46e-10
+      LC near bounds: certificate lower +0.956902040936 upper +0.973868436687; far lattice: shift 5.90e-16 (asserted <= delta_geo); configs and L1 identical (145 configurations)
+      harness tolerance with hc = 0.966101998: 0.007766439; Phi_far (exact UB) 0.005613451; harness slack +0.0021530; certified (all contexts) margin +0.0021530
+      rounded J~ in 2^-b Z (patch shift vs bound sum|J~ - J|; harness slack; margin minus bound):
+         b =  3: shift 4.310e-02 <= 6.801e-02; harness slack -0.0395115 (BREAKS); certified margin - patch bound -0.0658609
+         b =  4: shift 4.310e-02 <= 6.801e-02; harness slack -0.0395115 (BREAKS); certified margin - patch bound -0.0658609
+         b =  5: shift 2.613e-02 <= 5.249e-02; harness slack +0.0229885 (holds); certified margin - patch bound -0.0503400
+         b =  6: shift 1.051e-02 <= 3.225e-02; harness slack +0.0073635 (holds); certified margin - patch bound -0.0301010
+         b =  8: shift 1.212e-03 <= 1.742e-02; harness slack +0.0009408 (holds); certified margin - patch bound -0.0152718
+         b = 10: shift 2.694e-03 <= 7.284e-03; harness slack +0.0034573 (holds); certified margin - patch bound -0.0051313
+         b = 13: shift 2.356e-04 <= 1.336e-03; harness slack +0.0019174 (holds); certified margin - patch bound +0.0008169
+         b = 16: shift 2.338e-05 <= 1.608e-04; harness slack +0.0021310 (holds); certified margin - patch bound +0.0019922
+         b = 20: shift 3.352e-06 <= 8.726e-06; harness slack +0.0021529 (holds); certified margin - patch bound +0.0021443
+         b = 24: shift 2.842e-07 <= 6.176e-07; harness slack +0.0021531 (holds); certified margin - patch bound +0.0021524
+
+== (4) eps(b, N) = (N - 1) 2^-b + delta_geo against the margins, b = ceil(log2 N) + 13
+   delta_geo (largest patch sum of |J_lattice - J_certificate| measured above): 1.17e-15
+   m =          1: N <= 4.440e+04, b =  29: eps <= 8.270e-05 < 0.00027829 (ok); control b - 4 = 25: eps bound 1.323e-03 (exceeds the margin)
+   m =         10: N <= 1.767e+06, b =  34: eps <= 1.029e-04 < 0.00027829 (ok); control b - 4 = 30: eps bound 1.646e-03 (exceeds the margin)
+   m =       1000: N <= 1.532e+10, b =  47: eps <= 1.089e-04 < 0.00027829 (ok); control b - 4 = 43: eps bound 1.742e-03 (exceeds the margin)
+   m =    1000000: N <= 1.530e+16, b =  67: eps <= 1.037e-04 < 0.00027829 (ok); control b - 4 = 63: eps bound 1.659e-03 (exceeds the margin)
+   m = 1000000000: N <= 1.530e+22, b =  87: eps <= 9.887e-05 < 0.00027829 (ok); control b - 4 = 83: eps bound 1.582e-03 (exceeds the margin)
+
+== summary
+   t11_r: delta_geo 4.37e-16; binary64-at-far-cell control 2.90e-10; harness slack exact +0.0002783; breaks at b in [3, 4, 5, 6, 10]; certified margin +0.0002783
+   t11_w14: delta_geo 8.13e-16; binary64-at-far-cell control 1.79e-10; harness slack exact +0.0081014; breaks at b in [3]; certified margin +0.0081014
+   t11_Xv3: delta_geo 1.17e-15; binary64-at-far-cell control 2.18e-10; harness slack exact +0.0017358; breaks at b in [3, 4, 5]; certified margin +0.0016711
+   t11_Xu3: delta_geo 8.01e-16; binary64-at-far-cell control 2.46e-10; harness slack exact +0.0021530; breaks at b in [3, 4]; certified margin +0.0021530
+   total 78 s

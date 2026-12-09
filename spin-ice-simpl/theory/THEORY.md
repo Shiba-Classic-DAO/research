@@ -18,8 +18,8 @@ proof draft with an explicit gap table (`PROOF.md`), the crossing block certifie
 under a spacer contract, and an XOR with crossings certified at island level with one fixed
 threshold per tile island, an exact far-field bound for every legal layout, and a written
 layout theorem (`PROOF2.md`), the offset plateau proved and computed, and patch coverage
-computed. Open: rounding of coordinates and couplings (H6), the enumeration's representativeness
-argued, a consolidated proof text, and a machine check of the proofs.
+computed, rounding handled, and a consolidated proof text (`PROOF3.md`). Open: the crossing-block
+offsets between the certified range and the plateau, two argued steps, and a machine check.
 All of it is for the parallel-threshold
 (`budrikis`) switching rule, not the Stoner–Wohlfarth astroid. Everything here was produced
 with Claude (Anthropic) in Claude Code, like the rest of this repository.
@@ -627,6 +627,24 @@ window outside the enumeration. The shared padding wire between two blocks is co
 masks contain every enumerated option except a constant tile directly under a block, which Lemma L0
 of `PROOF2.md` excludes. Four controls are detected. H4 is computed, up to the claim that the
 enumeration represents every circuit (read off the code), and (L) holds with Lemma L0.
+
+### Twelfth round (9 December 2026): rounding, consolidated proof text
+
+**Rounding** (`rounding.md`/`.py`, output `rounding-2026-12-09.txt`; re-run by the main loop,
+identical). Island positions lie on the lattice (Z/1000 + Z/2·√3)², the cell pitch is 5 + 5√3, so a
+tile translates exactly and every position is a pair of O(log m)-bit numbers. Couplings are rounded
+symmetrically to the grid 2^-b with b = ⌈log₂ N⌉ + 13; every certified quantity moves by less than
+1.23e-4, below the thinnest slack (+0.000278) for every m. Checked in exact Q(√3) arithmetic at cell
+(10^6, 10^6); too small a b breaks the margins. The geometry term over all contexts is argued
+(computed on four patches, headroom about 10^5).
+
+**Third proof text** (`PROOF3.md`). Integrates rounds 10–12, adds a one-page proof map (step, lemma
+or computation, file, command, runtime), a section on how to check the proof from outside, and a
+written proof that the coverage enumeration represents every circuit (Lemma C). Theorem 0 is now
+conditional on: NAND-CVP being P-complete (cited); a newly found gap, the crossing-block offsets
++51 … +66 and −39 … −45, which lie between the certified range (−36 … +48) and the proved plateau
+(+69 / −48) and are covered by nothing yet; the plateau on junction contexts (argued); the geometry
+term of the rounding (argued); and the finite computations being correct as run.
 
 ## Open steps
 
