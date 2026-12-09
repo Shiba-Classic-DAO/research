@@ -1,0 +1,37 @@
+coverage2.py: exact lattice keys (M1), offset-swept coverage of 'X' keys (S3), (L) with Lemma L0 (M2); 2026-12-09 14:10
+   pre-existing files hashed (sha256): 111
+
+== (B) window enumeration, two caps on y0
+   y0 <= R0 + 1 (coverage.py): 131953 assignments, 219 windows, 81 with a nonempty centre; identical to coverage.enumerate_windows(): True
+   y0 <= R0     (Lemma L0)   : 125923 assignments, 201 windows, 71 with a nonempty centre; windows dropped by the cap: 18 (10 with a nonempty centre)  (36 s)
+
+== (M1) patch keys on exact lattice coordinates (a in Z/1000, b in Z/2 per axis; geo.snap, unique within 1e-11, asserted)
+   certified side: 112 filed context builds of certify_local3, 134 of certify_cross(2); 1059 distinct (type, island, patch key) entries  (19 s + 199 s)
+   certified side: 1059 distinct (type, island, key) pairs; 5-decimal keys 1059; exact keys 1059 -> bijection True
+   layout side:    479 pairs over 81 windows (spacer choices rejected 16); 5-decimal keys 479; exact keys 479 -> bijection True
+   covered: 5-decimal 479/479; exact 479/479; pair 479/479
+   coordinates snapped 1400 (distinct positions 700), each to a unique lattice point; island-to-centre distances within 1e-6 of r = 3: 0  (273 s)
+   control: 269 coordinates moved by 3e-6 (same 5-decimal value): exact snap refuses 269 -> detected (as required)
+   (M1) HOLDS: 479 layout keys, all covered, the exact key gives the same partition as the 5-decimal key
+
+== (S3) every layout key with an 'X' label (other input cone) is produced by an offset-swept family
+   swept families: NAND offset -6 .. +24 (certify_local3: configuration sets equal for every offset >= 6, checked to 24); block harness + offsets -36 .. +48 (certify_cross: plateau on both sides for 4/4 sigma pairs)
+   layout keys with an 'X' label: 38 of 479; produced by a swept family: 38; by single-offset contexts only: 0
+   by family: NAND offset 14, block harness/offset 24
+   NAND | upstream parity W->E at W, built once (delta -27 -> 0): NAND keys 31, with 'X' 14, in the certified store 14, NOT produced by a swept family 0 (finding: this junction's 'X' keys are all produced by the NAND offset family)
+   control (a), swept contexts removed from the store: junction 'X' keys flagged 14/14, layout 'X' keys flagged 38/38 -> flagged (as required)
+   control (b), certified 'X' keys produced only by single-offset junctions: 2 (contexts ['NAND | up turn W->N at S | None', 'fan-out W->E,N | down NAND at N | 0', 'turn W->N | down NAND at N | 0']); injected as layout candidates, flagged 2 -> flagged (as required); none of them is a layout key: True
+   (S3) HOLDS: 38/38 'X' keys covered by a swept family
+
+== (M2) hypothesis (L) with Lemma L0 imposed in the enumeration (y0 <= R0)
+   far_x masks recomputed (10 s); options 20
+   mask exclusions 1305; not decidable inside one window: 0
+   control, y0 <= R0 + 1: windows outside the mask 6 -> (L) FAILS (as required)
+   mode L0, y0 <= R0:     windows outside the mask 0 []
+   L0 measured: 300 random real-catalogue layouts, 4481 constant columns, y0 > R0 at 0; their 193 distinct windows outside the L0 enumeration: 0
+   scan, 12 layouts, every pair out to 8 rings: 2289303 pairs, outside the mask 0  (218 s)
+   (M2) (L) CLOSED under Lemma L0 (machine output); without the cap it fails at 6 windows
+
+== pre-existing files changed: 0 []
+VERDICT: M1 closed (479 exact keys, 479 covered); S3 closed (38/38 'X' keys swept, control flagged 16); M2 closed (L0 mode 0 windows outside the mask, control 6) -> ALL CLOSED
+total time 552 s

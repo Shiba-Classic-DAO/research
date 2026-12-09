@@ -665,6 +665,25 @@ With this round, Theorem 0 of `PROOF3.md` depends only on NAND-CVP being P-compl
 and on the finite computations being correct as run (not machine-checked). The written proofs are
 not machine-checked either.
 
+### Fourteenth round (9 December 2026): review findings addressed
+
+An independent skeptical review (`REVIEW-2026-12-09.md`) found no fatal error, three serious and four
+minor issues. This round addresses them.
+
+- **Problem statement** (`PROOF4.md`): the decision problem is now geometric. Positions on the
+  lattice are the input, and couplings follow by a fixed floor rule with b = ceil(log2 N) + 13 bits,
+  computable exactly in logspace. The rounding margin stays below 2^-13 + 3.7e-12, under the thinnest
+  slack of 2.78e-4. The old arbitrary-coupling problem is kept only as a remark.
+- **Proof text** (`PROOF4.md`): updated with round 13.
+- **Offset coverage, exact keys, Lemma L0 as output** (`coverage2.md`): all 38 keys that see the
+  other input cone come from offset-swept families, which closes the NAND-side junctions; exact
+  lattice keys give the same 479/479 coverage; (L) closes as a machine output under L0. Controls
+  fail.
+- **Read-out polarity** (`polarity.md`): 60 circuits, 404 runs, all correct; the controls fail.
+- **Exact far-field slacks** (`farfield_exact2.md`): all 536 slacks are positive from exact
+  tolerances, and the thinnest is unchanged at +0.000278. Finding: at 5 islands the old script's
+  6-decimal comparison overstated a tolerance by at most 5e-7; this is harmless and superseded.
+
 ## Open steps
 
 1. **Rigorous local certificate** in the memoryless form above (enumerate predecessor-class

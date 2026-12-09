@@ -1,0 +1,18 @@
+polarity.py: Lemma L9 (read-out after normalisation), layout procedure 4, real catalogue; 2026-12-09 13:58
+   pre-existing files hashed (sha256): 113
+
+== 60 random circuits, normalised (drop after o, append NAND(o, o))
+   circuit x input runs: 404; blocks in these layouts: 38644; runs where the ORIGINAL output's bus crosses an odd number of verticals in the normalised layout: 0
+   (a) layout4 verdict holds:                        404/404
+   (b) output sink polarity (psinks) = 1:            404/404
+   (c) raw output-bus value = original output of o:  404/404
+   (d) read-out (polarity applied) = NOT o:          404/404
+   other sinks (unused buses ending at the last column; no claim attached): 1156, polarities {0: 584, 1: 572}
+
+== controls (each must fail)
+   C1 appended NAND(o, o) left out: raw output-bus value = original output in 0/404 runs -> FAILS (as required)
+   C2 no normalisation: output sink polarity != 1 in 88/404 runs (13 of 60 circuits) -> FAILS (as required)
+
+== pre-existing files changed: 0 []
+VERDICT: Lemma L9 HOLDS on 60 circuits / 404 runs; controls 2/2 fail as required -> CONFIRMED
+total time 662 s
