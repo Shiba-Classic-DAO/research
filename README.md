@@ -30,6 +30,9 @@ Terms such as qubit, ML-DSA or zero-day are explained in the
 - [Physics Instead of Math](physics-instead-of-math/README.md): two visions that replace the
   key's mathematical link with physics (a key in a qubit, entanglement as a bridge), why each
   fails as stated, and what research comes closest. Vision, not a design.
+- [The Structure-Hiding Problem for Algebraic Lattices](structure-hiding/README.md)
+  asks whether fast private module arithmetic can coexist with public equations that look dense.
+  The preprint gives proofs, executable checks and results for 24 candidate families.
 
 ## Studies in progress
 
