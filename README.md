@@ -30,6 +30,10 @@ Terms such as qubit, ML-DSA or zero-day are explained in the
 - [Physics Instead of Math](physics-instead-of-math/README.md): two visions that replace the
   key's mathematical link with physics (a key in a qubit, entanglement as a bridge), why each
   fails as stated, and what research comes closest. Vision, not a design.
+- [Post-Quantum Readiness of a Community Token](pq-readiness/README.md): every contract and
+  program of Shiba Classic, measured on chain: which can move to post-quantum signatures later,
+  which must change before they are deployed, and a roadmap whose steps start when their
+  preconditions are met. Inventory and concept paper.
 - [The Structure-Hiding Problem for Algebraic Lattices](structure-hiding/README.md)
   asks whether fast private module arithmetic can coexist with public equations that look dense.
   The preprint gives proofs, executable checks and results for 24 candidate families.
